@@ -1,0 +1,21 @@
+# OS
+.DS_Store
+__MACOSX/
+Thumbs.db
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Java
+*.class
+target/
+bin/
