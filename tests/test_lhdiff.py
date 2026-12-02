@@ -1,0 +1,72 @@
+
+import unittest
+from src.lhdiff.main import line_mappings
+
+
+class TestLineTracking(unittest.TestCase):
+
+    def check_mapping(self, old, new, expected):
+        result = line_mappings(
+            old.splitlines(),
+            new.splitlines()
+        )
+
+        actual = [
+            (i + 1, tuple(j + 1 for j in js))
+            for i, js in result
+        ]
+
+        self.assertEqual(actual, expected)
+
+    def test_reordered_lines(self):
+        self.check_mapping(
+            "int a = 5;\nint b = 10;",
+            "int b = 10;\nint a = 5;",
+            [(1, (2,)), (2, (1,))]
+        )
+
+    def test_normalization(self):
+        self.check_mapping(
+            "int a = 5;",
+            "INT   A   =   5;",
+            [(1, (1,))]
+        )
+
+    def test_repeated_lines(self):
+        old = [
+            "int a = 5;",
+            "int a = 5;",
+            "int b = 10;"
+        ]
+
+        new = [
+            "int a = 5;",
+            "int b = 10;",
+            "int a = 5;"
+        ]
+
+        result = line_mappings(old, new)
+
+        actual = {
+            i + 1: tuple(j + 1 for j in js)
+            for i, js in result
+        }
+
+        # Both repeated lines must match different copies
+        self.assertEqual(set(actual), {1, 2, 3})
+        self.assertEqual(
+            {actual[1], actual[2]},
+            {(1,), (3,)}
+        )
+        self.assertEqual(actual[3], (2,))
+
+    def test_deleted_line(self):
+        self.check_mapping(
+            "int a = 5;\nint removed = 99;\nint b = 10;",
+            "int a = 5;\nint b = 10;",
+            [(1, (1,)), (3, (2,))]
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
