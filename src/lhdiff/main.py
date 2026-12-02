@@ -4,8 +4,37 @@ import difflib
 import math
 from collections import Counter
 
+MIN_MATCH_SCORE = 0.60
+
+
 def normalize(line):
     return " ".join(line.lower().split())
+
+
+def levenshtein_similarity(a, b):
+    if a == b:
+        return 1.0
+    if not a or not b:
+        return 0.0
+
+    if len(b) > len(a):
+        a, b = b, a
+
+    previous = list(range(len(b) + 1))
+
+    for i, ca in enumerate(a, 1):
+        current = [i]
+
+        for j, cb in enumerate(b, 1):
+            current.append(min(
+                current[-1] + 1,
+                previous[j] + 1,
+                previous[j - 1] + (ca != cb)
+            ))
+
+        previous = current
+
+    return 1.0 - previous[-1] / max(len(a), len(b))
 
 
 def context(lines, index):
@@ -37,6 +66,20 @@ def cosine_similarity(a, b):
     return dot / (norm_a * norm_b)
 
 
+def combined_similarity(old, new, i, j):
+    content = levenshtein_similarity(
+        normalize(old[i]),
+        normalize(new[j])
+    )
+
+    surrounding = cosine_similarity(
+        context(old, i),
+        context(new, j)
+    )
+
+    return 0.6 * content + 0.4 * surrounding
+
+
 def line_mappings(old, new):
     old_norm = [normalize(x) for x in old]
     new_norm = [normalize(x) for x in new]
@@ -55,15 +98,31 @@ def line_mappings(old, new):
             if old_norm[i]:
                 candidates.append((3, 1.0, i, (j,)))
 
-    positions = {}
-    for j, line in enumerate(new_norm):
-        if line:
-            positions.setdefault(line, []).append(j)
+    for i in range(len(old)):
+        if not old_norm[i]:
+            continue
 
-    for i, line in enumerate(old_norm):
-        for j in positions.get(line, ()):
-            score = cosine_similarity(context(old, i), context(new, j))
-            candidates.append((2, 1.0 + 0.001 * score, i, (j,)))
+        for j in range(len(new)):
+            if not new_norm[j]:
+                continue
+
+            score = combined_similarity(old, new, i, j)
+
+            if old_norm[i] == new_norm[j]:
+                context_score = cosine_similarity(
+                    context(old, i),
+                    context(new, j)
+                )
+
+                candidates.append((
+                    2,
+                    1.0 + 0.001 * context_score,
+                    i,
+                    (j,)
+                ))
+
+            elif score >= MIN_MATCH_SCORE:
+                candidates.append((1, score, i, (j,)))
 
     candidates.sort(
         key=lambda x: (-x[0], -x[1], x[2], x[3])
@@ -86,6 +145,20 @@ def line_mappings(old, new):
         used_old.add(i)
         used_new.update(js)
         result[i] = js
+
+    # Finally, match slightly modified lines
+    for priority, score, i, js in candidates:
+        if priority != 1:
+            continue
+
+        if i in used_old or any(
+            j in used_new for j in js
+        ):
+            continue
+
+        result[i] = js
+        used_old.add(i)
+        used_new.update(js)
 
     return sorted(result.items())
 

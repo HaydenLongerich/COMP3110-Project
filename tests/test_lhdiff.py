@@ -32,6 +32,13 @@ class TestLineTracking(unittest.TestCase):
             [(1, (1,))]
         )
 
+    def test_modified_line(self):
+        self.check_mapping(
+            "int sum = a + b;",
+            "int total = a + b;",
+            [(1, (1,))]
+        )
+
     def test_repeated_lines(self):
         old = [
             "int a = 5;",
