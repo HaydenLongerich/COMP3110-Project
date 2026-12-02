@@ -1,10 +1,13 @@
 
 import argparse
 import difflib
+import hashlib
 import math
+import re
 from collections import Counter
 
 MIN_MATCH_SCORE = 0.60
+CANDIDATE_COUNT = 15
 
 
 def normalize(line):
@@ -66,6 +69,43 @@ def cosine_similarity(a, b):
     return dot / (norm_a * norm_b)
 
 
+def simhash(text):
+    words = re.findall(r'\w+|[^\w\s]', text)
+    tokens = words + [
+        text[i:i + 3]
+        for i in range(max(0, len(text) - 2))
+    ]
+
+    if not tokens:
+        return 0
+
+    weights = [0] * 64
+
+    for token, frequency in Counter(tokens).items():
+        digest = hashlib.blake2b(
+            token.encode('utf-8'),
+            digest_size=8
+        ).digest()
+
+        bits = int.from_bytes(digest, 'big')
+
+        for bit in range(64):
+            weights[bit] += (
+                frequency if (bits >> bit) & 1
+                else -frequency
+            )
+
+    return sum(
+        (1 << bit)
+        for bit in range(64)
+        if weights[bit] > 0
+    )
+
+
+def hamming(a, b):
+    return (a ^ b).bit_count()
+
+
 def combined_similarity(old, new, i, j):
     content = levenshtein_similarity(
         normalize(old[i]),
@@ -98,11 +138,44 @@ def line_mappings(old, new):
             if old_norm[i]:
                 candidates.append((3, 1.0, i, (j,)))
 
+    old_ctx_hash = [
+        simhash(context(old, i))
+        for i in range(len(old))
+    ]
+
+    new_ctx_hash = [
+        simhash(context(new, j))
+        for j in range(len(new))
+    ]
+
+    old_content_hash = [simhash(s) for s in old_norm]
+    new_content_hash = [simhash(s) for s in new_norm]
+
     for i in range(len(old)):
         if not old_norm[i]:
             continue
 
-        for j in range(len(new)):
+        ranked = sorted(
+            range(len(new)),
+            key=lambda j: (
+                0.6 * hamming(
+                    old_content_hash[i],
+                    new_content_hash[j]
+                )
+                + 0.4 * hamming(
+                    old_ctx_hash[i],
+                    new_ctx_hash[j]
+                ),
+                j
+            )
+        )[:CANDIDATE_COUNT]
+
+        ranked = set(ranked) | {
+            j for j, s in enumerate(new_norm)
+            if s == old_norm[i]
+        }
+
+        for j in ranked:
             if not new_norm[j]:
                 continue
 
