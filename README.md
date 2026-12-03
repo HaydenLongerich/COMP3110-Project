@@ -37,3 +37,26 @@ COMP3110-Project/
     ├── report/
     └── presentation/
 ```
+
+## Usage
+Run everything from the repo root.
+
+Map the lines of two file versions:
+```
+python src/lhdiff/main.py tests/examples/old.txt tests/examples/new.txt
+```
+
+Score the tool against a dataset (defaults to the provided Eclipse dataset; writes `results.csv` and `summary.txt`):
+```
+python scripts/evaluate.py
+python scripts/evaluate.py data/new_dataset results/new_dataset
+```
+A dataset folder holds `NAME_1.java`, `NAME_2.java`, … and a `NAME.xml` answer file in the eclipseTest format. Each line is scored as correct, change (wrong line), spurious (mapped but really deleted) or eliminate (missed), as in the LHDiff paper.
+
+Run the tests:
+```
+python -m unittest tests/test_lhdiff.py tests/test_lhdiff_cli.py tests/test_evaluate.py
+```
+
+## Results
+Provided Eclipse dataset (`results/old_dataset/`): **261/299 lines correct (87.3%)**. LHDiff in the paper scores 82.8% on this benchmark.
