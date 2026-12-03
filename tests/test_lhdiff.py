@@ -39,6 +39,34 @@ class TestLineTracking(unittest.TestCase):
             [(1, (2,)), (2, (1,)), (3, (3, 4))]
         )
 
+    def test_line_merging(self):
+        self.check_mapping(
+            "start();\nint sum =\na + b;\nend();",
+            "start();\nint sum = a + b;\nend();",
+            [(1, (1,)), (2, (2,)), (3, (2,)), (4, (3,))]
+        )
+
+    def test_long_call_merged_onto_one_line(self):
+        old = "\n".join([
+            "if (full) {",
+            "System.arraycopy(",
+            "    keyTable,",
+            "    0,",
+            "    (keyTable = new double[size * 2]),",
+            "    0,",
+            "    size);",
+            "}",
+        ])
+        new = "\n".join([
+            "if (full) {",
+            "System.arraycopy(keyTable, 0, (keyTable = new double[size * 2]), 0, size);",
+            "}",
+        ])
+        self.check_mapping(
+            old, new,
+            [(1, (1,))] + [(n, (2,)) for n in range(2, 8)] + [(8, (3,))]
+        )
+
     def test_modified_line(self):
         self.check_mapping(
             "int sum = a + b;",

@@ -2,24 +2,44 @@
 import argparse
 import difflib
 import hashlib
+import heapq
 import math
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 
 MIN_MATCH_SCORE = 0.60
 MIN_SPLIT_SCORE = 0.78
 CANDIDATE_COUNT = 15
-MAX_SPLIT_LINES = 4
+MAX_SPLIT_LINES = 8
+CONTENT_WEIGHT = 0.6
+CONTEXT_WEIGHT = 0.4
 
 
 def normalize(line):
     return " ".join(line.lower().split())
 
 
-def levenshtein_similarity(a, b):
+def compact(line):
+    # Whitespace is dropped entirely when joining split/merged lines,
+    # so "foo(" + "a, b)" lines up with "foo(a, b)"
+    return "".join(line.lower().split())
+
+
+def levenshtein_similarity(a, b, minimum=0.0):
+    """Normalized Levenshtein similarity (1.0 = identical).
+
+    If the similarity would be below `minimum`, the calculation stops
+    early and 0.0 is returned, since the caller would reject it anyway.
+    """
     if a == b:
         return 1.0
     if not a or not b:
+        return 0.0
+
+    longest = max(len(a), len(b))
+    limit = int((1.0 - minimum) * longest + 1e-9)
+
+    if abs(len(a) - len(b)) > limit:
         return 0.0
 
     if len(b) > len(a):
@@ -37,9 +57,30 @@ def levenshtein_similarity(a, b):
                 previous[j - 1] + (ca != cb)
             ))
 
+        if min(current) > limit:
+            return 0.0
+
         previous = current
 
-    return 1.0 - previous[-1] / max(len(a), len(b))
+    return 1.0 - previous[-1] / longest
+
+
+def similarity_bound(a_chars, a_len, b_chars, b_len):
+    """Cheap upper bound on levenshtein_similarity, from character counts.
+
+    Every character one side has and the other lacks needs at least one
+    edit, so this never underestimates the real similarity.
+    """
+    longest = max(a_len, b_len)
+    if not longest:
+        return 1.0
+
+    missing = max(
+        sum((a_chars - b_chars).values()),
+        sum((b_chars - a_chars).values())
+    )
+
+    return 1.0 - missing / longest
 
 
 def context(lines, index):
@@ -53,22 +94,32 @@ def context(lines, index):
     )
 
 
-def cosine_similarity(a, b):
-    aa = Counter(a.split())
-    bb = Counter(b.split())
+def word_vector(text):
+    counts = Counter(text.split())
+    norm = math.sqrt(sum(x * x for x in counts.values()))
+    return counts, norm
+
+
+def cosine_vectors(a, b):
+    aa, norm_a = a
+    bb, norm_b = b
 
     if not aa and not bb:
         return 1.0
     if not aa or not bb:
         return 0.0
 
+    if len(bb) < len(aa):
+        aa, bb = bb, aa
+
     dot = sum(value * bb.get(key, 0)
               for key, value in aa.items())
 
-    norm_a = math.sqrt(sum(x * x for x in aa.values()))
-    norm_b = math.sqrt(sum(x * x for x in bb.values()))
-
     return dot / (norm_a * norm_b)
+
+
+def cosine_similarity(a, b):
+    return cosine_vectors(word_vector(a), word_vector(b))
 
 
 def simhash(text):
@@ -108,26 +159,94 @@ def hamming(a, b):
     return (a ^ b).bit_count()
 
 
-def combined_similarity(old, new, i, j):
-    content = levenshtein_similarity(
-        normalize(old[i]),
-        normalize(new[j])
-    )
+def find_groups(single, single_free, multi, multi_free):
+    """Find lines of `single` that became a run of lines in `multi`.
 
-    surrounding = cosine_similarity(
-        context(old, i),
-        context(new, j)
-    )
+    Used both ways: old -> new finds split lines, and
+    new -> old finds lines that were merged together.
+    Returns (score, single_index, multi_indices) tuples.
+    """
+    found = []
+    free = set(multi_free)
+    starts = sorted(k for k in free if multi[k])
 
-    return 0.6 * content + 0.4 * surrounding
+    for i in single_free:
+        target = single[i]
+        length = len(target)
+
+        if not length:
+            continue
+
+        target_chars = Counter(target)
+        longest_allowed = length / MIN_SPLIT_SCORE
+        shortest_allowed = length * MIN_SPLIT_SCORE
+
+        for start in starts:
+            joined = ""
+            indices = []
+
+            for k in range(
+                start,
+                min(len(multi), start + MAX_SPLIT_LINES)
+            ):
+                if k not in free:
+                    break
+
+                joined += multi[k]
+                indices.append(k)
+
+                if len(joined) > longest_allowed:
+                    break
+                if len(indices) < 2 or not multi[k]:
+                    continue
+                if len(joined) < shortest_allowed:
+                    continue
+
+                if similarity_bound(
+                    target_chars, length,
+                    Counter(joined), len(joined)
+                ) < MIN_SPLIT_SCORE:
+                    continue
+
+                score = levenshtein_similarity(
+                    target, joined, MIN_SPLIT_SCORE
+                )
+
+                if score < MIN_SPLIT_SCORE:
+                    continue
+
+                # Joining must beat every piece on its own, otherwise
+                # it's just one edited line plus some neighbours
+                if all(
+                    score > levenshtein_similarity(target, multi[f])
+                    for f in indices
+                ):
+                    found.append((score, i, tuple(indices)))
+
+    return found
 
 
 def line_mappings(old, new):
     old_norm = [normalize(x) for x in old]
     new_norm = [normalize(x) for x in new]
 
-    candidates = []
+    used_old = set()
+    used_new = set()
+    result = {}
 
+    def assign(olds, news):
+        for i in olds:
+            result[i] = news
+        used_old.update(olds)
+        used_new.update(news)
+
+    def is_free(olds, news):
+        return not (
+            any(i in used_old for i in olds)
+            or any(j in used_new for j in news)
+        )
+
+    # Step 2: unchanged lines, found with diff
     matcher = difflib.SequenceMatcher(
         None, old_norm, new_norm, autojunk=False
     )
@@ -138,176 +257,134 @@ def line_mappings(old, new):
             j = block.b + offset
 
             if old_norm[i]:
-                candidates.append((3, 1.0, i, (j,)))
+                assign((i,), (j,))
 
-    old_ctx_hash = [
-        simhash(context(old, i))
-        for i in range(len(old))
-    ]
+    old_ctx = [word_vector(context(old, i)) for i in range(len(old))]
+    new_ctx = [word_vector(context(new, j)) for j in range(len(new))]
 
-    new_ctx_hash = [
-        simhash(context(new, j))
-        for j in range(len(new))
-    ]
+    # Identical lines that moved, best surrounding context first
+    positions = defaultdict(list)
+    for j, line in enumerate(new_norm):
+        if line and j not in used_new:
+            positions[line].append(j)
 
-    old_content_hash = [simhash(s) for s in old_norm]
-    new_content_hash = [simhash(s) for s in new_norm]
-
-    for i in range(len(old)):
-        if not old_norm[i]:
+    moved = []
+    for i, line in enumerate(old_norm):
+        if i in used_old or not line:
             continue
 
-        ranked = sorted(
-            range(len(new)),
+        for j in positions.get(line, ()):
+            moved.append((
+                cosine_vectors(old_ctx[i], new_ctx[j]), i, j
+            ))
+
+    moved.sort(key=lambda x: (-x[0], x[1], x[2]))
+
+    for _, i, j in moved:
+        if is_free((i,), (j,)):
+            assign((i,), (j,))
+
+    # Step 5: one line split into several, or several merged into one
+    old_compact = [compact(x) for x in old]
+    new_compact = [compact(x) for x in new]
+
+    free_old = [i for i in range(len(old)) if i not in used_old]
+    free_new = [j for j in range(len(new)) if j not in used_new]
+
+    groups = [
+        (score, (i,), js)
+        for score, i, js in find_groups(
+            old_compact, free_old, new_compact, free_new
+        )
+    ] + [
+        (score, ins, (j,))
+        for score, j, ins in find_groups(
+            new_compact, free_new, old_compact, free_old
+        )
+    ]
+
+    groups.sort(key=lambda x: (-x[0], x[1], x[2]))
+
+    for _, olds, news in groups:
+        if is_free(olds, news):
+            assign(olds, news)
+
+    # Steps 3-4: slightly modified lines. SimHash shortlists the
+    # CANDIDATE_COUNT closest unmatched lines, then the real
+    # content + context score picks between them.
+    free_old = [
+        i for i in range(len(old))
+        if i not in used_old and old_norm[i]
+    ]
+    free_new = [
+        j for j in range(len(new))
+        if j not in used_new and new_norm[j]
+    ]
+
+    old_content_hash = {i: simhash(old_norm[i]) for i in free_old}
+    new_content_hash = {j: simhash(new_norm[j]) for j in free_new}
+    old_ctx_hash = {i: simhash(context(old, i)) for i in free_old}
+    new_ctx_hash = {j: simhash(context(new, j)) for j in free_new}
+
+    edited = []
+
+    for i in free_old:
+        ranked = heapq.nsmallest(
+            CANDIDATE_COUNT,
+            free_new,
             key=lambda j: (
-                0.6 * hamming(
-                    old_content_hash[i],
-                    new_content_hash[j]
+                CONTENT_WEIGHT * hamming(
+                    old_content_hash[i], new_content_hash[j]
                 )
-                + 0.4 * hamming(
-                    old_ctx_hash[i],
-                    new_ctx_hash[j]
+                + CONTEXT_WEIGHT * hamming(
+                    old_ctx_hash[i], new_ctx_hash[j]
                 ),
                 j
             )
-        )[:CANDIDATE_COUNT]
-
-        ranked = set(ranked) | {
-            j for j, s in enumerate(new_norm)
-            if s == old_norm[i]
-        }
+        )
 
         for j in ranked:
-            if not new_norm[j]:
-                continue
+            surrounding = cosine_vectors(old_ctx[i], new_ctx[j])
 
-            score = combined_similarity(old, new, i, j)
+            # Content score this pair needs to reach the threshold
+            needed = (
+                MIN_MATCH_SCORE - CONTEXT_WEIGHT * surrounding
+            ) / CONTENT_WEIGHT
 
-            if old_norm[i] == new_norm[j]:
-                context_score = cosine_similarity(
-                    context(old, i),
-                    context(new, j)
-                )
+            content = levenshtein_similarity(
+                old_norm[i], new_norm[j], max(0.0, needed)
+            )
 
-                candidates.append((
-                    2,
-                    1.0 + 0.001 * context_score,
-                    i,
-                    (j,)
-                ))
+            score = (
+                CONTENT_WEIGHT * content
+                + CONTEXT_WEIGHT * surrounding
+            )
 
-            elif score >= MIN_MATCH_SCORE:
-                candidates.append((1, score, i, (j,)))
+            if score >= MIN_MATCH_SCORE:
+                edited.append((score, i, j))
 
-    candidates.sort(
-        key=lambda x: (-x[0], -x[1], x[2], x[3])
-    )
+    edited.sort(key=lambda x: (-x[0], x[1], x[2]))
 
-    used_old = set()
-    used_new = set()
-    result = {}
-
-    # First, match identical lines
-    for priority, score, i, js in candidates:
-        if priority < 2:
-            continue
-
-        if i in used_old or any(
-            j in used_new for j in js
-        ):
-            continue
-
-        used_old.add(i)
-        used_new.update(js)
-        result[i] = js
-
-    # Next, detect lines that were split
-    split_candidates = []
-
-    for i in range(len(old)):
-        if i in used_old or not old_norm[i]:
-            continue
-
-        for j in range(len(new)):
-            if j in used_new:
-                continue
-
-            fragments = []
-
-            for k in range(
-                j,
-                min(len(new), j + MAX_SPLIT_LINES)
-            ):
-                if k in used_new:
-                    break
-
-                fragments.append(new_norm[k])
-
-                if len(fragments) < 2:
-                    continue
-
-                joined = " ".join(fragments)
-
-                score = levenshtein_similarity(
-                    old_norm[i], joined
-                )
-
-                if score >= MIN_SPLIT_SCORE and all(
-                    score > levenshtein_similarity(old_norm[i], fragment)
-                    for fragment in fragments
-                ):
-                    split_candidates.append((
-                        score,
-                        i,
-                        tuple(range(j, k + 1))
-                    ))
-
-    split_candidates.sort(
-        key=lambda x: (-x[0], x[1], x[2])
-    )
-
-    for score, i, js in split_candidates:
-        if i in used_old or any(
-            j in used_new for j in js
-        ):
-            continue
-
-        result[i] = js
-        used_old.add(i)
-        used_new.update(js)
-
-    # Finally, match slightly modified lines
-    for priority, score, i, js in candidates:
-        if priority != 1:
-            continue
-
-        if i in used_old or any(
-            j in used_new for j in js
-        ):
-            continue
-
-        result[i] = js
-        used_old.add(i)
-        used_new.update(js)
+    for _, i, j in edited:
+        if is_free((i,), (j,)):
+            assign((i,), (j,))
 
     return sorted(result.items())
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        'old', nargs='?', default='old.txt'
+    parser = argparse.ArgumentParser(
+        description="Print which lines of OLD map to which lines of NEW."
     )
-    parser.add_argument(
-        'new', nargs='?', default='new.txt'
-    )
+    parser.add_argument('old', help="old version of the file")
+    parser.add_argument('new', help="new version of the file")
 
     args = parser.parse_args()
 
-    with open(args.old, encoding='utf-8') as file:
+    with open(args.old, encoding='utf-8', errors='replace') as file:
         old = file.read().splitlines()
 
-    with open(args.new, encoding='utf-8') as file:
+    with open(args.new, encoding='utf-8', errors='replace') as file:
         new = file.read().splitlines()
 
     for i, indices in line_mappings(old, new):
