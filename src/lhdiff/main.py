@@ -311,10 +311,10 @@ def main():
         new = file.read().splitlines()
 
     for i, indices in line_mappings(old, new):
-        numbers = ", ".join(
+        numbers = ",".join(
             str(j + 1) for j in indices
         )
-        print(f"{i + 1} - {numbers}")
+        print(f"{i + 1}-{numbers}")
 
 
 if __name__ == '__main__':
