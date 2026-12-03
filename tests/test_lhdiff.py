@@ -32,11 +32,25 @@ class TestLineTracking(unittest.TestCase):
             [(1, (1,))]
         )
 
+    def test_line_splitting(self):
+        self.check_mapping(
+            "int a = 5;\nint b = 10;\nint sum = a + b;",
+            "int b = 10;\nint a = 5;\nint sum =\na + b;",
+            [(1, (2,)), (2, (1,)), (3, (3, 4))]
+        )
+
     def test_modified_line(self):
         self.check_mapping(
             "int sum = a + b;",
             "int total = a + b;",
             [(1, (1,))]
+        )
+
+    def test_edited_line_does_not_absorb_adjacent_brace(self):
+        self.check_mapping(
+            "before();\nposition.implicitWidening(IntBinding, positionTb);\nafter();",
+            "before();\nposition.implicitWidening(IntBinding, positionType);\n}\nafter();",
+            [(1, (1,)), (2, (2,)), (3, (4,))]
         )
 
     def test_repeated_lines(self):

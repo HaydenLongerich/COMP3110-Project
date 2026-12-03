@@ -7,7 +7,9 @@ import re
 from collections import Counter
 
 MIN_MATCH_SCORE = 0.60
+MIN_SPLIT_SCORE = 0.78
 CANDIDATE_COUNT = 15
+MAX_SPLIT_LINES = 4
 
 
 def normalize(line):
@@ -218,6 +220,61 @@ def line_mappings(old, new):
         used_old.add(i)
         used_new.update(js)
         result[i] = js
+
+    # Next, detect lines that were split
+    split_candidates = []
+
+    for i in range(len(old)):
+        if i in used_old or not old_norm[i]:
+            continue
+
+        for j in range(len(new)):
+            if j in used_new:
+                continue
+
+            fragments = []
+
+            for k in range(
+                j,
+                min(len(new), j + MAX_SPLIT_LINES)
+            ):
+                if k in used_new:
+                    break
+
+                fragments.append(new_norm[k])
+
+                if len(fragments) < 2:
+                    continue
+
+                joined = " ".join(fragments)
+
+                score = levenshtein_similarity(
+                    old_norm[i], joined
+                )
+
+                if score >= MIN_SPLIT_SCORE and all(
+                    score > levenshtein_similarity(old_norm[i], fragment)
+                    for fragment in fragments
+                ):
+                    split_candidates.append((
+                        score,
+                        i,
+                        tuple(range(j, k + 1))
+                    ))
+
+    split_candidates.sort(
+        key=lambda x: (-x[0], x[1], x[2])
+    )
+
+    for score, i, js in split_candidates:
+        if i in used_old or any(
+            j in used_new for j in js
+        ):
+            continue
+
+        result[i] = js
+        used_old.add(i)
+        used_new.update(js)
 
     # Finally, match slightly modified lines
     for priority, score, i, js in candidates:
