@@ -59,4 +59,4 @@ python -m unittest tests/test_lhdiff.py tests/test_lhdiff_cli.py tests/test_eval
 ```
 
 ## Results
-Provided Eclipse dataset (`results/old_dataset/`): **261/299 lines correct (87.3%)**. LHDiff in the paper scores 82.8% on this benchmark.
+Provided Eclipse dataset (`results/old_dataset/`): **265/299 lines correct (88.6%)**. LHDiff in the paper scores 82.8% on this benchmark.

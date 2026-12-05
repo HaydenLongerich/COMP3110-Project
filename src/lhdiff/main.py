@@ -1,5 +1,6 @@
 
 import argparse
+import bisect
 import difflib
 import hashlib
 import heapq
@@ -15,8 +16,21 @@ CONTENT_WEIGHT = 0.6
 CONTEXT_WEIGHT = 0.4
 
 
+TOKEN = re.compile(r'\w+|[^\w\s]')
+SYMBOL_SPACING = re.compile(r' ?([^\w\s]) ?')
+
+
 def normalize(line):
-    return " ".join(line.lower().split())
+    # Lowercase, collapse whitespace, and drop spaces next to symbols,
+    # so "start= stop+1;" and "start = stop + 1;" are the same line
+    line = " ".join(line.lower().split())
+    return SYMBOL_SPACING.sub(r'\1', line)
+
+
+def is_weak(line):
+    # Lines like "}", "try {" or "else {" appear all over a file, so
+    # on their own they say little about where they belong
+    return len(re.findall(r'\w+', line)) <= 1
 
 
 def compact(line):
@@ -95,7 +109,7 @@ def context(lines, index):
 
 
 def word_vector(text):
-    counts = Counter(text.split())
+    counts = Counter(TOKEN.findall(text))
     norm = math.sqrt(sum(x * x for x in counts.values()))
     return counts, norm
 
@@ -256,8 +270,25 @@ def line_mappings(old, new):
             i = block.a + offset
             j = block.b + offset
 
-            if old_norm[i]:
-                assign((i,), (j,))
+            # Blank lines are kept too: when diff lines them up
+            # between unchanged code, they really are the same line
+            assign((i,), (j,))
+
+    # Diff matches are in order, so each unmatched old line has a
+    # matching "gap" in the new file between its nearest anchors
+    anchor_old = sorted(result)
+    anchor_new = [result[i][0] for i in anchor_old]
+
+    def in_gap(i, j):
+        k = bisect.bisect_left(anchor_old, i)
+        lo = anchor_new[k - 1] if k else -1
+        hi = anchor_new[k] if k < len(anchor_old) else len(new)
+        return lo < j < hi
+
+    def allowed(i, j):
+        # A weak line like "}" may only match inside its own gap,
+        # not some lookalike hundreds of lines away
+        return not is_weak(old_norm[i]) or in_gap(i, j)
 
     old_ctx = [word_vector(context(old, i)) for i in range(len(old))]
     new_ctx = [word_vector(context(new, j)) for j in range(len(new))]
@@ -274,6 +305,8 @@ def line_mappings(old, new):
             continue
 
         for j in positions.get(line, ()):
+            if not allowed(i, j):
+                continue
             moved.append((
                 cosine_vectors(old_ctx[i], new_ctx[j]), i, j
             ))
@@ -329,9 +362,13 @@ def line_mappings(old, new):
     edited = []
 
     for i in free_old:
+        options = free_new
+        if is_weak(old_norm[i]):
+            options = [j for j in free_new if in_gap(i, j)]
+
         ranked = heapq.nsmallest(
             CANDIDATE_COUNT,
-            free_new,
+            options,
             key=lambda j: (
                 CONTENT_WEIGHT * hamming(
                     old_content_hash[i], new_content_hash[j]

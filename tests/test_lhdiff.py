@@ -39,6 +39,50 @@ class TestLineTracking(unittest.TestCase):
             [(1, (2,)), (2, (1,)), (3, (3, 4))]
         )
 
+    def test_spacing_around_symbols_is_ignored(self):
+        self.check_mapping(
+            "start= stop+1;",
+            "start = stop + 1;",
+            [(1, (1,))]
+        )
+
+    def test_blank_lines_between_unchanged_code_are_mapped(self):
+        self.check_mapping(
+            "int a = 5;\n\nint b = 10;",
+            "int a = 5;\n\nint b = 10;",
+            [(1, (1,)), (2, (2,)), (3, (3,))]
+        )
+
+    def test_brace_is_not_matched_far_from_its_neighbours(self):
+        # The old "}" was deleted; the only other "}" left is in
+        # an unrelated spot further down the file
+        old = "\n".join([
+            "void first() {",
+            "    run();",
+            "    if (ready) {",
+            "        go();",
+            "    }",
+            "}",
+            "int x = 1;",
+            "int y = 2;",
+            "int z = 3;",
+        ])
+        new = "\n".join([
+            "void first() {",
+            "    run();",
+            "    go();",
+            "}",
+            "int x = 1;",
+            "int y = 2;",
+            "int z = 3;",
+            "void second() {",
+            "}",
+        ])
+        result = dict(line_mappings(old.splitlines(), new.splitlines()))
+
+        self.assertNotIn(4, result)  # "    }" (0-based 4) stays unmapped
+        self.assertEqual(result[5], (3,))  # closing brace of first()
+
     def test_line_merging(self):
         self.check_mapping(
             "start();\nint sum =\na + b;\nend();",
