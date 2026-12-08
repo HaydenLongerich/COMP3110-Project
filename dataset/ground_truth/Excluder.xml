@@ -1,0 +1,21 @@
+<TEST NAME="Excluder" FILE="Excluder.java">
+  <!-- extract method: every "if (...) return true;" check became its own method -->
+  <LOCATION ORIG="158" NEW="158" />
+  <LOCATION ORIG="159" NEW="168" />
+  <LOCATION ORIG="160" NEW="-1" />
+  <LOCATION ORIG="163" NEW="172" />
+  <LOCATION ORIG="164" NEW="173" />
+  <LOCATION ORIG="168" NEW="161" />
+  <LOCATION ORIG="169" NEW="-1" />
+  <LOCATION ORIG="172" NEW="177" />
+  <LOCATION ORIG="173" NEW="180" />
+  <LOCATION ORIG="174" NEW="181" />
+  <LOCATION ORIG="179" NEW="163" />
+  <LOCATION ORIG="183" NEW="185" />
+  <LOCATION ORIG="184" NEW="186" />
+  <LOCATION ORIG="185" NEW="189" />
+  <LOCATION ORIG="186" NEW="190" />
+  <LOCATION ORIG="187" NEW="191" />
+  <LOCATION ORIG="188" NEW="192" />
+  <LOCATION ORIG="193" NEW="195" />
+</TEST>

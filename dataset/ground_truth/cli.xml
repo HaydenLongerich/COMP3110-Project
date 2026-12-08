@@ -1,0 +1,43 @@
+<TEST NAME="cli" FILE="cli.py">
+  <!-- module-level optional imports (dotenv, ssl, importlib.metadata) moved -->
+  <!-- 470-700 lines down into the functions that use them; the ssl import was -->
+  <!-- copied into two functions, so both copies are accepted. The old -->
+  <!-- "if dotenv is None:" / "if ssl is None:" checks became "except -->
+  <!-- ImportError:" lines, which is a judgment call, so they are not tracked. -->
+  <LOCATION ORIG="11" NEW="11" />
+  <LOCATION ORIG="12" NEW="-1" />
+  <LOCATION ORIG="13" NEW="-1" />
+  <LOCATION ORIG="21" NEW="19" />
+  <LOCATION ORIG="23" NEW="599" />
+  <LOCATION ORIG="24" NEW="600" />
+  <LOCATION ORIG="25" NEW="601" />
+  <LOCATION ORIG="26" NEW="-1" />
+  <LOCATION ORIG="28" NEW="677" >
+    <ALT NEW="718"/>
+  </LOCATION>
+  <LOCATION ORIG="29" NEW="678" >
+    <ALT NEW="719"/>
+  </LOCATION>
+  <LOCATION ORIG="30" NEW="679" >
+    <ALT NEW="720"/>
+  </LOCATION>
+  <LOCATION ORIG="31" NEW="-1" />
+  <LOCATION ORIG="33" NEW="496" />
+  <LOCATION ORIG="34" NEW="497" />
+  <LOCATION ORIG="35" NEW="498" />
+  <LOCATION ORIG="36" NEW="499" />
+  <LOCATION ORIG="38" NEW="499" >
+    <ALT NEW="500"/>
+  </LOCATION>
+  <LOCATION ORIG="40" NEW="501" />
+  <LOCATION ORIG="41" NEW="-1" />
+  <LOCATION ORIG="42" NEW="-1" />
+  <LOCATION ORIG="46" NEW="502" />
+  <LOCATION ORIG="523" NEW="504" />
+  <LOCATION ORIG="619" NEW="602" />
+  <LOCATION ORIG="695" NEW="680" />
+  <LOCATION ORIG="731" NEW="716" />
+  <LOCATION ORIG="732" NEW="723" >
+    <ALT NEW="721"/>
+  </LOCATION>
+</TEST>

@@ -1,0 +1,22 @@
+<TEST NAME="Assert" FILE="Assert.java">
+  <!-- expectThrows renamed to assertThrows, the old void assertThrows deleted, -->
+  <!-- message overload added (it now holds the old body); long lines split -->
+  <LOCATION ORIG="980" NEW="-1" />
+  <LOCATION ORIG="981" NEW="-1" />
+  <LOCATION ORIG="985" NEW="970" />
+  <LOCATION ORIG="986" NEW="971" />
+  <LOCATION ORIG="996" NEW="981" >
+    <ALT NEW="982"/>
+    <ALT NEW="1000"/>
+    <ALT NEW="1001"/>
+  </LOCATION>
+  <LOCATION ORIG="997" NEW="1002" />
+  <LOCATION ORIG="1013" NEW="1018" >
+    <ALT NEW="1019"/>
+  </LOCATION>
+  <LOCATION ORIG="1021" NEW="1027" >
+    <ALT NEW="1028"/>
+  </LOCATION>
+  <LOCATION ORIG="1022" NEW="1029" />
+  <LOCATION ORIG="1023" NEW="1030" />
+</TEST>

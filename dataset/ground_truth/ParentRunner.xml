@@ -1,0 +1,34 @@
+<TEST NAME="ParentRunner" FILE="ParentRunner.java">
+  <!-- inner class ChildrenAwareStatement and statementHasTestsToRun removed; -->
+  <!-- isAnyChildNotIgnored renamed/inverted to areAllChildrenIgnored; runChildren -->
+  <!-- signature merged onto one line; Javadoc reflowed -->
+  <LOCATION ORIG="78" NEW="-1" />
+  <LOCATION ORIG="82" NEW="-1" />
+  <LOCATION ORIG="186" NEW="169" />
+  <LOCATION ORIG="187" NEW="170" />
+  <LOCATION ORIG="188" NEW="171" />
+  <LOCATION ORIG="189" NEW="172" />
+  <LOCATION ORIG="191" NEW="174" />
+  <LOCATION ORIG="196" NEW="-1" />
+  <LOCATION ORIG="198" NEW="-1" />
+  <LOCATION ORIG="202" NEW="-1" />
+  <LOCATION ORIG="207" NEW="179" />
+  <LOCATION ORIG="208" NEW="180" />
+  <LOCATION ORIG="209" NEW="181" />
+  <LOCATION ORIG="210" NEW="182" />
+  <LOCATION ORIG="214" NEW="185" />
+  <LOCATION ORIG="273" NEW="244" />
+  <LOCATION ORIG="274" NEW="245" />
+  <LOCATION ORIG="278" NEW="248" />
+  <LOCATION ORIG="285" NEW="255" >
+    <ALT NEW="257"/>
+  </LOCATION>
+  <LOCATION ORIG="286" NEW="257" >
+    <ALT NEW="258"/>
+  </LOCATION>
+  <LOCATION ORIG="287" NEW="258" />
+  <LOCATION ORIG="293" NEW="264" />
+  <LOCATION ORIG="294" NEW="264" />
+  <LOCATION ORIG="295" NEW="265" />
+  <LOCATION ORIG="297" NEW="267" />
+</TEST>

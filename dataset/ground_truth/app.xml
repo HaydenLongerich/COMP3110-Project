@@ -1,0 +1,22 @@
+<TEST NAME="app" FILE="app.py">
+  <!-- one-line "a or b or c" defaults and a conditional expression rewritten -->
+  <!-- as if/else blocks (splits); default host/port constants moved into them -->
+  <LOCATION ORIG="963" NEW="973" />
+  <LOCATION ORIG="964" NEW="980" />
+  <LOCATION ORIG="965" NEW="963" />
+  <LOCATION ORIG="966" NEW="964" />
+  <LOCATION ORIG="971" NEW="969" >
+    <ALT NEW="971"/>
+  </LOCATION>
+  <LOCATION ORIG="972" NEW="-1" />
+  <LOCATION ORIG="973" NEW="975" >
+    <ALT NEW="976"/>
+  </LOCATION>
+  <LOCATION ORIG="2149" NEW="2157" />
+  <LOCATION ORIG="2150" NEW="2157" />
+  <LOCATION ORIG="2151" NEW="2156" />
+  <LOCATION ORIG="2152" NEW="2158" >
+    <ALT NEW="2159"/>
+  </LOCATION>
+  <LOCATION ORIG="2154" NEW="2161" />
+</TEST>

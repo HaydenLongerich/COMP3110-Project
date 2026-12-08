@@ -1,0 +1,19 @@
+<TEST NAME="sessions" FILE="sessions.py">
+  <!-- 14 parameter lines of request() packed onto 3 lines (merges); -->
+  <!-- spacing around = and # cleaned up -->
+  <LOCATION ORIG="117" NEW="117" />
+  <LOCATION ORIG="435" NEW="435" />
+  <LOCATION ORIG="436" NEW="436" />
+  <LOCATION ORIG="438" NEW="436" />
+  <LOCATION ORIG="440" NEW="436" />
+  <LOCATION ORIG="441" NEW="437" />
+  <LOCATION ORIG="443" NEW="437" />
+  <LOCATION ORIG="445" NEW="438" />
+  <LOCATION ORIG="447" NEW="438" />
+  <LOCATION ORIG="449" NEW="438" />
+  <LOCATION ORIG="487" NEW="476" />
+  <LOCATION ORIG="488" NEW="477" />
+  <LOCATION ORIG="492" NEW="481" />
+  <LOCATION ORIG="497" NEW="486" />
+  <LOCATION ORIG="582" NEW="571" />
+</TEST>

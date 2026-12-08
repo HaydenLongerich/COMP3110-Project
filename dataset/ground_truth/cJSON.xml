@@ -1,0 +1,36 @@
+<TEST NAME="cJSON" FILE="cJSON.c">
+  <!-- print_object: the special case for empty objects (30 lines) deleted, -->
+  <!-- offset variable i renamed output_offset, depth++ replaced by depth + 1. -->
+  <!-- Lines 1346/1357/1374 are deleted, but identical copies of them survive at -->
+  <!-- 1369/1460/1457. Old i was both the offset (now output_offset) and a loop -->
+  <!-- counter (now a local i at 1418), so both are accepted; old j (line 1321) -->
+  <!-- could be read as moved or deleted, so it is not tracked. -->
+  <LOCATION ORIG="789" NEW="789" />
+  <LOCATION ORIG="1315" NEW="1315" />
+  <LOCATION ORIG="1319" NEW="1319" />
+  <LOCATION ORIG="1320" NEW="1320" >
+    <ALT NEW="1418"/>
+  </LOCATION>
+  <LOCATION ORIG="1323" NEW="-1" />
+  <LOCATION ORIG="1330" NEW="-1" />
+  <LOCATION ORIG="1333" NEW="-1" />
+  <LOCATION ORIG="1338" NEW="-1" />
+  <LOCATION ORIG="1340" NEW="-1" />
+  <LOCATION ORIG="1346" NEW="-1" />
+  <LOCATION ORIG="1357" NEW="-1" />
+  <LOCATION ORIG="1361" NEW="1329" />
+  <LOCATION ORIG="1362" NEW="1330" />
+  <LOCATION ORIG="1369" NEW="1337" />
+  <LOCATION ORIG="1374" NEW="-1" />
+  <LOCATION ORIG="1378" NEW="-1" />
+  <LOCATION ORIG="1383" NEW="1350" />
+  <LOCATION ORIG="1388" NEW="1355" />
+  <LOCATION ORIG="1392" NEW="1359" />
+  <LOCATION ORIG="1396" NEW="1363" />
+  <LOCATION ORIG="1416" NEW="1383" />
+  <LOCATION ORIG="1444" NEW="1411" />
+  <LOCATION ORIG="1451" NEW="1419" />
+  <LOCATION ORIG="1457" NEW="1425" />
+  <LOCATION ORIG="1458" NEW="1426" />
+  <LOCATION ORIG="1460" NEW="1428" />
+</TEST>

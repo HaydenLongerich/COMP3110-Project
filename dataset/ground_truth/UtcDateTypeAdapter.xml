@@ -1,0 +1,13 @@
+<TEST NAME="UtcDateTypeAdapter" FILE="UtcDateTypeAdapter.java">
+  <!-- switch on in.peek() rewritten as if/else -->
+  <LOCATION ORIG="21" NEW="21" />
+  <LOCATION ORIG="47" NEW="48" />
+  <LOCATION ORIG="48" NEW="49" />
+  <LOCATION ORIG="49" NEW="49" />
+  <LOCATION ORIG="50" NEW="50" />
+  <LOCATION ORIG="51" NEW="51" />
+  <LOCATION ORIG="52" NEW="52" />
+  <LOCATION ORIG="53" NEW="53" />
+  <LOCATION ORIG="54" NEW="54" />
+  <LOCATION ORIG="56" NEW="56" />
+</TEST>

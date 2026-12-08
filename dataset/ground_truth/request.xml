@@ -1,0 +1,17 @@
+<TEST NAME="request" FILE="request.js">
+  <!-- comma-first var list turned into separate var statements and reordered -->
+  <!-- (utils moved down); hand-written Basic auth parsing replaced by basic-auth -->
+  <LOCATION ORIG="7" NEW="7" />
+  <LOCATION ORIG="8" NEW="9" />
+  <LOCATION ORIG="9" NEW="12" />
+  <LOCATION ORIG="10" NEW="10" />
+  <LOCATION ORIG="11" NEW="11" />
+  <LOCATION ORIG="12" NEW="13" />
+  <LOCATION ORIG="320" NEW="321" />
+  <LOCATION ORIG="321" NEW="-1" />
+  <LOCATION ORIG="322" NEW="322" />
+  <LOCATION ORIG="326" NEW="-1" />
+  <LOCATION ORIG="327" NEW="-1" />
+  <LOCATION ORIG="332" NEW="-1" />
+  <LOCATION ORIG="334" NEW="328" />
+</TEST>

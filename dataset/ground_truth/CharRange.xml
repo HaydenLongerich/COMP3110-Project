@@ -1,0 +1,22 @@
+<TEST NAME="CharRange" FILE="CharRange.java">
+  <!-- empty-range check pulled out into a new isEmpty() method and moved to the -->
+  <!-- front of the if/else chain; lowEmpty/highEmpty locals inlined -->
+  <LOCATION ORIG="60" NEW="60" />
+  <LOCATION ORIG="61" NEW="64" />
+  <LOCATION ORIG="62" NEW="65" />
+  <LOCATION ORIG="63" NEW="61" />
+  <LOCATION ORIG="64" NEW="62" />
+  <LOCATION ORIG="65" NEW="63" />
+  <LOCATION ORIG="66" NEW="-1" />
+  <LOCATION ORIG="67" NEW="66" />
+  <LOCATION ORIG="69" NEW="67" />
+  <LOCATION ORIG="272" NEW="273" />
+  <LOCATION ORIG="273" NEW="277" />
+  <LOCATION ORIG="274" NEW="270" />
+  <LOCATION ORIG="275" NEW="271" />
+  <LOCATION ORIG="277" NEW="273" />
+  <LOCATION ORIG="278" NEW="275" />
+  <LOCATION ORIG="280" NEW="277" />
+  <LOCATION ORIG="281" NEW="279" />
+  <LOCATION ORIG="332" NEW="330" />
+</TEST>

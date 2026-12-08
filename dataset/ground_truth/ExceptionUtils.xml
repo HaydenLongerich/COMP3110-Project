@@ -1,0 +1,22 @@
+<TEST NAME="ExceptionUtils" FILE="ExceptionUtils.java">
+  <!-- two copies of the throwable search loop merged into one shared indexOf(); -->
+  <!-- both old loops map to the one new loop -->
+  <LOCATION ORIG="585" NEW="585" />
+  <LOCATION ORIG="586" NEW="586" />
+  <LOCATION ORIG="593" NEW="-1" />
+  <LOCATION ORIG="594" NEW="-1" />
+  <LOCATION ORIG="597" NEW="602" />
+  <LOCATION ORIG="598" NEW="603" />
+  <LOCATION ORIG="599" NEW="604" />
+  <LOCATION ORIG="603" NEW="602" />
+  <LOCATION ORIG="604" NEW="603" />
+  <LOCATION ORIG="605" NEW="604" />
+  <LOCATION ORIG="698" NEW="696" />
+  <LOCATION ORIG="699" NEW="697" />
+  <LOCATION ORIG="965" NEW="963" />
+  <LOCATION ORIG="969" NEW="-1" />
+  <LOCATION ORIG="972" NEW="967" />
+  <LOCATION ORIG="973" NEW="-1" />
+  <LOCATION ORIG="974" NEW="-1" />
+  <LOCATION ORIG="979" NEW="969" />
+</TEST>

@@ -1,0 +1,17 @@
+<TEST NAME="AnnotationValidator" FILE="AnnotationValidator.java">
+  <!-- List<Throwable> -> List<Exception>, Collections.emptyList() -> a constant; -->
+  <!-- the same edit repeated in three near-identical methods -->
+  <LOCATION ORIG="1" NEW="1" />
+  <LOCATION ORIG="5" NEW="3" />
+  <LOCATION ORIG="6" NEW="7" />
+  <LOCATION ORIG="17" NEW="18" />
+  <LOCATION ORIG="22" NEW="26" />
+  <LOCATION ORIG="26" NEW="30" />
+  <LOCATION ORIG="27" NEW="31" />
+  <LOCATION ORIG="34" NEW="38" />
+  <LOCATION ORIG="38" NEW="42" />
+  <LOCATION ORIG="39" NEW="43" />
+  <LOCATION ORIG="47" NEW="51" />
+  <LOCATION ORIG="51" NEW="55" />
+  <LOCATION ORIG="52" NEW="56" />
+</TEST>

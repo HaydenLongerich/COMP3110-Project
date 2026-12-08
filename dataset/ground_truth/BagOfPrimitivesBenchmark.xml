@@ -1,0 +1,16 @@
+<TEST NAME="BagOfPrimitivesBenchmark" FILE="BagOfPrimitivesBenchmark.java">
+  <!-- if/else-if chain on name rewritten as a switch -->
+  <LOCATION ORIG="66" NEW="66" />
+  <LOCATION ORIG="67" NEW="68" >
+    <ALT NEW="67"/>
+  </LOCATION>
+  <LOCATION ORIG="68" NEW="69" />
+  <LOCATION ORIG="69" NEW="71" />
+  <LOCATION ORIG="70" NEW="72" />
+  <LOCATION ORIG="71" NEW="74" />
+  <LOCATION ORIG="72" NEW="75" />
+  <LOCATION ORIG="73" NEW="77" />
+  <LOCATION ORIG="74" NEW="78" />
+  <LOCATION ORIG="75" NEW="80" />
+  <LOCATION ORIG="76" NEW="81" />
+</TEST>

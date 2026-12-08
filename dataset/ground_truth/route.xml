@@ -1,0 +1,23 @@
+<TEST NAME="route" FILE="route.js">
+  <!-- try/catch around layer.handle moved into new Layer methods -->
+  <!-- (handle_error / handle_request); next_layer renamed next; idx moved up -->
+  <LOCATION ORIG="66" NEW="67" />
+  <LOCATION ORIG="79" NEW="68" />
+  <LOCATION ORIG="80" NEW="83" />
+  <LOCATION ORIG="81" NEW="84" />
+  <LOCATION ORIG="90" NEW="93" />
+  <LOCATION ORIG="91" NEW="94" />
+  <LOCATION ORIG="94" NEW="-1" />
+  <LOCATION ORIG="95" NEW="97" />
+  <LOCATION ORIG="96" NEW="-1" />
+  <LOCATION ORIG="97" NEW="-1" />
+  <LOCATION ORIG="101" NEW="98" />
+  <LOCATION ORIG="103" NEW="-1" />
+  <LOCATION ORIG="108" NEW="-1" />
+  <LOCATION ORIG="113" NEW="100" />
+  <LOCATION ORIG="158" NEW="146" />
+  <LOCATION ORIG="159" NEW="147" />
+  <LOCATION ORIG="179" NEW="-1" />
+  <LOCATION ORIG="180" NEW="170" />
+  <LOCATION ORIG="183" NEW="171" />
+</TEST>

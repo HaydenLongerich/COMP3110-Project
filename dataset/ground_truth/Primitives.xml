@@ -1,0 +1,23 @@
+<TEST NAME="Primitives" FILE="Primitives.java">
+  <!-- lookup maps replaced by == chains; method bodies rewritten -->
+  <LOCATION ORIG="20" NEW="19" />
+  <LOCATION ORIG="21" NEW="-1" />
+  <LOCATION ORIG="31" NEW="27" />
+  <LOCATION ORIG="32" NEW="28" />
+  <LOCATION ORIG="33" NEW="-1" />
+  <LOCATION ORIG="37" NEW="-1" />
+  <LOCATION ORIG="48" NEW="-1" />
+  <LOCATION ORIG="62" NEW="-1" />
+  <LOCATION ORIG="71" NEW="33" />
+  <LOCATION ORIG="72" NEW="34" />
+  <LOCATION ORIG="81" NEW="43" />
+  <LOCATION ORIG="82" NEW="44" />
+  <LOCATION ORIG="83" NEW="-1" />
+  <LOCATION ORIG="95" NEW="65" />
+  <LOCATION ORIG="97" NEW="64" />
+  <LOCATION ORIG="98" NEW="-1" />
+  <LOCATION ORIG="100" NEW="75" />
+  <LOCATION ORIG="112" NEW="88" />
+  <LOCATION ORIG="114" NEW="87" />
+  <LOCATION ORIG="117" NEW="98" />
+</TEST>

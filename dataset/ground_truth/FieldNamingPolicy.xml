@@ -1,0 +1,21 @@
+<TEST NAME="FieldNamingPolicy" FILE="FieldNamingPolicy.java">
+  <!-- upperCaseFirstLetter rewritten: while loop -> for loop, variables renamed, -->
+  <!-- helper method modifyString inlined -->
+  <LOCATION ORIG="161" NEW="161" />
+  <LOCATION ORIG="162" NEW="-1" />
+  <LOCATION ORIG="163" NEW="162" />
+  <LOCATION ORIG="164" NEW="166" />
+  <LOCATION ORIG="165" NEW="163" />
+  <LOCATION ORIG="167" NEW="164" />
+  <LOCATION ORIG="168" NEW="164" />
+  <LOCATION ORIG="169" NEW="-1" />
+  <LOCATION ORIG="172" NEW="-1" />
+  <LOCATION ORIG="176" NEW="167" />
+  <LOCATION ORIG="177" NEW="171" />
+  <LOCATION ORIG="178" NEW="176" >
+    <ALT NEW="173"/>
+  </LOCATION>
+  <LOCATION ORIG="180" NEW="168" />
+  <LOCATION ORIG="184" NEW="-1" />
+  <LOCATION ORIG="186" NEW="-1" />
+</TEST>

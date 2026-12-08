@@ -1,0 +1,26 @@
+<TEST NAME="helpers" FILE="helpers.py">
+  <!-- stream_with_context: docstring reworded, ctx lookup merged into a walrus, -->
+  <!-- "yield None" moved out of the with block; the docstring has two copies of -->
+  <!-- the same example code -->
+  <LOCATION ORIG="75" NEW="77" />
+  <LOCATION ORIG="76" NEW="78" />
+  <LOCATION ORIG="79" NEW="81" />
+  <LOCATION ORIG="80" NEW="82" />
+  <LOCATION ORIG="81" NEW="83" />
+  <LOCATION ORIG="84" NEW="87" />
+  <LOCATION ORIG="88" NEW="93" />
+  <LOCATION ORIG="91" NEW="96" />
+  <LOCATION ORIG="92" NEW="97" />
+  <LOCATION ORIG="93" NEW="98" />
+  <LOCATION ORIG="108" NEW="114" />
+  <LOCATION ORIG="109" NEW="115" />
+  <LOCATION ORIG="110" NEW="115" />
+  <LOCATION ORIG="111" NEW="116" />
+  <LOCATION ORIG="115" NEW="130" />
+  <LOCATION ORIG="118" NEW="126" />
+  <LOCATION ORIG="124" NEW="131" />
+  <LOCATION ORIG="127" NEW="135" />
+  <LOCATION ORIG="130" NEW="138" />
+  <LOCATION ORIG="134" NEW="141" />
+  <LOCATION ORIG="136" NEW="143" />
+</TEST>

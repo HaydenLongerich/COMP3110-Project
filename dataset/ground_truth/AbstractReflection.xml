@@ -1,0 +1,24 @@
+<TEST NAME="AbstractReflection" FILE="AbstractReflection.java">
+  <!-- three if-statements in setAccessible merged into one boolean return; -->
+  <!-- null check removed from setAccessibleTrue; Javadoc reworded -->
+  <LOCATION ORIG="128" NEW="128" />
+  <LOCATION ORIG="129" NEW="129" />
+  <LOCATION ORIG="131" NEW="131" />
+  <LOCATION ORIG="133" NEW="133" />
+  <LOCATION ORIG="134" NEW="134" />
+  <LOCATION ORIG="139" NEW="139" />
+  <LOCATION ORIG="140" NEW="140" />
+  <LOCATION ORIG="143" NEW="140" />
+  <LOCATION ORIG="146" NEW="140" />
+  <LOCATION ORIG="150" NEW="144" />
+  <LOCATION ORIG="151" NEW="-1" />
+  <LOCATION ORIG="153" NEW="149" />
+  <LOCATION ORIG="154" NEW="150" />
+  <LOCATION ORIG="159" NEW="155" />
+  <LOCATION ORIG="160" NEW="-1" />
+  <LOCATION ORIG="161" NEW="156" />
+  <LOCATION ORIG="162" NEW="157" />
+  <LOCATION ORIG="163" NEW="158" />
+  <LOCATION ORIG="165" NEW="160" />
+  <LOCATION ORIG="167" NEW="-1" />
+</TEST>

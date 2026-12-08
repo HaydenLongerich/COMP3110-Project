@@ -1,0 +1,21 @@
+<TEST NAME="scaffold" FILE="scaffold.py">
+  <!-- error checks moved out of register_error_handler into -->
+  <!-- _get_exc_class_and_code (the try/except block moved down into it); -->
+  <!-- the 3-line assert became an if/raise -->
+  <LOCATION ORIG="700" NEW="728" />
+  <LOCATION ORIG="701" NEW="729" />
+  <LOCATION ORIG="707" NEW="717" />
+  <LOCATION ORIG="708" NEW="700" />
+  <LOCATION ORIG="709" NEW="719" />
+  <LOCATION ORIG="710" NEW="720" />
+  <LOCATION ORIG="711" NEW="721" />
+  <LOCATION ORIG="712" NEW="722" />
+  <LOCATION ORIG="713" NEW="723" />
+  <LOCATION ORIG="714" NEW="724" />
+  <LOCATION ORIG="716" NEW="701" />
+  <LOCATION ORIG="730" NEW="716" />
+  <LOCATION ORIG="731" NEW="718" />
+  <LOCATION ORIG="732" NEW="725" />
+  <LOCATION ORIG="735" NEW="735" />
+  <LOCATION ORIG="736" NEW="735" />
+</TEST>

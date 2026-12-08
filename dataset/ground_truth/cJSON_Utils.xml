@@ -1,0 +1,42 @@
+<TEST NAME="cJSON_Utils" FILE="cJSON_Utils.c">
+  <!-- cJSONUtils_SortList: ptr renamed (current_item / result_tail), NULL checks -->
+  <!-- made explicit, and the two mirror-image merge branches folded into one -->
+  <!-- "smaller" branch, so lines from both old branches map to the same new line -->
+  <LOCATION ORIG="1036" NEW="1036" />
+  <LOCATION ORIG="1037" NEW="1037" />
+  <LOCATION ORIG="1039" NEW="1041" />
+  <LOCATION ORIG="1042" NEW="1044" />
+  <LOCATION ORIG="1045" NEW="1047" />
+  <LOCATION ORIG="1048" NEW="1050" />
+  <LOCATION ORIG="1050" NEW="1052" />
+  <LOCATION ORIG="1053" NEW="1055" />
+  <LOCATION ORIG="1057" NEW="1059" />
+  <LOCATION ORIG="1058" NEW="1060" />
+  <LOCATION ORIG="1062" NEW="1064" />
+  <LOCATION ORIG="1066" NEW="1068" />
+  <LOCATION ORIG="1069" NEW="1071" />
+  <LOCATION ORIG="1078" NEW="1080" />
+  <LOCATION ORIG="1080" NEW="1083" >
+    <ALT NEW="1082"/>
+  </LOCATION>
+  <LOCATION ORIG="1084" NEW="1095" />
+  <LOCATION ORIG="1087" NEW="1098" >
+    <ALT NEW="1099"/>
+  </LOCATION>
+  <LOCATION ORIG="1092" NEW="1104" />
+  <LOCATION ORIG="1093" NEW="1105" />
+  <LOCATION ORIG="1094" NEW="1106" />
+  <LOCATION ORIG="1100" NEW="1095" />
+  <LOCATION ORIG="1103" NEW="1098" >
+    <ALT NEW="1099"/>
+  </LOCATION>
+  <LOCATION ORIG="1108" NEW="1104" />
+  <LOCATION ORIG="1109" NEW="1105" />
+  <LOCATION ORIG="1110" NEW="1106" />
+  <LOCATION ORIG="1115" NEW="1119" />
+  <LOCATION ORIG="1122" NEW="1126" />
+  <LOCATION ORIG="1123" NEW="1127" />
+  <LOCATION ORIG="1132" NEW="1136" />
+  <LOCATION ORIG="1133" NEW="1137" />
+  <LOCATION ORIG="1136" NEW="1140" />
+</TEST>

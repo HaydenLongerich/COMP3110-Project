@@ -1,0 +1,24 @@
+<TEST NAME="auth" FILE="auth.py">
+  <!-- thread-local attribute renamed self.tl -> self._thread_local everywhere; -->
+  <!-- local num_401_calls inlined (line 177 deleted) -->
+  <LOCATION ORIG="68" NEW="68" />
+  <LOCATION ORIG="72" NEW="72" />
+  <LOCATION ORIG="74" NEW="74" />
+  <LOCATION ORIG="76" NEW="76" />
+  <LOCATION ORIG="82" NEW="82" />
+  <LOCATION ORIG="84" NEW="84" />
+  <LOCATION ORIG="124" NEW="124" />
+  <LOCATION ORIG="127" NEW="127" />
+  <LOCATION ORIG="128" NEW="128" />
+  <LOCATION ORIG="149" NEW="149" />
+  <LOCATION ORIG="168" NEW="168" />
+  <LOCATION ORIG="173" NEW="173" />
+  <LOCATION ORIG="176" NEW="176" />
+  <LOCATION ORIG="177" NEW="-1" />
+  <LOCATION ORIG="180" NEW="179" />
+  <LOCATION ORIG="182" NEW="181" />
+  <LOCATION ORIG="202" NEW="201" />
+  <LOCATION ORIG="212" NEW="211" />
+  <LOCATION ORIG="218" NEW="217" />
+  <LOCATION ORIG="221" NEW="220" />
+</TEST>

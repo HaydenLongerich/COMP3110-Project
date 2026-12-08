@@ -1,0 +1,22 @@
+<TEST NAME="cJSON_add_item" FILE="cJSON_add_item.c">
+  <!-- cJSON_AddItemToObject moved down below the #if block; the body of -->
+  <!-- cJSON_AddItemToObjectCS extracted into a new add_item_to_object() that both -->
+  <!-- functions now call -->
+  <LOCATION ORIG="1882" NEW="1930" />
+  <LOCATION ORIG="1889" NEW="-1" />
+  <LOCATION ORIG="1890" NEW="1932" >
+    <ALT NEW="1917"/>
+  </LOCATION>
+  <LOCATION ORIG="1891" NEW="-1" />
+  <LOCATION ORIG="1892" NEW="1924" />
+  <LOCATION ORIG="1895" NEW="1882" />
+  <LOCATION ORIG="1910" NEW="1935" />
+  <LOCATION ORIG="1913" NEW="1900" />
+  <LOCATION ORIG="1915" NEW="1902" />
+  <LOCATION ORIG="1917" NEW="1905" />
+  <LOCATION ORIG="1919" NEW="1907" />
+  <LOCATION ORIG="1921" NEW="1912" />
+  <LOCATION ORIG="1922" NEW="1913" />
+  <LOCATION ORIG="1923" NEW="1927" />
+  <LOCATION ORIG="1943" NEW="1958" />
+</TEST>

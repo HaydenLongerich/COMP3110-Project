@@ -1,0 +1,17 @@
+<TEST NAME="utils" FILE="utils.py">
+  <!-- nested function parse_header moved up to module level (about 30 lines -->
+  <!-- earlier) and renamed to _parse_content_type_header -->
+  <LOCATION ORIG="449" NEW="479" />
+  <LOCATION ORIG="455" NEW="449" />
+  <LOCATION ORIG="457" NEW="458" />
+  <LOCATION ORIG="458" NEW="459" />
+  <LOCATION ORIG="459" NEW="459" />
+  <LOCATION ORIG="461" NEW="461" />
+  <LOCATION ORIG="462" NEW="462" />
+  <LOCATION ORIG="463" NEW="463" />
+  <LOCATION ORIG="465" NEW="465" />
+  <LOCATION ORIG="466" NEW="466" />
+  <LOCATION ORIG="467" NEW="467" />
+  <LOCATION ORIG="468" NEW="477" />
+  <LOCATION ORIG="475" NEW="491" />
+</TEST>

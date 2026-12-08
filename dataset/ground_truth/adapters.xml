@@ -1,0 +1,20 @@
+<TEST NAME="adapters" FILE="adapters.py">
+  <!-- nested if flattened into if/elif/else (one indent level less), result kept -->
+  <!-- in a local `manager`; the two branches have identical keyword lines -->
+  <LOCATION ORIG="22" NEW="22" />
+  <LOCATION ORIG="158" NEW="158" />
+  <LOCATION ORIG="159" NEW="160" />
+  <LOCATION ORIG="160" NEW="161" />
+  <LOCATION ORIG="161" NEW="162" />
+  <LOCATION ORIG="163" NEW="164" />
+  <LOCATION ORIG="165" NEW="166" />
+  <LOCATION ORIG="167" NEW="168" />
+  <LOCATION ORIG="170" NEW="171" />
+  <LOCATION ORIG="171" NEW="172" />
+  <LOCATION ORIG="172" NEW="173" />
+  <LOCATION ORIG="175" NEW="176" />
+  <LOCATION ORIG="178" NEW="179" />
+  <LOCATION ORIG="180" NEW="181" />
+  <LOCATION ORIG="304" NEW="305" />
+  <LOCATION ORIG="305" NEW="307" />
+</TEST>

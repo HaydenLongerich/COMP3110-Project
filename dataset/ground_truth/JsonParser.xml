@@ -1,0 +1,29 @@
+<TEST NAME="JsonParser" FILE="JsonParser.java">
+  <!-- methods renamed to static parseString/parseReader and moved; deprecated -->
+  <!-- wrappers with the old signatures were added. An old signature line can map -->
+  <!-- to the renamed method (same body) or the new wrapper (same text), so both -->
+  <!-- are accepted. -->
+  <LOCATION ORIG="34" NEW="34" />
+  <LOCATION ORIG="42" NEW="-1" />
+  <LOCATION ORIG="44" NEW="46" >
+    <ALT NEW="97"/>
+  </LOCATION>
+  <LOCATION ORIG="45" NEW="47" />
+  <LOCATION ORIG="51" NEW="53" />
+  <LOCATION ORIG="56" NEW="57" >
+    <ALT NEW="103"/>
+  </LOCATION>
+  <LOCATION ORIG="57" NEW="58" />
+  <LOCATION ORIG="58" NEW="59" />
+  <LOCATION ORIG="59" NEW="60" />
+  <LOCATION ORIG="60" NEW="61" />
+  <LOCATION ORIG="80" NEW="109" >
+    <ALT NEW="80"/>
+  </LOCATION>
+  <LOCATION ORIG="81" NEW="82" />
+  <LOCATION ORIG="82" NEW="83" />
+  <LOCATION ORIG="84" NEW="85" />
+  <LOCATION ORIG="86" NEW="87" />
+  <LOCATION ORIG="88" NEW="89" />
+  <LOCATION ORIG="90" NEW="91" />
+</TEST>

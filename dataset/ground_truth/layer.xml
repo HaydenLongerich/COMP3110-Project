@@ -1,0 +1,17 @@
+<TEST NAME="layer" FILE="layer.js">
+  <!-- module.exports moved from the bottom to the top; comma-first var list -->
+  <!-- split into separate statements -->
+  <LOCATION ORIG="3" NEW="6" />
+  <LOCATION ORIG="5" NEW="14" />
+  <LOCATION ORIG="10" NEW="19" />
+  <LOCATION ORIG="12" NEW="21" />
+  <LOCATION ORIG="25" NEW="34" />
+  <LOCATION ORIG="26" NEW="35" />
+  <LOCATION ORIG="27" NEW="36" />
+  <LOCATION ORIG="28" NEW="37" />
+  <LOCATION ORIG="29" NEW="38" />
+  <LOCATION ORIG="30" NEW="39" />
+  <LOCATION ORIG="45" NEW="54" />
+  <LOCATION ORIG="57" NEW="66" />
+  <LOCATION ORIG="60" NEW="12" />
+</TEST>
