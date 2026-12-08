@@ -1,25 +1,3 @@
-"""Score the line-mapping tool against a dataset with known answers.
-
-The dataset folder holds, for each test file NAME:
-    NAME_1.java, NAME_2.java, ...   versions of the file
-    NAME.xml                        expected mappings, one <VERSION> per
-                                    version, each listing
-                                    <LOCATION ORIG="old line" NEW="new line"/>
-                                    (NEW="-1" means the line was deleted)
-
-Version N's answers map lines of NAME_1 to lines of NAME_N.
-
-Each expected line is scored like the LHDiff paper (Reiss's scheme):
-    correct   - mapped to the right line, or correctly left unmapped
-    change    - mapped to the wrong line
-    spurious  - mapped, but the line was really deleted
-    eliminate - left unmapped, but the line still exists
-
-Usage (from the repo root):
-    python scripts/evaluate.py
-    python scripts/evaluate.py data/new_dataset results/new_dataset
-"""
-
 import argparse
 import csv
 import re
@@ -70,7 +48,45 @@ def score(mapping, expected):
 
 
 def find_cases(dataset):
-    """Yield (name, version, old path, new path, expected pairs)."""
+    # Two layouts are supported:
+    #   flat (eclipseTest): NAME_1.java, NAME_2.java, NAME.xml in one folder
+    #   split (new_dataset): old_versions/NAME.java, new_versions/NAME.java,
+    #                        ground_truth/NAME.xml
+    if (dataset / 'ground_truth').is_dir():
+        yield from _split_cases(dataset)
+    else:
+        yield from _flat_cases(dataset)
+
+
+def _split_cases(dataset):
+    for answers in sorted((dataset / 'ground_truth').glob('*.xml')):
+        name = answers.stem
+        old = _single_match(dataset / 'old_versions', name)
+        new = _single_match(dataset / 'new_versions', name)
+
+        if not old or not new:
+            print(f'skipping {name}: needs exactly one old_versions/{name}.*'
+                  f' and one new_versions/{name}.*')
+            continue
+
+        text = answers.read_text(encoding='utf-8', errors='replace')
+        expected = [
+            (int(orig), int(new_line))
+            for orig, new_line in LOCATION_PATTERN.findall(text)
+        ]
+
+        yield name, '-', old, new, expected
+
+
+def _single_match(folder, name):
+    matches = [
+        path for path in folder.glob(f'{name}.*')
+        if path.is_file()
+    ]
+    return matches[0] if len(matches) == 1 else None
+
+
+def _flat_cases(dataset):
     for answers in sorted(dataset.glob('*.xml')):
         name = answers.stem
         original = dataset / f'{name}_1{_extension(dataset, name)}'
@@ -82,7 +98,7 @@ def find_cases(dataset):
 
         for version, body in VERSION_PATTERN.findall(text):
             if version == '1':
-                continue  # version 1 is the original file itself
+                continue
 
             changed = original.with_name(
                 f'{name}_{version}{original.suffix}'
@@ -134,7 +150,8 @@ def evaluate(dataset, output):
             'seconds': f'{seconds:.2f}',
         })
 
-        print(f"{name} v{version}: {counts['correct']}/{len(expected)}"
+        label = name if version == '-' else f'{name} v{version}'
+        print(f"{label}: {counts['correct']}/{len(expected)}"
               f" correct ({seconds:.2f}s)")
 
     if not rows:
@@ -188,7 +205,9 @@ def main():
     parser.add_argument(
         'dataset', nargs='?',
         default=ROOT / 'data' / 'old_dataset' / 'eclipseTest',
-        type=Path, help='folder of file versions and .xml answers'
+        type=Path,
+        help='dataset folder: flat like eclipseTest, or with '
+             'old_versions/, new_versions/ and ground_truth/'
     )
     parser.add_argument(
         'output', nargs='?',

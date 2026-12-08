@@ -55,6 +55,44 @@ class TestEvaluate(unittest.TestCase):
             self.assertIn('Correct:       3  (100.0%)',
                           (output / 'summary.txt').read_text())
 
+    def test_reads_the_split_folder_layout(self):
+        with tempfile.TemporaryDirectory() as folder:
+            dataset = Path(folder) / 'new_dataset'
+            output = Path(folder) / 'out'
+            for sub in ('old_versions', 'new_versions', 'ground_truth'):
+                (dataset / sub).mkdir(parents=True)
+
+            (dataset / 'old_versions' / 'calc.py').write_text(
+                'a = 5\nremoved = 99\nb = 10\n')
+            (dataset / 'new_versions' / 'calc.py').write_text(
+                'a = 5\nb = 10\n')
+            (dataset / 'ground_truth' / 'calc.xml').write_text(
+                '<TEST FILE="calc.py">\n'
+                '  <LOCATION ORIG="1" NEW="1"/>\n'
+                '  <LOCATION ORIG="2" NEW="-1"/>\n'
+                '  <LOCATION ORIG="3" NEW="2"/>\n'
+                '</TEST>\n')
+
+            self.assertEqual(evaluate(dataset, output), 0)
+
+            rows = (output / 'results.csv').read_text().splitlines()
+            self.assertEqual(len(rows), 2)
+            self.assertIn('calc,-,3,3,0,0,0,100.0', rows[1])
+
+    def test_split_layout_skips_answers_without_both_files(self):
+        with tempfile.TemporaryDirectory() as folder:
+            dataset = Path(folder) / 'new_dataset'
+            for sub in ('old_versions', 'new_versions', 'ground_truth'):
+                (dataset / sub).mkdir(parents=True)
+
+            (dataset / 'old_versions' / 'lonely.py').write_text('x = 1\n')
+            (dataset / 'ground_truth' / 'lonely.xml').write_text(
+                '<LOCATION ORIG="1" NEW="1"/>\n')
+
+            self.assertEqual(
+                evaluate(dataset, Path(folder) / 'out'), 1
+            )
+
 
 if __name__ == '__main__':
     unittest.main()

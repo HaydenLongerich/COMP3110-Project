@@ -51,7 +51,11 @@ Score the tool against a dataset (defaults to the provided Eclipse dataset; writ
 python scripts/evaluate.py
 python scripts/evaluate.py data/new_dataset results/new_dataset
 ```
-A dataset folder holds `NAME_1.java`, `NAME_2.java`, … and a `NAME.xml` answer file in the eclipseTest format. Each line is scored as correct, change (wrong line), spurious (mapped but really deleted) or eliminate (missed), as in the LHDiff paper.
+A dataset folder can use either layout:
+- **Flat**, like `data/old_dataset/eclipseTest`: `NAME_1.java`, `NAME_2.java`, … and a `NAME.xml` answer file side by side. Each `<VERSION NUMBER="N">` block maps lines of `NAME_1` to `NAME_N`.
+- **Split**, like `data/new_dataset`: `old_versions/NAME.ext`, `new_versions/NAME.ext` (same file name, any language) and `ground_truth/NAME.xml`. The answer file lists `<LOCATION ORIG="old line" NEW="new line"/>` entries for that one pair, with `NEW="-1"` for a deleted line.
+
+Each line is scored as correct, change (wrong line), spurious (mapped but really deleted) or eliminate (missed), as in the LHDiff paper.
 
 Run the tests:
 ```
