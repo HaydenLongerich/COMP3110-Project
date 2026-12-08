@@ -1,0 +1,34 @@
+Where every file pair in this dataset came from.
+old_versions/NAME has the file before the commit, new_versions/NAME the
+file after it. All projects are public open source projects on GitHub.
+
+name                          repo                      commit     file in the repo
+Excluder                      google/gson               ff521d70   gson/src/main/java/com/google/gson/internal/Excluder.java
+Primitives                    google/gson               477b3f77   gson/src/main/java/com/google/gson/internal/Primitives.java
+FieldNamingPolicy             google/gson               63ee47cb   gson/src/main/java/com/google/gson/FieldNamingPolicy.java
+JsonParser                    google/gson               c5a3f21f   gson/src/main/java/com/google/gson/JsonParser.java
+UtcDateTypeAdapter            google/gson               23bf512e   extras/src/main/java/com/google/gson/typeadapters/UtcDateTypeAdapter.java
+BagOfPrimitivesBenchmark      google/gson               48894530   metrics/src/main/java/com/google/gson/metrics/BagOfPrimitivesDeserializationBenchmark.java
+ExceptionUtils                apache/commons-lang       8876abff1  src/main/java/org/apache/commons/lang3/exception/ExceptionUtils.java
+AbstractReflection            apache/commons-lang       285cd2fc4  src/main/java/org/apache/commons/lang3/builder/AbstractReflection.java
+CharRange                     apache/commons-lang       13e38e1fb  src/main/java/org/apache/commons/lang3/CharRange.java
+ParentRunner                  junit-team/junit4         f925a047   src/main/java/org/junit/runners/ParentRunner.java
+AnnotationValidator           junit-team/junit4         fe5d86eb   src/main/java/org/junit/validator/AnnotationValidator.java
+Assert                        junit-team/junit4         627b85ab   src/main/java/org/junit/Assert.java
+utils                         psf/requests              1988d9cf   requests/utils.py
+sessions                      psf/requests              04ed1e51   requests/sessions.py
+auth                          psf/requests              5a69137a   requests/auth.py
+adapters                      psf/requests              11b9b24a   requests/adapters.py
+scaffold                      pallets/flask             1e5dd430   src/flask/scaffold.py
+app                           pallets/flask             d5f88daf   src/flask/app.py
+helpers                       pallets/flask             9822a035   src/flask/helpers.py
+route                         expressjs/express         76e8bfa1   lib/router/route.js
+request                       expressjs/express         3cf7b2e3   lib/request.js
+layer                         expressjs/express         13475977   lib/router/layer.js
+cJSON                         DaveGamble/cJSON          1d42c9b    cJSON.c
+cJSON_Utils                   DaveGamble/cJSON          7bf62ff    cJSON_Utils.c
+cJSON_add_item                DaveGamble/cJSON          de729a1    cJSON.c
+cli                           pallets/flask             1232d698   src/flask/cli.py
+
+Added by Drew VanKesteren (not from the projects above):
+NcursesSnake.cpp, Portfolio.html, SnakeGame.py, TicTacToe.java, TodoApp.tsx
