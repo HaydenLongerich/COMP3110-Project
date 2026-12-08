@@ -424,10 +424,17 @@ def main():
     with open(args.new, encoding='utf-8', errors='replace') as file:
         new = file.read().splitlines()
 
-    for i, indices in line_mappings(old, new):
-        numbers = ",".join(
-            str(j + 1) for j in indices
-        )
+    result = dict(line_mappings(old, new))
+
+    # Every old line gets a row; -1 means it has no match in the new file
+    for i in range(len(old)):
+        if i in result:
+            numbers = ",".join(
+                str(j + 1) for j in result[i]
+            )
+        else:
+            numbers = "-1"
+
         print(f"{i + 1}-{numbers}")
 
 
