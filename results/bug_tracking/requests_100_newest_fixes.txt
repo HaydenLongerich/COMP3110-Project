@@ -1,0 +1,581 @@
+
+[1/100] fix d38495c906 2026-07-09 Fix link to AI Policy in CONTRIBUTING.md (#7576)
+    no buggy lines (only added code, docs, or comments changed)
+
+[2/100] fix 6f205ff422 2026-06-08 Fix `_encode_files` detection for `__getattr__`-based file wrappers (#
+    <- 661970d171 2026-06-08 Disable commonly ignored Pyright linting rules (#7497)  (1 line(s))
+         src/requests/models.py:239  elif isinstance(fp, _SupportsRead):  # defensive check for u
+
+[3/100] fix e50e594529 2026-06-04 Improve static typing of 3rd party imports  (#7496)
+    <- 561e4b6889 2026-05-03 Add inline types to Requests (#7272)  (10 line(s))
+         src/requests/__init__.py:55  from chardet import __version__ as chardet_version  # type: 
+         src/requests/__init__.py:115  chardet_version,  # type: ignore[reportUnknownArgumentType]
+         src/requests/__init__.py:141  from cryptography import (  # type: ignore[reportMissingImpo
+         src/requests/__init__.py:142  __version__ as cryptography_version,  # type: ignore[reportU
+         src/requests/__init__.py:145  _check_cryptography(cryptography_version)  # type: ignore[re
+         ... 5 more
+    <- f8bec2f7ca 2026-01-30 Fix CI and build failures (#7190)  (1 line(s))
+         src/requests/help.py:54  implementation_version = f"{pypy.major}.{pypy.minor}.{pypy.m
+
+[4/100] fix e511bc7277 2026-05-13 Fix mutability issues with headers input types (#7431)
+    <- 561e4b6889 2026-05-03 Add inline types to Requests (#7272)  (6 line(s))
+         src/requests/_types.py:112  HeadersType: TypeAlias = CaseInsensitiveDict[str] | Mapping[
+         src/requests/_types.py:113  HeadersUpdateType: TypeAlias = Mapping[str, str | bytes | No
+         src/requests/_types.py:154  headers: Mapping[str, str | bytes] | None
+         src/requests/models.py:313  headers: CaseInsensitiveDict[str] | Mapping[str, str | bytes
+         src/requests/models.py:325  headers: Mapping[str, str | bytes] | None = None,
+         ... 1 more
+
+[5/100] fix 6404f345e5 2026-05-12 Fix `prepare_body` stream detection for `__getattr__`-based file wrapp
+    <- 561e4b6889 2026-05-03 Add inline types to Requests (#7272)  (2 line(s))
+         src/requests/models.py:599  if isinstance(data, Iterable) and not isinstance(
+         src/requests/models.py:600  data, (str, bytes, list, tuple, Mapping)
+
+[6/100] fix b684dcb9bb 2026-05-11 sessions: fix hooks type (#7425)
+    <- 561e4b6889 2026-05-03 Add inline types to Requests (#7272)  (2 line(s))
+         src/requests/_types.py:153  hooks: HooksType
+         src/requests/sessions.py:570  hooks: _t.HooksType = None,
+
+[7/100] fix 27e0981962 2026-04-30 Fix remaining typos (#7395)
+    <- a62a2d35d9 2024-05-22 Allow for overriding of specific pool key params  (1 line(s))
+         src/requests/adapters.py:404  The PreparedReqest being sent over the connection.
+
+[8/100] fix 5f3ff9b9e4 2026-04-19 Fix typos discovered by codespell (#7371)
+    no buggy lines (only added code, docs, or comments changed)
+
+[9/100] fix f0198e6dfc 2026-03-30 Fix malformed value parsing for Content-Type (#7309)
+    <- 1988d9cf72 2018-01-01 Move nested function up to module level and rename.  Add mo  (3 line(s))
+         src/requests/utils.py:505  """Returns content type and parameters from given header
+         src/requests/utils.py:509  parameters
+         src/requests/utils.py:520  key, value = param, True
+    <- cb0914407b 2018-01-04 Continue to refactor, remove list comprehension, add double  (4 line(s))
+         src/requests/utils.py:515  items_to_strip = "\"' "
+         src/requests/utils.py:519  if param:
+         src/requests/utils.py:521  index_of_equals = param.find("=")
+         src/requests/utils.py:522  if index_of_equals != -1:
+    <- 7deee699ad 2018-01-04 slice function removed  (2 line(s))
+         src/requests/utils.py:523  key = param[:index_of_equals].strip(items_to_strip)
+         src/requests/utils.py:524  value = param[index_of_equals + 1 :].strip(items_to_strip)
+    <- 2a6f290bc0 2022-04-29 Add automatic code formatting to Requests (#6095)  (4 line(s))
+         tests/test_utils.py:599  "no_equals": True,
+         tests/test_utils.py:610  "no_equals": True,
+         tests/test_utils.py:621  "no_equals": True,
+         tests/test_utils.py:632  "no_equals": True,
+
+[10/100] fix bc7dd0fc4d 2026-03-30 Fix cosmetic header validity parsing regex (#7308)
+    <- e36f34597c 2022-06-08 Add valdation for header name (#6154)  (4 line(s))
+         src/requests/_internal_utils.py:13  _VALID_HEADER_NAME_RE_BYTE = re.compile(rb"^[^:\s][^:\r\n]*$
+         src/requests/_internal_utils.py:14  _VALID_HEADER_NAME_RE_STR = re.compile(r"^[^:\s][^:\r\n]*$")
+         src/requests/_internal_utils.py:15  _VALID_HEADER_VALUE_RE_BYTE = re.compile(rb"^\S[^\r\n]*$|^$"
+         src/requests/_internal_utils.py:16  _VALID_HEADER_VALUE_RE_STR = re.compile(r"^\S[^\r\n]*$|^$")
+
+[11/100] fix 4443b1a847 2026-03-30 Fix unintended test extra (#7306)
+    <- cb2c800518 2026-01-30 Migrate build system to PEP 517 (#7012)  (1 line(s))
+         pyproject.toml:61  "pytest>=3"
+
+[12/100] fix 47914226c2 2026-02-12 Fix empty netrc entry usage (#7205)
+    <- b0e1865073 2012-02-20 netrc fix  (1 line(s))
+         src/requests/utils.py:234  if _netrc:
+
+[13/100] fix f8bec2f7ca 2026-01-30 Fix CI and build failures (#7190)
+    <- 2edca11103 2025-07-25 Add support for Python 3.14 and drop support for Python 3.8  (1 line(s))
+         .github/workflows/run-tests.yml:15  python-version: ["3.9", "3.10", "3.11", "3.12", "3.13", "3.1
+    <- 2a6f290bc0 2022-04-29 Add automatic code formatting to Requests (#6095)  (39 line(s))
+         .pre-commit-config.yaml:8  - id: debug-statements
+         .pre-commit-config.yaml:11  - repo: https://github.com/PyCQA/isort
+         .pre-commit-config.yaml:14  - id: isort
+         .pre-commit-config.yaml:15  - repo: https://github.com/psf/black
+         .pre-commit-config.yaml:17  hooks:
+         ... 34 more
+    <- ec78348c4b 2023-03-02 Upgrade lint.yml action (#6370)  (1 line(s))
+         .pre-commit-config.yaml:12  rev: 5.12.0
+    <- 8112fcc7be 2023-08-12 Pre commit update (#6498)  (3 line(s))
+         .pre-commit-config.yaml:16  rev: 23.7.0
+         .pre-commit-config.yaml:21  rev: v3.10.1
+         .pre-commit-config.yaml:26  rev: 6.1.0
+    <- ec553c275f 2022-12-25 Update flake8 repo and version (#6317)  (1 line(s))
+         .pre-commit-config.yaml:25  - repo: https://github.com/PyCQA/flake8
+    <- d63e94f552 2023-08-13 Move to src directory (#6506)  (3 line(s))
+         pyproject.toml:3  src_paths = ["src/requests", "test"]
+         setup.cfg:15  src/requests/__init__.py:E402, F401
+         setup.cfg:16  src/requests/compat.py:E402, F401
+    <- 2ed84f55b2 2021-07-07 Switch LGPL'd chardet for MIT licensed charset_normalizer (  (3 line(s))
+         src/requests/__init__.py:114  "urllib3 ({}) or chardet ({})/charset_normalizer ({}) doesn'   [git blame: 2a6f290bc0]
+         src/requests/__init__.py:115  "version!".format(   [git blame: 2a6f290bc0]
+         src/requests/__init__.py:116  urllib3.__version__, chardet_version, charset_normalizer_ver   [git blame: 2a6f290bc0]
+    <- a94e9b5308 2024-03-13 Add local TLS server  (1 line(s))
+         src/requests/adapters.py:79  client_cert: "typing.Tuple[str, str] | str | None",
+    <- c0813a2d91 2024-03-03 Use TLS settings in selecting connection pool  (1 line(s))
+         src/requests/adapters.py:81  ) -> "(typing.Dict[str, typing.Any], typing.Dict[str, typing
+    <- 7fd9267b3b 2018-10-16 remove final remnants from 2.6  (2 line(s))
+         src/requests/auth.py:38  "3.0.0. Please convert the object you've passed in ({!r}) to
+         src/requests/auth.py:48  "3.0.0. Please convert the object you've passed in ({!r}) to
+    <- fae6701478 2016-12-09 Add deprecation warnings for 3.0  (1 line(s))
+         src/requests/auth.py:40  "problems.".format(username),
+    <- d88240ba44 2019-05-20 Print the type of the password instead of the password itse  (1 line(s))
+         src/requests/auth.py:50  "problems.".format(type(password)),
+    <- 567e12bfb8 2017-03-23 Add debugging submodule for bug reporters  (1 line(s))
+         src/requests/help.py:52  sys.pypy_version_info.minor,
+    <- 40402cd0dd 2016-10-27 adding rewind for re-POST bodies  (1 line(s))
+         src/requests/utils.py:44  from .compat import (
+
+[14/100] fix 3f07f990ac 2024-10-04 Fix typo in documentation for verify
+    <- a62a2d35d9 2024-05-22 Allow for overriding of specific pool key params  (1 line(s))
+         src/requests/adapters.py:413  by :py:func:`os.path.isdir`, otherwise ``"ca_certs_dir"`` wi
+
+[15/100] fix 5b4b64c346 2025-06-05 Add more tests to prevent regression of CVE 2024 47081
+    <- 0b41cec7a4 2014-01-07 get_netrc_auth: handle os.path.expanduser failure  (3 line(s))
+         src/requests/utils.py:222  try:
+         src/requests/utils.py:224  except KeyError:
+         src/requests/utils.py:228  return
+
+[16/100] fix 5074096613 2025-02-17 Add CA constraint to test CA
+    no buggy lines (only added code, docs, or comments changed)
+
+[17/100] fix a6cf27a77f 2024-11-02 Update vulnerability disclosure process (#6820)
+    no buggy lines (only added code, docs, or comments changed)
+
+[18/100] fix cc23d1c644 2024-04-11 Fix compatibility with pytest 8
+    <- 400d27f982 2016-06-17 Test security warnings (#3289)  (1 line(s))
+         tests/test_requests.py:1006  with pytest.warns(None) as warning_records:
+
+[19/100] fix 1604e20fc8 2022-12-07 Fix the proxy_bypass_registry function all returning true in some case
+    no buggy lines (only added code, docs, or comments changed)
+
+[20/100] fix c0813a2d91 2024-03-03 Use TLS settings in selecting connection pool
+    <- ca0d08eeda 2012-12-17  urlparse(url)  (1 line(s))
+         src/requests/adapters.py:456  conn = self.get_connection(request.url, proxies)
+    <- 2ed84f55b2 2021-07-07 Switch LGPL'd chardet for MIT licensed charset_normalizer (  (1 line(s))
+         tox.ini:10  pytest tests
+
+[21/100] fix 5fc10bf1f5 2024-02-20 Fix httpbin pin for test suite
+    no buggy lines (only added code, docs, or comments changed)
+
+[22/100] fix 3ff3ff21dd 2024-01-31 Fix #6628 - JSONDecodeError are not deserializable
+    no buggy lines (only added code, docs, or comments changed)
+
+[23/100] fix f23346a9b8 2023-12-23 Revert "Merge pull request #6605 from jaikishpai/fix-#6604"
+    <- 1447bccc05 2023-12-17 fix for ##6604  (11 line(s))
+         docs/_templates/sidebarintro.html:19  <li><a href="https://requests.readthedocs.io/en/latest/user/
+         docs/_templates/sidebarintro.html:20  <li><a href="https://requests.readthedocs.io/en/latest/user/
+         docs/_templates/sidebarintro.html:21  <li><a href="https://requests.readthedocs.io/en/latest/api.h
+         docs/_templates/sidebarintro.html:22  <li><a href="https://requests.readthedocs.io/en/latest/commu
+         docs/_templates/sidebarintro.html:23  <li><a href="https://requests.readthedocs.io/en/latest/dev/c
+         ... 6 more
+
+[24/100] fix 1447bccc05 2023-12-17 fix for ##6604
+    <- 0b01355870 2020-08-02 Pin more helpful links to sidebar  (11 line(s))
+         docs/_templates/sidebarintro.html:19  <li><a href="https://requests.readthedocs.io/en/latest/user/
+         docs/_templates/sidebarintro.html:20  <li><a href="https://requests.readthedocs.io/en/latest/user/
+         docs/_templates/sidebarintro.html:21  <li><a href="https://requests.readthedocs.io/en/latest/api/"
+         docs/_templates/sidebarintro.html:22  <li><a href="https://requests.readthedocs.io/en/latest/commu
+         docs/_templates/sidebarintro.html:23  <li><a href="https://requests.readthedocs.io/en/latest/dev/c
+         ... 6 more
+
+[25/100] fix 951dd15fa6 2023-12-16 Update docs/user/advanced.rst
+    no buggy lines (only added code, docs, or comments changed)
+
+[26/100] fix a64f32ba45 2023-12-13 Add note on connection timeout being larger than specified. Fix #5773
+    no buggy lines (only added code, docs, or comments changed)
+
+[27/100] fix 3fd309a5c1 2023-11-28 Enhance `super_len` to count encoded bytes for str
+    no buggy lines (only added code, docs, or comments changed)
+
+[28/100] fix ec84f2c539 2023-11-29 Fixes to test
+    no buggy lines (only added code, docs, or comments changed)
+
+[29/100] fix 15849947ec 2023-11-22 fix docstring typo: a -> as
+    <- 99b3b49241 2021-11-24 Refactor rebuild_proxies to allow proxy resolution (#5924)  (1 line(s))
+         src/requests/utils.py:862  such a NO_PROXY to strip proxy configurations.
+
+[30/100] fix c32b046243 2023-11-15 Fix missing space in error message
+    no buggy lines (only added code, docs, or comments changed)
+
+[31/100] fix f5a7aefc2d 2023-10-06 Fix urllib3 pin in setup.cfg (#6545)
+    <- 8bce583b95 2022-03-25 Farewell, sweet Concorde!  (1 line(s))
+         setup.cfg:10  urllib3>=1.21.1,<1.27
+
+[32/100] fix 2ee5b0b01c 2023-08-18 Fix documentation monthly download badge (#6508)
+    no buggy lines (only added code, docs, or comments changed)
+
+[33/100] fix 89f0eb91b3 2023-08-16 fix monthly download badge (#6507)
+    no buggy lines (only added code, docs, or comments changed)
+
+[34/100] fix 22db55a889 2023-06-26 Fix doc typo (#6467)
+    <- b8a577050d 2016-03-29 Update docstring and API doc to document ability to add per  (1 line(s))
+         requests/api.py:28  or a 4-tuple ``('filename', fileobj, 'content_type', custom_
+
+[35/100] fix 6e5b15d542 2023-05-22 Fix linting issues
+    <- 74ea7cf7a6 2023-05-22 Merge pull request from GHSA-j8r2-6x86-q33q  (7 line(s))
+         requests/sessions.py:329  if not scheme.startswith('https') and username and password:
+         tests/test_requests.py:654  ('http://example.com', True),
+         tests/test_requests.py:655  ('https://example.com', False),
+         tests/test_requests.py:661  'http': 'http://test:pass@localhost:8080',
+         tests/test_requests.py:662  'https': 'http://test:pass@localhost:8090',
+         ... 2 more
+
+[36/100] fix d3d504436e 2023-05-09 Fixed a small typo (#6452)
+    no buggy lines (only added code, docs, or comments changed)
+
+[37/100] fix 26bea1e498 2023-04-22 Use urllib3 native chunking ability (#6226)
+    <- 168109f13c 2017-05-26 fix adapters.py  (1 line(s))
+         requests/adapters.py:25  from urllib3.response import HTTPResponse   [git blame: 2a6f290bc0]
+    <- 24bcb9eab6 2020-02-18 Revert "Use urllib for chunked requests"  (21 line(s))
+         requests/adapters.py:488  if not chunked:
+         requests/adapters.py:503  else:
+         requests/adapters.py:505  conn = conn.proxy_pool
+         requests/adapters.py:507  low_conn = conn._get_conn(timeout=DEFAULT_POOL_TIMEOUT)
+         requests/adapters.py:509  try:
+         ... 16 more
+    <- 2a6f290bc0 2022-04-29 Add automatic code formatting to Requests (#6095)  (9 line(s))
+         requests/adapters.py:504  if hasattr(conn, "proxy_pool"):
+         requests/adapters.py:510  skip_host = "Host" in request.headers
+         requests/adapters.py:515  skip_host=skip_host,
+         requests/adapters.py:524  low_conn.send(hex(len(i))[2:].encode("utf-8"))
+         requests/adapters.py:525  low_conn.send(b"\r\n")
+         ... 4 more
+    <- 6fbfca90b6 2020-03-17 Send only one Host header in chunked request  (1 line(s))
+         requests/adapters.py:514  skip_accept_encoding=True,
+
+[38/100] fix 16a17a3ca7 2023-01-18 fix: Remove '<4' from python_requires (#6333)
+    <- 8bce583b95 2022-03-25 Farewell, sweet Concorde!  (1 line(s))
+         setup.py:97  python_requires=">=3.7, <4",
+
+[39/100] fix da246958b4 2022-09-07 Fix CURL_CA_BUNDLE override example
+    no buggy lines (only added code, docs, or comments changed)
+
+[40/100] fix bda7f0171f 2022-06-29 Fixed warnings message to suggest using secure protocol. (#6188)
+    <- 2a6f290bc0 2022-04-29 Add automatic code formatting to Requests (#6095)  (1 line(s))
+         requests/models.py:441  f"Perhaps you meant http://{url}?"
+
+[41/100] fix 3af2f456d8 2022-06-08 Fix output of test_lowlevel tests in case of timeout (#6136)
+    <- ca35c847a2 2016-03-03 Moved testserver to tests/  (1 line(s))
+         tests/testserver/server.py:118  self.ready_event.wait(self.WAIT_EVENT_TIMEOUT)
+
+[42/100] fix 79f2ec3acc 2022-05-14 Grammar fix (#6133)
+    <- 41876fd8c6 2011-09-03 Implemented content streaming for responses.  (1 line(s))
+         requests/utils.py:559  """Stream decodes a iterator."""
+
+[43/100] fix cb233a101d 2022-05-11 Fix several ResourceWarnings in test_requests.py (#4766)
+    <- 2a6f290bc0 2022-04-29 Add automatic code formatting to Requests (#6095)  (15 line(s))
+         tests/test_requests.py:1029  files={"file": ("test_requests.py", open(__file__, "rb"))},
+         tests/test_requests.py:1046  files={"file": ("test_requests.py", open(__file__, "rb"))},
+         tests/test_requests.py:1056  files={"file": ("test_requests.py", open(filename, "rb"))},
+         tests/test_requests.py:1063  files = {"file": open(__file__, "rb")}
+         tests/test_requests.py:1064  r = requests.request(method="POST", url=httpbin("post"), fil
+         ... 10 more
+    <- 20b10aed1b 2013-01-09 Allow for third argument in file dict value to support expl  (1 line(s))
+         tests/test_requests.py:1087  r = requests.post(   [git blame: e2c4da7dd2]
+
+[44/100] fix 2d5517682b 2022-03-28 Fix inconsistent exception for JSONDecode error (#6097)
+    no buggy lines (only added code, docs, or comments changed)
+
+[45/100] fix 79c4a017fe 2022-02-25 Fix environment CA Bundle resolution
+    <- 596ca83f0c 2014-08-24 Update verify check and doc-string  (2 line(s))
+         requests/sessions.py:708  verify = (os.environ.get('REQUESTS_CA_BUNDLE') or
+         requests/sessions.py:709  os.environ.get('CURL_CA_BUNDLE'))
+    <- b4a7906bca 2014-08-23 Add Session method to merge environment settings with per-r  (1 line(s))
+         requests/sessions.py:717  return {'verify': verify, 'proxies': proxies, 'stream': stre
+
+[46/100] fix 3ed60078e2 2022-02-18 Fix jinja
+    no buggy lines (only added code, docs, or comments changed)
+
+[47/100] fix 24dfbfde55 2022-01-17 Update quickstart.rst : fixing brotlicffi link (#6044)
+    no buggy lines (only added code, docs, or comments changed)
+
+[48/100] fix 38f3f8ecb9 2022-01-04 Fix auth parsing for proxies
+    no buggy lines (only added code, docs, or comments changed)
+
+[49/100] fix e50dc12b0f 2022-01-02 Fix doc link
+    no buggy lines (only added code, docs, or comments changed)
+
+[50/100] fix 4246792b81 2021-12-28 Fix erroneous use of 'schema' instead of 'scheme'
+    <- d24ee0e1dc 2012-03-25 Created MissingSchema and InvalidSchema which inherits from  (2 line(s))
+         requests/exceptions.py:83  """The URL schema (e.g. http or https) is missing."""
+         requests/exceptions.py:87  """See defaults.py for valid schemas."""
+    <- 74609c5c8f 2015-05-06 cleanup styles a bit  (1 line(s))
+         requests/models.py:389  error = ("Invalid URL {0!r}: No schema supplied. Perhaps you
+
+[51/100] fix fc106ab586 2021-09-15 fix minor typos (#5934)
+    no buggy lines (only added code, docs, or comments changed)
+
+[52/100] fix 70a13e2a26 2021-08-25 Fix syntax error in lock action (#5912)
+    no buggy lines (only added code, docs, or comments changed)
+
+[53/100] fix b0e025ade7 2021-08-04 Fix broken link to adapters essay (#5899)
+    no buggy lines (only added code, docs, or comments changed)
+
+[54/100] fix d8829f9f24 2021-08-02 Fix extract_zipped_paths infinite loop when provided invalid unc path 
+    no buggy lines (only added code, docs, or comments changed)
+
+[55/100] fix b227e3cb82 2021-07-28 Fix creating non-listening sockets in tests on some platforms (#5890)
+    <- ca35c847a2 2016-03-03 Moved testserver to tests/  (1 line(s))
+         tests/testserver/server.py:81  sock.listen(0)
+
+[56/100] fix db575eeedc 2021-07-26 Fix inconsistent exception type in response.json() method (#5856)
+    <- ee060ba7f3 2016-03-08 Fix api.rst References  (1 line(s))
+         requests/__init__.py:142  FileModeWarning, ConnectTimeout, ReadTimeout
+    <- fb6dade63d 2015-05-13 Partially revert ab84f9be5740d4649d734e73b84f17f85e52ffc9  (1 line(s))
+         requests/models.py:41  is_py2, chardet, builtin_str, basestring)
+    <- f79d1ef42f 2021-03-18 Also update requests.models.Response  (6 line(s))
+         requests/models.py:885  :raises simplejson.JSONDecodeError: If the response body doe
+         requests/models.py:886  contain valid json and simplejson is installed.
+         requests/models.py:887  :raises json.JSONDecodeError: If the response body does not 
+         requests/models.py:888  valid json and simplejson is not installed on Python 3.
+         requests/models.py:889  :raises ValueError: If the response body does not contain va
+         ... 1 more
+
+[57/100] fix 33d448eb21 2021-07-06 Pin Flask to <2.0 to fix the test suite
+    no buggy lines (only added code, docs, or comments changed)
+
+[58/100] fix 1466ad713c 2021-05-31 Fix GitHub links (#5835)
+    no buggy lines (only added code, docs, or comments changed)
+
+[59/100] fix c45a4dfe6b 2021-04-11 grammar fix (#5791)
+    no buggy lines (only added code, docs, or comments changed)
+
+[60/100] fix 913880c45a 2021-02-24 Fix typo
+    no buggy lines (only added code, docs, or comments changed)
+
+[61/100] fix 74b7280049 2021-01-22 Fix typo request -> requests
+    no buggy lines (only added code, docs, or comments changed)
+
+[62/100] fix 5855dd711f 2020-11-29 updated `get_encoding_from_headers` to return utf-8 if the content typ
+    no buggy lines (only added code, docs, or comments changed)
+
+[63/100] fix d0359c9460 2020-11-28 Fix broken link
+    <- a345b776fb 2019-02-28 update copyright year  (1 line(s))
+         docs/conf.py:61  copyright = u'MMXVIX. A <a href="http://kennethreitz.com/pag
+
+[64/100] fix 8ac5929ae1 2020-06-15 Fix typo in README (#5468)
+    no buggy lines (only added code, docs, or comments changed)
+
+[65/100] fix 9ed5db8ed2 2020-05-09 fix raise_for_status docstring (#5293)
+    <- b80f8aa475 2013-03-01 URLError doesn't exist anymore  (1 line(s))
+         requests/models.py:919  """Raises stored :class:`HTTPError`, if one occurred."""
+
+[66/100] fix 427e8eb1e7 2020-05-09 Fix test_conflicting_post_params to work on pytest 5 (#5305)
+    <- b676bf3214 2013-08-08 Fixing tests to verify thrown ValueError's.  (1 line(s))
+         tests/test_requests.py:777  pytest.raises(ValueError, "requests.post(url, data='[{\"some
+    <- c8916a08de 2014-05-26 test: restore Python 3.2 compatibility  (1 line(s))
+         tests/test_requests.py:778  pytest.raises(ValueError, "requests.post(url, data=u('[{\"so
+
+[67/100] fix 9ea85109a5 2020-04-03 fixing rst markup
+    no buggy lines (only added code, docs, or comments changed)
+
+[68/100] fix c577eb8d5f 2020-03-28 fix README typo
+    no buggy lines (only added code, docs, or comments changed)
+
+[69/100] fix fd13816d01 2020-02-18 Revert "Fix for response with UTF-8 BOM #4976"
+    <- 19cff44ec1 2019-02-09 fix response with utf8 bom  (2 line(s))
+         requests/models.py:860  elif self.encoding.lower() == 'utf-8':
+         requests/models.py:861  encoding = 'utf-8-sig'
+    <- 9e27326d68 2019-02-09 add failing tests for bom  (23 line(s))
+         tests/test_testserver.py:59  def test_text_bom_response(self):
+         tests/test_testserver.py:60  """the text_response_server sends the given text with UTF-8 
+         tests/test_testserver.py:61  server = Server.text_response_server(
+         tests/test_testserver.py:62  "HTTP/1.1 200 OK\r\n" +
+         tests/test_testserver.py:63  "Content-Type: text/html; charset=UTF-8\r\n" +
+         ... 18 more
+
+[70/100] fix b15056d1d3 2020-02-18 Revert "#4965 fix: Accessing response.content twice removes forgets re
+    <- bd10047244 2019-05-14 #4965 fix: Accessing response.content twice removes forgets  (32 line(s))
+         requests/models.py:646  self._error = None
+         requests/models.py:759  self._error = ChunkedEncodingError(e)
+         requests/models.py:762  self._error = ContentDecodingError(e)
+         requests/models.py:765  self._error = ConnectionError(e)
+         requests/models.py:767  finally:
+         ... 27 more
+    <- d91fe00983 2019-05-13 #4965 fix-draw: Accessing response.content twice removes fo  (2 line(s))
+         requests/models.py:845  if self._error is not None:
+         requests/models.py:846  raise self._error
+
+[71/100] fix e11302018b 2020-02-18 Fix the syntax highlighting in the example (#5276)
+    no buggy lines (only added code, docs, or comments changed)
+
+[72/100] fix d5c4cac0f4 2020-01-25 Fix intersphinx_mapping config for Python standard library
+    <- d2590ee46c 2019-10-25 Change documentation website to requests.readthedocs.io (#5  (1 line(s))
+         docs/conf.py:384  "python": ("https://requests.readthedocs.io/en/master/", Non
+
+[73/100] fix a9ee0eef5a 2020-01-09 Add Python 2 support entry in FAQ (#5303)
+    no buggy lines (only added code, docs, or comments changed)
+
+[74/100] fix 4a540ff5f1 2019-10-30 Fix link to requests-threads on community/recommended
+    no buggy lines (only added code, docs, or comments changed)
+
+[75/100] fix d2590ee46c 2019-10-25 Change documentation website to requests.readthedocs.io (#5236)
+    <- e9c94e0f06 2015-09-10 docs: Fix typos  (1 line(s))
+         docs/_templates/sidebarintro.html:53  <li><a href="http://docs.python-requests.org/en/latest/commu   [git blame: 1a7d1406cb]
+    <- 589f2f6d6e 2014-10-09 Add Release History to the sidebar  (1 line(s))
+         docs/_templates/sidebarintro.html:61  <li><a href="http://docs.python-requests.org/en/latest/commu   [git blame: c1c393122d]
+    <- 65b6ef6036 2013-04-20 pt  (1 line(s))
+         docs/_templates/sidebarintro.html:68  <li><a href="http://docs.python-requests.org/">English</a></
+    <- c4adf614a6 2016-02-21 translate all the pages  (1 line(s))
+         docs/_templates/sidebarlogo.html:57  <li><a href="http://docs.python-requests.org/">English</a></
+    <- a345b776fb 2019-02-28 update copyright year  (1 line(s))
+         docs/conf.py:384  "python": ("https://docs.python.org/3/", None),
+    <- a69cf7e71c 2012-09-02 v0.14.0  (1 line(s))
+         requests/__init__.py:37  is at <http://python-requests.org>.
+    <- 64efd9cfe0 2017-05-25 yay i knew i wasn't crazy  (1 line(s))
+         requests/__version__.py:7  __url__ = 'http://python-requests.org'
+    <- 7d7d9ebacf 2019-02-23 Add project URLs with links to source code and docs  (1 line(s))
+         setup.py:110  'Documentation': 'http://docs.python-requests.org',
+
+[76/100] fix 74b72ce426 2019-09-29 documentation link fixed
+    no buggy lines (only added code, docs, or comments changed)
+
+[77/100] fix 2962c236c9 2019-09-18 Fix misspelling
+    no buggy lines (only added code, docs, or comments changed)
+
+[78/100] fix 39b3dcf7d9 2019-09-17 Fix formatting of status code example
+    no buggy lines (only added code, docs, or comments changed)
+
+[79/100] fix 4070bcf1b9 2019-08-20 Fix typo
+    no buggy lines (only added code, docs, or comments changed)
+
+[80/100] fix 7d57e8ec55 2019-08-15 fix codecov logo in readme
+    no buggy lines (only added code, docs, or comments changed)
+
+[81/100] fix f9ac75cab1 2019-07-20 Fix GitHub profile link
+    no buggy lines (only added code, docs, or comments changed)
+
+[82/100] fix 5f576ad22f 2019-07-20 Fix typos
+    no buggy lines (only added code, docs, or comments changed)
+
+[83/100] fix dc75b3ca0b 2019-04-08 Support pytest 4
+    <- 68fda6bcf2 2017-05-27 see if that fixes things  (1 line(s))
+         setup.py:57  'pytest>=2.8.0'   [git blame: b9dfc95cf2]
+    <- 18b26d20f7 2016-02-05 Added tests module.  (1 line(s))
+         tests/test_utils.py:36  pytest.mark.skipif('cStringIO is None')((cStringIO, 'Test'))   [git blame: bbadf47a8f]
+
+[84/100] fix a91905d78e 2019-04-25 adjust pytest pins to fix testing infra
+    <- 4c320ac3a2 2019-01-19 Lock pytest to <4.1  (1 line(s))
+         Pipfile:7  pytest = ">=2.8.0,<4.1"
+    <- 9055b33f6f 2018-05-15 install Requests separately on appveyor to fix builds  (2 line(s))
+         Pipfile:9  pytest-httpbin = ">=0.0.7"
+         Pipfile:12  pytest-xdist = "*"
+    <- c6db87978f 2018-05-16 bring Pipfile.lock up to date with current constraints  (215 line(s))
+         Pipfile.lock:4  "sha256": "0735b243455d8e924fbd05188ed435bfd3917f4acdade9b9e
+         Pipfile.lock:19  "sha256:13e698f54293db9f89122b0581843a782ad0934a4fe0172d2a98
+         Pipfile.lock:20  "sha256:9fa520c1bacfb634fa7af20a76bcbd3d5fb390481724c597da32
+         Pipfile.lock:22  "version": "==2018.4.16"
+         Pipfile.lock:40  "sha256:2c6a5de3089009e3da7c5dde64a141dbc8551d5b7f6cf4ed7c25
+         ... 210 more
+    <- 4c300c2067 2017-09-17 pipfile  (35 line(s))
+         Pipfile.lock:43  "version": "==2.6"
+         Pipfile.lock:53  "sha256:06330f386d6e4b195fbfc736b297f58c5a892e4440e54d294d70
+         Pipfile.lock:54  "sha256:cc44da8e1145637334317feebd728bd869a35285b93cbb4cca25
+         Pipfile.lock:56  "version": "==1.22"
+         Pipfile.lock:62  "sha256:2eef172f44e8d301d25aff8068fddd65f767a3f04b5f15b0f492
+         ... 30 more
+    <- e6afc37be5 2017-09-25 new pipfile with new syntax  (1 line(s))
+         Pipfile.lock:587  "version": "==1.11.0"
+
+[85/100] fix bd10047244 2019-05-14 #4965 fix: Accessing response.content twice removes forgets read error
+    <- d91fe00983 2019-05-13 #4965 fix-draw: Accessing response.content twice removes fo  (4 line(s))
+         requests/models.py:643  self.error = None
+         requests/models.py:755  self._error = e
+         requests/models.py:758  self._error = e
+         requests/models.py:761  self._error = e
+    <- 79f3e69f5e 2013-07-28 Wrap IncompleteRead in ChunkedEncodingError.  (1 line(s))
+         requests/models.py:756  raise ChunkedEncodingError(e)
+    <- aad828704d 2013-12-19 Re-raise DecodeError  (1 line(s))
+         requests/models.py:759  raise ContentDecodingError(e)
+    <- 9eab9f7415 2014-07-24 Handle socket errors in iter_content  (1 line(s))
+         requests/models.py:762  raise ConnectionError(e)
+
+[86/100] fix d91fe00983 2019-05-13 #4965 fix-draw: Accessing response.content twice removes forgets read 
+    no buggy lines (only added code, docs, or comments changed)
+
+[87/100] fix a310b5ab34 2019-04-30 Possible fix for #4945?
+    no buggy lines (only added code, docs, or comments changed)
+
+[88/100] fix 5d06354734 2019-04-20 fix
+    no buggy lines (only added code, docs, or comments changed)
+
+[89/100] fix 2d120e32db 2019-04-20 fix
+    no buggy lines (only added code, docs, or comments changed)
+
+[90/100] fix 177f4dd2a4 2019-02-17 [fix] fix failing doctests in requests/* [add] add --doctest-modules i
+    <- 874bca97cb 2017-05-24 Disable pytest messing with warnings.  (1 line(s))
+         pytest.ini:2  addopts = -p no:warnings
+    <- f4311269d7 2012-08-28 improve top-level docstring  (7 line(s))
+         requests/__init__.py:12  Requests is an HTTP library, written in Python, for human be
+         requests/__init__.py:13  usage:
+         requests/__init__.py:19  >>> 'Python is a programming language' in r.content
+         requests/__init__.py:22  ... or POST:
+         requests/__init__.py:29  "form": {
+         ... 2 more
+    <- 8370e66464 2013-10-05 fixed print statement  (1 line(s))
+         requests/__init__.py:26  >>> print(r.text)
+    <- b0ad2499c8 2018-09-30 Prefer https:// for URLs throughout project  (1 line(s))
+         requests/sessions.py:355  >>>     s.get('https://httpbin.org/get')
+    <- 8081d7b15c 2012-09-02 Fixes #817.  (1 line(s))
+         requests/utils.py:295  ValueError: cannot encode objects that are not 2-tuples.
+
+[91/100] fix 5add08fc84 2019-02-12 Fix double image request
+    <- 2297d33403 2018-09-10 Integrate Native CPC by BuySellAds  (33 line(s))
+         docs/_static/custom.css:53  .native-js {
+         docs/_static/custom.css:54  visibility: hidden;
+         docs/_static/custom.css:55  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", 
+         docs/_static/custom.css:56  Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", Helvetica,
+         docs/_static/custom.css:57  sans-serif;
+         ... 28 more
+    <- ddbeb3025b 2018-09-11 Adjust padding and button placements  (1 line(s))
+         docs/_static/custom.css:103  padding: 0 20px 30px;
+    <- e7cce354c1 2018-09-10 ad by  (1 line(s))
+         docs/_templates/hacks.html:68  <div class="native-sponsor">Sponsored Ad by #native_company#
+    <- e976ea839b 2018-09-10 no more stickers :-/  (28 line(s))
+         docs/_templates/sidebarintro.html:72  <div class="native-js">
+         docs/_templates/sidebarintro.html:73  <div class="native-sponsor">Sponsored by #native_company# — 
+         docs/_templates/sidebarintro.html:74  <a href="#native_link#" class="native-flex">
+         docs/_templates/sidebarintro.html:75  <style>
+         docs/_templates/sidebarintro.html:76  .native-js {
+         ... 23 more
+
+[92/100] fix 19cff44ec1 2019-02-09 fix response with utf8 bom
+    no buggy lines (only added code, docs, or comments changed)
+
+[93/100] fix 6dd410ff17 2019-01-12 Fix typo
+    no buggy lines (only added code, docs, or comments changed)
+
+[94/100] fix c4d76800e8 2018-12-13 get(), request(): fix documentation of 'params'
+    <- c008bf3883 2018-07-13 Document that 'params' can also be a list of tuples  (2 line(s))
+         requests/api.py:22  in the body of the :class:`Request`.
+         requests/api.py:68  in the body of the :class:`Request`.
+
+[95/100] fix ce52825d12 2018-11-13 fix coverage
+    <- 086655e4fc 2018-11-09 Unify Linux and Windows  (4 line(s))
+         _azure-pipelines/template.yml:39  - ${{ if eq(parameters.name, 'Windows') }}:
+         _azure-pipelines/template.yml:40  - script: |
+         _azure-pipelines/template.yml:41  make coverage
+         _azure-pipelines/template.yml:42  displayName: 'Coverage'
+
+[96/100] fix 398d1105b4 2018-11-13 fix coverage
+    no buggy lines (only added code, docs, or comments changed)
+
+[97/100] fix a1f4e62aa4 2018-10-18 fix broken HISTORY.md reference
+    no buggy lines (only added code, docs, or comments changed)
+
+[98/100] fix b3c8bb7bef 2018-09-21 Update README.md to fix typo
+    no buggy lines (only added code, docs, or comments changed)
+
+[99/100] fix 5ef429efe3 2018-09-14 Fix broken essay link
+    no buggy lines (only added code, docs, or comments changed)
+
+[100/100] fix d1fab0b60c 2018-09-13 Fix a typo in a test docstring
+    <- f60324a3de 2018-01-07 append previous url fragment on redirect  (1 line(s))
+         tests/test_lowlevel.py:270  location. If a new fragment is encounterd in a Location head
+
+======================================================================
+bug-fix commits analysed: 100
+buggy lines traced:       623
+bug-introducing commits:  84
+same answer as git blame: 611 of 623 lines (98.1%)
+commits that introduced the most fixed bugs:
+      5 fix(es)  2a6f290bc0 2022-04-29 Add automatic code formatting to Requests (#6095)
+      4 fix(es)  561e4b6889 2026-05-03 Add inline types to Requests (#7272)
+      2 fix(es)  a62a2d35d9 2024-05-22 Allow for overriding of specific pool key params
+      2 fix(es)  2ed84f55b2 2021-07-07 Switch LGPL'd chardet for MIT licensed charset_no
+      2 fix(es)  8bce583b95 2022-03-25 Farewell, sweet Concorde!
+time: 157.8 s

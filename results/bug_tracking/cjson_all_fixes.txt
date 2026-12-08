@@ -1,0 +1,1176 @@
+
+[1/207] fix 6d9f2443ab 2026-09-16 Fix: heap-use-after-free in merge_patch when patch is subtree of targe
+    <- 01a813f642 2016-10-29 reformatting: cJSONUtils_MergePatch  (1 line(s))
+         cJSON_Utils.c:1329  return cJSON_Duplicate(patch, 1);
+
+[2/207] fix fb16e5cf35 2026-04-09 Fix: Type Confusion vulnerability in cJSON_Utils caused by missing typ
+    <- 48c97985d6 2017-04-30 refactor cJSONUtils_ApplyPatch  (1 line(s))
+         cJSON_Utils.c:909  if (from == NULL)
+
+[3/207] fix b2890c8d76 2026-03-12 fix: prevent NULL pointer dereference in cJSON_SetNumberHelper (#991)
+    no buggy lines (only added code, docs, or comments changed)
+
+[4/207] fix 5cc0e39f42 2026-02-25 Fix: add depth check to prevent stack overflow in cJSON_Print (#984)
+    no buggy lines (only added code, docs, or comments changed)
+
+[5/207] fix a29814f285 2026-02-07 upgrade version of cmake_minimum_required (#986)
+    no buggy lines (only added code, docs, or comments changed)
+
+[6/207] fix 74e1ff4994 2025-09-05 fix the incorrect check in decode_array_index_from_pointer (#957)
+    <- 4642d6575f 2017-04-30 refactor decode_array_index_from_pointer  (1 line(s))
+         cJSON_Utils.c:285  for (position = 0; (pointer[position] >= '0') && (pointer[0]
+
+[7/207] fix a328d65ad4 2025-04-21 allocate memory for the temporary buffer
+    <- 749fefc0c4 2017-04-08 Make parse_number locale independent  (2 line(s))
+         cJSON.c:311  unsigned char number_c_string[64];
+         cJSON.c:353  number_c_string[i] = '\0';
+    <- f69b109c9f 2017-03-14 parse_number: Use parse_buffer  (2 line(s))
+         cJSON.c:323  for (i = 0; (i < (sizeof(number_c_string) - 1)) && can_acces
+         cJSON.c:341  number_c_string[i] = buffer_at_offset(input_buffer)[i];
+
+[8/207] fix d6d5449e1f 2024-08-23 fix #881, check overlap before calling strcpy in cJSON_SetValuestring
+    <- 31c7880fab 2020-03-25 update cJSON_SetValuestring and testcase  (1 line(s))
+         cJSON.c:416  if (strlen(valuestring) <= strlen(object->valuestring))
+
+[9/207] fix a78d975537 2024-08-25 cJSON_DetachItemViaPointer: added test and fix for check for null in i
+    <- f28a468e3b 2024-08-23 Check for NULL in cJSON_DetachItemViaPointer  (1 line(s))
+         cJSON.c:2207  if ((parent == NULL) || (parent->child == NULL) || (item == 
+
+[10/207] fix 424ce4ce96 2024-06-19 Revert "feat: add tests for #842" to fix test failures
+    <- 5b502cdbfb 2024-05-09 feat: add tests for #842  (11 line(s))
+         tests/misc_tests.c:735  static void deallocated_pointers_should_be_set_to_null(void)
+         tests/misc_tests.c:739  #ifndef ENABLE_VALGRIND
+         tests/misc_tests.c:740  cJSON *string = cJSON_CreateString("item");
+         tests/misc_tests.c:741  cJSON *root = cJSON_CreateObject();
+         tests/misc_tests.c:743  cJSON_Delete(string);
+         ... 6 more
+
+[11/207] fix 324973008c 2024-03-29 Fix spelling errors found by CodeSpell.  See https://github.com/codesp
+    <- b6abef94ff 2017-02-20 tests: print_object  (1 line(s))
+         tests/print_object.c:66  TEST_ASSERT_EQUAL_STRING_MESSAGE(expected, printed_formatted
+
+[12/207] fix 8a334b0140 2023-12-26 Fix indentation (should use spaces)
+    no buggy lines (only added code, docs, or comments changed)
+
+[13/207] fix a20be7996d 2024-05-09 fix: remove misused optimization flag -01
+    no buggy lines (only added code, docs, or comments changed)
+
+[14/207] fix 3ef4e4e730 2024-04-30 Fix heap buffer overflow
+    no buggy lines (only added code, docs, or comments changed)
+
+[15/207] fix 5671646e97 2024-04-28 fix: fix incorrect name in security.md
+    no buggy lines (only added code, docs, or comments changed)
+
+[16/207] fix f66cbab4bf 2023-12-20 fix error in null checkings (#810)
+    <- 60ff122ef5 2023-12-18 add NULL checkings (#809)  (1 line(s))
+         cJSON.c:2283  if (after_inserted != array->child && newitem->prev == NULL)
+
+[17/207] fix 60ff122ef5 2023-12-18 add NULL checkings (#809)
+    <- 31c7880fab 2020-03-25 update cJSON_SetValuestring and testcase  (1 line(s))
+         cJSON.c:404  if (!(object->type & cJSON_String) || (object->type & cJSON_
+    <- 33193ea557 2017-05-02 Internal function get_array_item  (1 line(s))
+         cJSON.c:2267  if (which < 0)
+
+[18/207] fix 545710e3bf 2023-07-04 upgrade clang to fix actions error (#768)
+    <- 857c037ccc 2020-08-27 add github actions CI  (1 line(s))
+         .github/workflows/CI.yml:34  sudo apt-get install clang-8 valgrind
+
+[19/207] fix 766dd9d590 2023-07-01 Fix a null pointer crash in cJSON_ReplaceItemViaPointer (#726)
+    <- 39745c9c75 2017-06-28 handle null pointers: cJSON_ReplaceItemViaPointer  (1 line(s))
+         cJSON.c:2294  if ((parent == NULL) || (replacement == NULL) || (item == NU
+
+[20/207] fix b45f48e600 2022-03-29 fix: add allocate check for replace_item_in_object (#675)
+    no buggy lines (only added code, docs, or comments changed)
+
+[21/207] fix c7025b093a 2022-01-20 chore: ignore all .dylib files (#628)
+    <- c6d868cf06 2016-03-19 add this to .gitignore  (1 line(s))
+         .gitignore:9  *.dylib
+
+[22/207] fix e7ebe77ebf 2022-01-19 fix: 'cjson_utils-static' target not exist(#625)
+    no buggy lines (only added code, docs, or comments changed)
+
+[23/207] fix d321fa9e6e 2022-01-19 fix: print int without decimal places (#630)
+    no buggy lines (only added code, docs, or comments changed)
+
+[24/207] fix 189dcde644 2021-10-22 fix: add cmake_policy to CMakeLists.txt (#613)
+    no buggy lines (only added code, docs, or comments changed)
+
+[25/207] fix b9eff8b02a 2021-10-22 fix: for issue #569, now use the guard to turn it off (#617)
+    no buggy lines (only added code, docs, or comments changed)
+
+[26/207] fix f50dafc7d0 2021-08-26 fix: potential memory leak in merge_patch() (#611)
+    no buggy lines (only added code, docs, or comments changed)
+
+[27/207] fix 744e47353a 2021-08-25 fix: remove redundant condition (#605)
+    <- 6ac896d8d2 2017-04-06 cJSON_Compare: New function to compare json  (1 line(s))
+         cJSON.c:2979  if ((a == NULL) || (b == NULL) || ((a->type & 0xFF) != (b->t
+
+[28/207] fix 6ea4c01e4e 2020-12-31 Fix potential core dumped for strrchr (#546)
+    no buggy lines (only added code, docs, or comments changed)
+
+[29/207] fix 7b6645794d 2020-12-17 Fix null pointer crash, closes #536 (#538)
+    <- 2f6fc7f0f2 2020-11-12 fix several null pointer problems on allocation failure (#5  (12 line(s))
+         cJSON.c:2551  if (!a)
+         cJSON.c:2553  return NULL;
+         cJSON.c:2556  for(i = 0; i < (size_t)count; i++)
+         cJSON.c:2592  if (!a)
+         cJSON.c:2594  return NULL;
+         ... 7 more
+
+[30/207] fix 2f6fc7f0f2 2020-11-12 fix several null pointer problems on allocation failure (#526)
+    <- ecd5678527 2017-02-03 Change all internal sizes to size_t  (4 line(s))
+         cJSON.c:2551  for(i = 0; a && (i < (size_t)count); i++)
+         cJSON.c:2588  for(i = 0; a && (i < (size_t)count); i++)
+         cJSON.c:2625  for(i = 0;a && (i < (size_t)count); i++)
+         cJSON.c:2662  for (i = 0; a && (i < (size_t)count); i++)
+
+[31/207] fix 9bf4960cd5 2020-10-16 fix a possible dereference of null pointer
+    no buggy lines (only added code, docs, or comments changed)
+
+[32/207] fix 9931900768 2020-10-15 fix: windows build failure about defining nan
+    no buggy lines (only added code, docs, or comments changed)
+
+[33/207] fix b95a4c56b0 2020-06-22 fix #376
+    <- 97cf1d84e4 2020-04-02 Add getNumberValue function  (4 line(s))
+         cJSON.c:95  CJSON_PUBLIC(char *) cJSON_GetStringValue(cJSON *item)
+         cJSON.c:105  CJSON_PUBLIC(double) cJSON_GetNumberValue(cJSON *item)
+         cJSON.h:179  CJSON_PUBLIC(char *) cJSON_GetStringValue(cJSON *item);
+         cJSON.h:180  CJSON_PUBLIC(double) cJSON_GetNumberValue(cJSON *item);
+
+[34/207] fix 7103844037 2020-04-30 pkgconfig: cjson include dir added
+    <- d5baeff85f 2016-10-17 Add pkg-config file support for libcjson  (1 line(s))
+         library_config/libcjson.pc.in:10  Cflags: -I${includedir}
+    <- aee8cb9231 2016-11-05 pkg-config: Add libcjson_utils.pc  (1 line(s))
+         library_config/libcjson_utils.pc.in:9  Cflags: -I${includedir}
+
+[35/207] fix 3442b36672 2020-04-17 Fix make.sh install unwanted config files
+    no buggy lines (only added code, docs, or comments changed)
+
+[36/207] fix cb4661cd91 2020-04-03 fix: errors in replacing the first item when array_size is 1, and repl
+    no buggy lines (only added code, docs, or comments changed)
+
+[37/207] fix a65abf2f4f 2020-04-03 fix: error list head's prev when detach the last item
+    no buggy lines (only added code, docs, or comments changed)
+
+[38/207] fix 5d55c6c2ee 2020-04-02 fix error C2124 in visual studio
+    <- 97cf1d84e4 2020-04-02 Add getNumberValue function  (1 line(s))
+         cJSON.c:105  return 0.0/0.0;
+
+[39/207] fix 4e114c1f31 2020-04-02 update testcase, fixes #433
+    no buggy lines (only added code, docs, or comments changed)
+
+[40/207] fix d92c0de7e8 2020-03-18 fix encode_string_as_pointer
+    <- 674a678819 2017-04-30 refactor cJSONUtils_PointerEncodedstrcpy  (1 line(s))
+         cJSON_Utils.c:182  destination[1] = '1';
+
+[41/207] fix ea3a6dcd69 2019-12-07 Update cJSON_Utils.c
+    <- c9e8a68b00 2019-06-10 Fix clang -Wfloat-equal warning  (1 line(s))
+         cJSON_Utils.c:112  return (fabs(a - b) <= a * CJSON_DOUBLE_PRECIION);
+
+[42/207] fix 1f970e7db3 2019-12-06 fix double comparison
+    <- e7d0c1dc37 2017-12-30 Tests: Test if the readme examples are working  (1 line(s))
+         tests/readme_examples.c:205  if ((width->valuedouble == 1920) && (height->valuedouble == 
+
+[43/207] fix 500a9db81b 2019-12-05 fix memory leak mentioned in issue 414
+    no buggy lines (only added code, docs, or comments changed)
+
+[44/207] fix 446ff0d6cc 2019-11-27 fix issue#327
+    no buggy lines (only added code, docs, or comments changed)
+
+[45/207] fix c64854b26e 2019-11-15 Fixed different argument between declaration and definition
+    <- 2d3520e0b9 2017-03-01 Use own cJSON_bool boolean type in the header  (2 line(s))
+         cJSON.c:1202  CJSON_PUBLIC(cJSON_bool) cJSON_PrintPreallocated(cJSON *item
+         cJSON.c:2293  CJSON_PUBLIC(cJSON *) cJSON_CreateBool(cJSON_bool b)
+    <- 56f2bc6f3e 2017-06-27 handle null pointers: cJSON_PrintPreallocated  (1 line(s))
+         cJSON.c:1206  if ((len < 0) || (buf == NULL))
+    <- 28b9ba4334 2017-02-03 Change all internal strings to unsigned char*  (1 line(s))
+         cJSON.c:1211  p.buffer = (unsigned char*)buf;
+    <- 3d3bfc6a4d 2017-02-03 Compiler flag -Wconversion  (1 line(s))
+         cJSON.c:1212  p.length = (size_t)len;
+    <- c4c217f2ce 2017-04-27 Move 'format' into printbuffer  (1 line(s))
+         cJSON.c:1215  p.format = fmt;
+    <- 99f61f2b35 2016-09-30 reformatting: cJSON_CreateBool  (1 line(s))
+         cJSON.c:2298  item->type = b ? cJSON_True : cJSON_False;
+
+[46/207] fix 4755aea837 2019-11-01 fix make failed in mac os
+    <- ed8fefc9ca 2018-04-13 Makefile: Fix #252, put soname in the ELF file  (1 line(s))
+         Makefile:104  $(CC) -shared -o $@ $< $(UTILS_SO_LDFLAG) $(LDFLAGS)
+
+[47/207] fix de99175cd0 2019-10-29 fix rmdir error (#401)
+    <- 778bcd1a62 2016-11-14 Makefile: Redo with library versioning  (3 line(s))
+         Makefile:144  rmdir $(INSTALL_LIBRARY_PATH)
+         Makefile:146  rmdir $(INSTALL_INCLUDE_PATH)
+         Makefile:154  uninstall: uninstall-utils uninstall-cjson
+
+[48/207] fix 6b728982f2 2019-10-22 ossfuzz.sh: fix permission bits
+    no buggy lines (only added code, docs, or comments changed)
+
+[49/207] fix e52b212dbf 2019-09-29 fix typos in REAM.md file
+    no buggy lines (only added code, docs, or comments changed)
+
+[50/207] fix 9d766f07a7 2019-06-28 fix const cast warnings in cJSON_GetStringValue
+    <- b2afbd3c9f 2017-11-12 cJSON_GetStringValue  (2 line(s))
+         cJSON.c:82  CJSON_PUBLIC(char *) cJSON_GetStringValue(cJSON *item) {
+         cJSON.h:177  CJSON_PUBLIC(char *) cJSON_GetStringValue(cJSON *item);
+
+[51/207] fix 110f184d18 2019-06-16 Fix typos.
+    no buggy lines (only added code, docs, or comments changed)
+
+[52/207] fix c9e8a68b00 2019-06-10 Fix clang -Wfloat-equal warning
+    <- 98fb2c9437 2017-05-03 validate gcc version for use -fstack-protector-strong in th  (1 line(s))
+         Makefile:37  R_CFLAGS = -fPIC -std=c89 -pedantic -Wall -Werror -Wstrict-p
+    <- 67845e3dc6 2016-09-27 reformatting: print_number  (1 line(s))
+         cJSON.c:500  if ((d * 0) != 0)
+    <- 3fc9bc0648 2017-04-20 cJSON: Fix print_number to print significant digits of doub  (1 line(s))
+         cJSON.c:510  if ((sscanf((char*)number_buffer, "%lg", &test) != 1) || ((d
+    <- 6ac896d8d2 2017-04-06 cJSON_Compare: New function to compare json  (1 line(s))
+         cJSON.c:2879  if (a->valuedouble == b->valuedouble)
+    <- 63db67bfeb 2017-04-30 refactor cJSONUtils_Compare  (1 line(s))
+         cJSON_Utils.c:598  if ((a->valueint != b->valueint) || (a->valuedouble != b->va
+    <- 8879ed5dbc 2016-10-17 reformatting: cJSONUtils_CompareToPatch  (1 line(s))
+         cJSON_Utils.c:1138  if ((from->valueint != to->valueint) || (from->valuedouble !
+
+[53/207] fix 08d2bc766a 2019-05-16 Fix infinite loop in cJSON_Minify
+    no buggy lines (only added code, docs, or comments changed)
+
+[54/207] fix 19ff92da79 2019-05-11 Add link dependency to fix tests link error when ENABLE_CJSON_UTILS is
+    no buggy lines (only added code, docs, or comments changed)
+
+[55/207] fix 6b249213dd 2019-04-15 Fix clang -Wcomma warning
+    <- a43fa56a63 2019-04-14 Rewrite cJSON_Minify, fixing buffer overflows, fixes #338  (1 line(s))
+         cJSON.c:2676  for (; (*input)[0] != '\0'; ++(*input), ++(*output)) {
+
+[56/207] fix a43fa56a63 2019-04-14 Rewrite cJSON_Minify, fixing buffer overflows, fixes #338
+    <- 28b9ba4334 2017-02-03 Change all internal strings to unsigned char*  (1 line(s))
+         cJSON.c:2642  unsigned char *into = (unsigned char*)json;
+    <- 73cc8dd1c4 2013-08-14 cJSON_Minify (which strips comments), fixed buffer overflow  (1 line(s))
+         cJSON.c:2649  while (*json)
+    <- 34388c2d4c 2016-09-30 reformatting: cJSON_Minify  (17 line(s))
+         cJSON.c:2651  if (*json == ' ')
+         cJSON.c:2655  else if (*json == '\t')
+         cJSON.c:2660  else if (*json == '\r')
+         cJSON.c:2662  json++;
+         cJSON.c:2664  else if (*json=='\n')
+         ... 12 more
+    <- 3d3bfc6a4d 2017-02-03 Compiler flag -Wconversion  (5 line(s))
+         cJSON.c:2688  *into++ = (unsigned char)*json++;
+         cJSON.c:2693  *into++ = (unsigned char)*json++;
+         cJSON.c:2695  *into++ = (unsigned char)*json++;
+         cJSON.c:2697  *into++ = (unsigned char)*json++;
+         cJSON.c:2702  *into++ = (unsigned char)*json++;
+
+[57/207] fix 5a52eaddfd 2019-04-13 Undef true and false first, fixes #339
+    no buggy lines (only added code, docs, or comments changed)
+
+[58/207] fix 563d861f92 2018-12-20 cJSON_Utils: sort_lists: Properly split the lists
+    no buggy lines (only added code, docs, or comments changed)
+
+[59/207] fix be749d7efa 2018-12-16 Fix crash of cJSON_GetObjectItemCaseSensitive when calling it on array
+    <- 2a25abbf2a 2017-04-05 Deduplicate code for cJSON_GetObjectItem  (1 line(s))
+         cJSON.c:1784  while ((current_element != NULL) && (strcmp(name, current_el
+
+[60/207] fix eaec82c3c5 2018-12-12 fix bug: sort_list() returns strange results
+    <- 2616db9e92 2017-04-30 Add compare_strings: configurable case_sensitivity  (1 line(s))
+         cJSON_Utils.c:513  if (compare_strings((unsigned char*)first->string, (unsigned   [git blame: 7f22948eec]
+
+[61/207] fix 4917024741 2018-10-14 Makefile: Fix indentation
+    no buggy lines (only added code, docs, or comments changed)
+
+[62/207] fix 8e742e4869 2018-10-12 Fix most of the issues reported by the Visual Studio code analysis too
+    <- 0747669972 2017-02-03 parse_number: Switch to C library's strtod  (1 line(s))
+         cJSON.c:327  else if (number <= INT_MIN)
+    <- 87f77274de 2017-02-07 cJSON_SetNumberValue: Fix undefined double to int conversio  (1 line(s))
+         cJSON.c:349  else if (number <= INT_MIN)
+    <- c4c217f2ce 2017-04-27 Move 'format' into printbuffer  (1 line(s))
+         cJSON.c:1678  length = (size_t) ((output_buffer->format ? 1 : 0) + (curren
+    <- 41e2837df1 2017-02-03 Fix potentially undefined behavior when filling valueint  (1 line(s))
+         cJSON.c:2303  else if (num <= INT_MIN)
+
+[63/207] fix e2162adeed 2018-10-11 Squashed 'tests/json-patch-tests/' changes from 99264bb..9ecd703
+    <- 7276f4df05 2017-04-11 Squashed 'tests/json-patch-tests/' content from commit 7164  (2 line(s))
+         tests.json:267  "patch": [{"op": "test", "path": "/", "value": 1}] },
+         tests.json:291  {"op": "test", "path": "/m~0n", "value": 8}] },
+
+[64/207] fix af5b4911de 2018-05-21 Fix memory leak if realloc returns NULL
+    no buggy lines (only added code, docs, or comments changed)
+
+[65/207] fix 0d5ecc11b6 2018-05-08 fix typo
+    no buggy lines (only added code, docs, or comments changed)
+
+[66/207] fix 529ec06abb 2018-04-29 Makefile: Fix #263, use $(CC) instead of 'gcc' for detecting the versi
+    <- 98fb2c9437 2017-05-03 validate gcc version for use -fstack-protector-strong in th  (1 line(s))
+         Makefile:29  GCC_VERSION := "`gcc -dumpversion`"
+
+[67/207] fix 3349978268 2018-04-26 cJSON.c: Remove unnecessary include of float.h, fix #259
+    <- fc0df31a18 2011-08-22 init commit  (1 line(s))
+         cJSON.c:44  #include <float.h>
+
+[68/207] fix ed8fefc9ca 2018-04-13 Makefile: Fix #252, put soname in the ELF file
+    <- 778bcd1a62 2016-11-14 Makefile: Redo with library versioning  (2 line(s))
+         Makefile:93  $(CC) -shared -o $@ $< $(LDFLAGS)
+         Makefile:96  $(CC) -shared -o $@ $< $(LDFLAGS)
+
+[69/207] fix 22a7d04fa0 2018-03-02 add_item_to_object: Fix use-after-free when string is aliased
+    <- 1f543f0e28 2017-11-28 cast_away_const: Generalize for void*  (1 line(s))
+         cJSON.c:1910  item->string = (char*)cast_away_const(string);
+    <- b55120eeb2 2016-09-30 reformatting: cJSON_AddItemToObjectCS  (1 line(s))
+         cJSON.c:1911  item->type |= cJSON_StringIsConst;
+    <- de729a1635 2017-12-28 Extract add_item_to_object function that returns a boolean  (3 line(s))
+         cJSON.c:1915  char *key = (char*)cJSON_strdup((const unsigned char*)string
+         cJSON.c:1916  if (key == NULL)
+         cJSON.c:1921  item->string = key;
+    <- cf862d0fed 2017-02-15 implement AddItemToObject using AddItemToObjectCS  (1 line(s))
+         cJSON.c:1922  item->type &= ~cJSON_StringIsConst;   [git blame: de729a1635]
+
+[70/207] fix d514bb866e 2018-02-07 Fix #241, potential double free
+    <- 08770fc246 2017-02-20 print_value: rename variables  (1 line(s))
+         cJSON.c:1314  if (!output_buffer->noalloc)
+    <- 949c083315 2017-04-27 Move 'hooks' parameter into buffers (parse/print)  (1 line(s))
+         cJSON.c:1316  output_buffer->hooks.deallocate(output_buffer->buffer);
+
+[71/207] fix f47271f455 2018-02-06 Fix pkgconfig and installation. Thanks @zeerd for reporting
+    <- 58b76b518a 2016-11-06 CMake: Fix export of targets  (1 line(s))
+         library_config/cJSONConfig.cmake.in:5  set(CJSON_INCLUDE_DIRS "@prefix@/@includedir@")
+    <- 966646d70e 2016-11-06 CMake config: Add CJSON_INCLUDE_DIR  (1 line(s))
+         library_config/cJSONConfig.cmake.in:6  set(CJSON_INCLUDE_DIR "@prefix@/@includedir@")
+    <- d5baeff85f 2016-10-17 Add pkg-config file support for libcjson  (1 line(s))
+         library_config/libcjson.pc.in:1  prefix=@prefix@
+    <- f9ce93029a 2016-11-06 Buildsystem: Fix paths  (6 line(s))
+         library_config/libcjson.pc.in:2  libdir=${prefix}/@libdir@
+         library_config/libcjson.pc.in:3  includedir=${prefix}/@includedir@
+         library_config/libcjson.pc.in:6  Version: @version@
+         library_config/libcjson_utils.pc.in:2  libdir=${prefix}/@libdir@
+         library_config/libcjson_utils.pc.in:3  includedir=${prefix}/@includedir@
+         ... 1 more
+    <- aee8cb9231 2016-11-05 pkg-config: Add libcjson_utils.pc  (1 line(s))
+         library_config/libcjson_utils.pc.in:1  prefix=@prefix@
+
+[72/207] fix 4d84acf926 2018-01-09 print_number: fix Off-By-One error
+    <- 949c083315 2017-04-27 Move 'hooks' parameter into buffers (parse/print)  (1 line(s))
+         cJSON.c:515  output_pointer = ensure(output_buffer, (size_t)length);
+
+[73/207] fix 28d4410f42 2018-01-09 print: fix: realloc was allocating too much memory
+    <- 218b0c8dcf 2017-03-22 cJSON_Print: Use reallocate if available  (1 line(s))
+         cJSON.c:1116  printed = (unsigned char*) hooks->reallocate(buffer->buffer,
+
+[74/207] fix f33fa95f3d 2018-01-09 print: Fix default buffer size in printbuffer
+    <- 68cd0d4a11 2017-02-21 cJSON.c: Pass allocation functions through internal functio  (1 line(s))
+         cJSON.c:1096  buffer->buffer = (unsigned char*) hooks->allocate(256);
+
+[75/207] fix eb7c681a4b 2017-11-28 Fix tests when building as static library
+    <- b44c917be9 2017-03-01 tests/common: use CJSON_PUBLIC  (2 line(s))
+         tests/common.h:28  CJSON_PUBLIC(void) reset(cJSON *item);
+         tests/common.h:29  CJSON_PUBLIC(char*) read_file(const char *filename);
+
+[76/207] fix da8c48668d 2017-11-28 Squashed 'tests/unity/' changes from 60b13f0..287e076
+    <- 6b9b57be22 2017-02-07 Squashed 'tests/unity/' content from commit 1782bab  (11 line(s))
+         .travis.yml:21  - make -s DEBUG=-m32
+         src/unity.c:1314  #if defined(UNITY_WEAK_ATTRIBUTE)
+         src/unity.c:1315  UNITY_WEAK_ATTRIBUTE void setUp(void) { }
+         src/unity.c:1316  UNITY_WEAK_ATTRIBUTE void tearDown(void) { }
+         src/unity.c:1317  #elif defined(UNITY_WEAK_PRAGMA)
+         ... 6 more
+    <- ab77a80e9b 2017-04-27 Squashed 'tests/unity/' changes from 1f52255..f96c055  (5 line(s))
+         auto/generate_test_runner.rb:238  return if @options[:suite_setup].nil?
+         auto/generate_test_runner.rb:248  return if @options[:suite_teardown].nil?
+         auto/generate_test_runner.rb:345  output.puts('  suite_setup();') unless @options[:suite_setup
+         auto/generate_test_runner.rb:360  output.puts("  return #{@options[:suite_teardown].nil? ? '' 
+         src/unity.h:358  #define TEST_ASSERT_EACH_EQUAL_HEX32_MESSAGE(expected, actua
+    <- b7bfe1e91a 2017-09-12 Squashed 'tests/unity/' changes from 3b69bea..60b13f0  (46 line(s))
+         release/build.info:1  121
+         release/version.info:1  2.4.2
+         src/unity.c:534  void UnityAssertGreaterNumber(const UNITY_INT threshold,
+         src/unity.c:542  if (!(actual > threshold))
+         src/unity.c:547  UnityPrint(UnityStrGt);
+         ... 41 more
+
+[77/207] fix 35907223e1 2017-11-04 README: Explain including cJSON, fix #211
+    no buggy lines (only added code, docs, or comments changed)
+
+[78/207] fix c51a19be51 2017-10-08 CONTRIBUTING.md: Fix '4 tabs' -> '4 spaces'
+    no buggy lines (only added code, docs, or comments changed)
+
+[79/207] fix 9b960fa870 2017-10-08 Small indentation fix in order to follow the contribution rules.
+    no buggy lines (only added code, docs, or comments changed)
+
+[80/207] fix 4f9e9dfc30 2017-10-08 Fix for issue #202, regarding the lack of implementation of the locale
+    no buggy lines (only added code, docs, or comments changed)
+
+[81/207] fix b7bfe1e91a 2017-09-12 Squashed 'tests/unity/' changes from 3b69bea..60b13f0
+    <- 6b9b57be22 2017-02-07 Squashed 'tests/unity/' content from commit 1782bab  (165 line(s))
+         auto/generate_module.rb:175  else              part1.downcase
+         release/build.info:1  120
+         src/unity.c:238  static void UnityPrintDecimalAndNumberWithLeadingZeros(UNITY
+         src/unity.c:240  UNITY_OUTPUT_CHAR('.');
+         src/unity.c:241  while (divisor > 0)
+         ... 160 more
+    <- ab77a80e9b 2017-04-27 Squashed 'tests/unity/' changes from 1f52255..f96c055  (15 line(s))
+         auto/generate_module.rb:183  else              part1.downcase + '_' + part2.downcase
+         auto/generate_module.rb:293  '              snake - snake_case_filenames. (DEFAULT)',
+         auto/generate_test_runner.rb:122  next unless line =~ /#{tests_and_line_numbers[i][:test]}/
+         extras/fixture/rakefile_helper.rb:56  squash($cfg['compiler']['defines']['prefix'], $cfg['compiler
+         release/version.info:1  2.4.1
+         ... 10 more
+
+[82/207] fix 76b705576f 2017-08-21 Makefile: Fix 'make test'
+    <- 778bcd1a62 2016-11-14 Makefile: Redo with library versioning  (3 line(s))
+         Makefile:69  tests: $(CJSON_TEST) $(UTILS_TEST)
+         Makefile:73  ./$(UTILS_TEST)
+         Makefile:153  $(RM) $(CJSON_TEST) $(UTILS_TEST) #delete tests
+
+[83/207] fix f0f3e55d48 2017-07-15 fixed appveyor script
+    no buggy lines (only added code, docs, or comments changed)
+
+[84/207] fix 954d61e5e7 2017-07-12 Fix #189, ensure returns an invalid pointer
+    no buggy lines (only added code, docs, or comments changed)
+
+[85/207] fix a3c2eba991 2017-07-08 Fix typos in json.dict
+    <- 0e0cd5bae5 2017-02-17 CMake: Add ENABLE_FUZZING and "afl" target  (2 line(s))
+         fuzzing/json.dict:28  escapce_sequence_slash="\\/"
+         fuzzing/json.dict:29  escpae_sequence_utf16_base="\\u"
+
+[86/207] fix 7a2615c231 2017-06-17 Fix: Check if __GNUCC__ is defined
+    <- 227d3398d6 2017-03-18 Fix the pragmas for Wcast-qual with old gcc versions  (2 line(s))
+         cJSON.c:1852  #if defined (__clang__) || ((__GNUC__)  && ((__GNUC__ > 4) |
+         cJSON.c:1874  #if defined (__clang__) || ((__GNUC__)  && ((__GNUC__ > 4) |
+
+[87/207] fix ac368e9dfb 2017-06-17 MSVC: Fix warning about assignment in condition
+    <- eb5000ba61 2017-03-25 cJSON_strdup: improve readability  (1 line(s))
+         cJSON.c:150  if (!(copy = (unsigned char*)hooks->allocate(length)))
+
+[88/207] fix 90ff72c8bb 2017-06-27 handle null pointers: create_reference
+    <- 68cd0d4a11 2017-02-21 cJSON.c: Pass allocation functions through internal functio  (1 line(s))
+         cJSON.c:1759  cJSON *ref = cJSON_New_Item(hooks);
+    <- 09545c0eb2 2016-09-30 reformatting: create_reference  (4 line(s))
+         cJSON.c:1760  if (!ref)
+         cJSON.c:1764  memcpy(ref, item, sizeof(cJSON));
+         cJSON.c:1766  ref->type |= cJSON_IsReference;
+         cJSON.c:1768  return ref;
+    <- a5ff796c20 2016-11-13 Replace 0 with more expressive NULL or '\0'  (2 line(s))
+         cJSON.c:1765  ref->string = NULL;
+         cJSON.c:1767  ref->next = ref->prev = NULL;
+
+[89/207] fix 2a3a313f83 2017-06-27 cJSON_PrintBuffered: Fix potential memory leak
+    no buggy lines (only added code, docs, or comments changed)
+
+[90/207] fix 03ba72faec 2017-06-13 cJSON_Compare: Fix comparison of objects
+    <- 6ac896d8d2 2017-04-06 cJSON_Compare: New function to compare json  (1 line(s))
+         cJSON.c:2611  cJSON *b_element = get_object_item(b, a_element->string, cas
+
+[91/207] fix 569aa060c6 2017-06-13 cJSON_Compare: Fix comparison of arrays
+    no buggy lines (only added code, docs, or comments changed)
+
+[92/207] fix b9cc911831 2017-06-14 cJSON_Utils: Fix case sensitivity handling when adding to object
+    no buggy lines (only added code, docs, or comments changed)
+
+[93/207] fix 9abe75e072 2017-06-14 cJSON_Utils: Fix get_item_from_pointer
+    no buggy lines (only added code, docs, or comments changed)
+
+[94/207] fix bfbd8fe0d8 2017-06-04 tests/parse_hex4: Fix GCC 7 compiler warning (fixes #179)
+    <- b0e5209bde 2017-01-17 unity-tests: test parse_hex4  (2 line(s))
+         tests/parse_hex4.c:34  unsigned char digits_lower[5];
+         tests/parse_hex4.c:35  unsigned char digits_upper[5];
+
+[95/207] fix 38b44a298d 2017-06-04 Squashed 'tests/unity/' changes from f96c055..3b69bea
+    <- ab77a80e9b 2017-04-27 Squashed 'tests/unity/' changes from 1f52255..f96c055  (3 line(s))
+         src/unity_internals.h:709  #define UNITY_TEST_ASSERT_EACH_EQUAL_INT64(expected, actual,
+         src/unity_internals.h:710  #define UNITY_TEST_ASSERT_EACH_EQUAL_UINT64(expected, actual
+         src/unity_internals.h:711  #define UNITY_TEST_ASSERT_EACH_EQUAL_HEX64(expected, actual,
+
+[96/207] fix 9ecc96878f 2017-05-22 fix #174: cJSON_ReplaceItemInObject doesn't copy name
+    <- 8b953d1202 2017-05-02 Add cJSON_ReplaceItemViaPointer  (1 line(s))
+         cJSON.c:1980  cJSON_ReplaceItemViaPointer(object, cJSON_GetObjectItem(obje
+    <- dede4e3246 2017-05-02 Add cJSON_ReplaceItemInObjectCaseSensitive  (1 line(s))
+         cJSON.c:1985  cJSON_ReplaceItemViaPointer(object, cJSON_GetObjectItemCaseS
+
+[97/207] fix a167d9e381 2017-05-10 Fix reading buffer overflow in parse_string
+    <- 778a0c146f 2017-03-12 parse_string: Use parsebuffer  (2 line(s))
+         cJSON.c:660  while ((*input_end != '\"') && ((size_t)(input_end - input_b
+         cJSON.c:675  if (*input_end != '\"')
+
+[98/207] fix 186cce3ece 2017-05-10 Fix -Wcomma
+    <- 6ac896d8d2 2017-04-06 cJSON_Compare: New function to compare json  (5 line(s))
+         cJSON.c:2563  cJSON *a_element = NULL;
+         cJSON.c:2564  cJSON *b_element = NULL;
+         cJSON.c:2565  for (a_element = a->child, b_element = b->child;
+         cJSON.c:2566  (a_element != NULL) && (b_element != NULL);
+         cJSON.c:2567  a_element = a_element->next, b_element = b_element->next)
+
+[99/207] fix 30906a01c0 2017-04-30 another compare_strings fix
+    <- 2616db9e92 2017-04-30 Add compare_strings: configurable case_sensitivity  (1 line(s))
+         cJSON_Utils.c:1221  diff = compare_strings((unsigned char*)from_child->string, (
+
+[100/207] fix eb017abe72 2017-04-30 fix update fix
+    <- 487a8b76a1 2017-04-30 fix another compare_strings  (1 line(s))
+         cJSON_Utils.c:917  if (strcmp((unsigned char*)from->valuestring, (unsigned char
+
+[101/207] fix 487a8b76a1 2017-04-30 fix another compare_strings
+    <- 2616db9e92 2017-04-30 Add compare_strings: configurable case_sensitivity  (1 line(s))
+         cJSON_Utils.c:917  if (compare_strings((unsigned char*)from->valuestring, (unsi
+
+[102/207] fix 1d85450883 2017-04-30 fix configurable compare_stirings
+    <- 2616db9e92 2017-04-30 Add compare_strings: configurable case_sensitivity  (1 line(s))
+         cJSON_Utils.c:440  if (compare_strings((unsigned char*)a->valuestring, (unsigne
+
+[103/207] fix ee3c3bc80e 2017-04-27 cJSONUtils_GeneratePatches: Fix multiple removes in arrays
+    <- b056d7cb74 2017-03-01 Add -Wcomma compiler flag  (1 line(s))
+         cJSON_Utils.c:825  for (; from; (void)(from = from->next), c++)
+
+[104/207] fix ab77a80e9b 2017-04-27 Squashed 'tests/unity/' changes from 1f52255..f96c055
+    <- 6b9b57be22 2017-02-07 Squashed 'tests/unity/' content from commit 1782bab  (645 line(s))
+         .travis.yml:15  install: gem install rspec
+         auto/colour_prompt.rb:11  puts "ERROR! \"Win32API\" library not found"
+         auto/colour_prompt.rb:12  puts "\"Win32API\" is required for colour on a windows machi
+         auto/colour_prompt.rb:13  puts "  try => \"gem install Win32API\" on the command line"
+         auto/colour_prompt.rb:24  if RUBY_PLATFORM =~/(win|w)32$/
+         ... 640 more
+
+[105/207] fix 3fc9bc0648 2017-04-20 cJSON: Fix print_number to print significant digits of doubles
+    <- c08f7e1d29 2017-04-08 print_number: Make locale independent  (19 line(s))
+         cJSON.c:414  static int trim_trailing_zeroes(const unsigned char * const 
+         cJSON.c:416  if ((number == NULL) || (length <= 0))
+         cJSON.c:418  return -1;
+         cJSON.c:421  while ((length > 0) && (number[length - 1] == '0'))
+         cJSON.c:423  length--;
+         ... 14 more
+    <- 71b96afc27 2017-04-08 print_number: Fix comment (missing word 'zeroes')  (1 line(s))
+         cJSON.c:441  cJSON_bool trim_zeroes = true; /* should zeroes at the end b
+    <- a148520ffb 2016-11-08 Revert "Fix #26: Use long double literal for 1e60"  (1 line(s))
+         cJSON.c:455  else if ((fabs(floor(d) - d) <= DBL_EPSILON) && (fabs(d) < 1
+    <- 1ea72f8260 2017-03-01 print_number: Remove trailing zeroes (for doubles)  (3 line(s))
+         cJSON.c:459  trim_zeroes = false; /* don't remove zeroes for "big integer
+         cJSON.c:464  trim_zeroes = false; /* don't remove zeroes in engineering n
+         cJSON.c:477  if (trim_zeroes)
+    <- 67845e3dc6 2016-09-27 reformatting: print_number  (1 line(s))
+         cJSON.c:461  else if ((fabs(d) < 1.0e-6) || (fabs(d) > 1.0e9))
+    <- 1749de02f8 2017-03-03 print_number: return boolean instead of pointer  (1 line(s))
+         cJSON.c:482  return false;   [git blame: c08f7e1d29]
+    <- 924122904e 2017-02-20 tests: print_number  (7 line(s))
+         tests/print_number.c:66  assert_print_number("1.000000e-09", 10e-10);
+         tests/print_number.c:68  assert_print_number("1.230000e+129", 123e+127);
+         tests/print_number.c:69  assert_print_number("0", 123e-128); /* TODO: Maybe this shou
+         tests/print_number.c:75  assert_print_number("-1.000000e-09", -10e-10);
+         tests/print_number.c:76  assert_print_number("-1000000000000000000000", -10e20);
+         ... 2 more
+    <- 0c0dd4a5b0 2017-03-01 tests: test trim_trailing_zeroes  (2 line(s))
+         tests/print_number.c:90  static void trim_trailing_zeroes_should_trim_trailing_zeroes
+         tests/print_number.c:110  RUN_TEST(trim_trailing_zeroes_should_trim_trailing_zeroes);
+
+[106/207] fix 51d3df6c9f 2017-04-18 cJSON_GetObjectItemCaseSensitive: Fix inconsistent prototype
+    <- 039b1cc653 2017-02-27 add CJSON_PUBLIC macro to public functions to support visib  (1 line(s))
+         cJSON.h:152  CJSON_PUBLIC(cJSON *) cJSON_GetObjectItem(const cJSON *objec
+
+[107/207] fix c960b2b853 2017-04-12 cJSON_Utils: Fix size_t support of cJSONUtils_GetPointer
+    <- ecd5678527 2017-02-03 Change all internal sizes to size_t  (1 line(s))
+         cJSON_Utils.c:204  size_t which = 0;
+    <- 3d3bfc6a4d 2017-02-03 Compiler flag -Wconversion  (4 line(s))
+         cJSON_Utils.c:208  which = (10 * which) + (size_t)(*pointer++ - '0');
+         cJSON_Utils.c:215  if (which > INT_MAX)
+         cJSON_Utils.c:217  return NULL;
+         cJSON_Utils.c:219  object = cJSON_GetArrayItem(object, (int)which);
+
+[108/207] fix 075a06f40b 2017-04-11 cJSONUtils_ApplyPatches: Fix not accepting arrays
+    <- 9ed906758e 2017-02-07 fix null pointer dereferences found by coverity  (2 line(s))
+         cJSON_Utils.c:507  if (patches == NULL)
+         cJSON_Utils.c:509  return 1;
+    <- ed8dc53699 2017-02-26 cJSON_Utils: Use new typecheck functions  (1 line(s))
+         cJSON_Utils.c:512  if (cJSON_IsArray(patches))
+
+[109/207] fix 62ba68fc7d 2017-04-11 cJSONUtils_ApplyPatches: Fix not accepting arrays
+    <- 9ed906758e 2017-02-07 fix null pointer dereferences found by coverity  (2 line(s))
+         cJSON_Utils.c:529  if (patches == NULL)
+         cJSON_Utils.c:531  return 1;
+    <- ed8dc53699 2017-02-26 cJSON_Utils: Use new typecheck functions  (1 line(s))
+         cJSON_Utils.c:534  if (cJSON_IsArray(patches))
+
+[110/207] fix 6c3df7eb59 2017-03-31 cJSON_ParseWithOpts: Fix -Wmissing-field-initializers
+    <- 238ceec175 2017-03-29 Fixing all W4-level warnings.  (1 line(s))
+         cJSON.c:965  parse_buffer buffer = { 0 };
+
+[111/207] fix 238ceec175 2017-03-29 Fixing all W4-level warnings.
+    <- fd0320cf54 2017-03-14 parse_value: Use parse_buffer  (1 line(s))
+         cJSON.c:959  parse_buffer buffer;
+    <- 039b1cc653 2017-02-27 add CJSON_PUBLIC macro to public functions to support visib  (1 line(s))
+         cJSON.c:1690  CJSON_PUBLIC(cJSON *) cJSON_GetObjectItemCaseSensitive(const
+
+[112/207] fix ec2db50b6f 2017-04-08 dllexport symbols by default and add CJSON_IMPORT_SYMBOLS
+    <- 039b1cc653 2017-02-27 add CJSON_PUBLIC macro to public functions to support visib  (2 line(s))
+         cJSON.h:91  CJSON_EXPORT_SYMBOLS - Define this on library build when you
+         cJSON.h:109  #else
+
+[113/207] fix 71b96afc27 2017-04-08 print_number: Fix comment (missing word 'zeroes')
+    <- 2d3520e0b9 2017-03-01 Use own cJSON_bool boolean type in the header  (1 line(s))
+         cJSON.c:420  cJSON_bool trim_zeroes = true; /* should at the end be remov
+
+[114/207] fix ab8489a851 2017-04-06 Readme: Fix #143 item->name --> item->string
+    no buggy lines (only added code, docs, or comments changed)
+
+[115/207] fix 795c3acabe 2017-04-05 cJSON_Utils: Fix potential null pointer dereference
+    <- d883f9b9b0 2016-10-17 reformatting: cJSONUtils_ApplyPatch  (1 line(s))
+         cJSON_Utils.c:471  if (!parent)
+
+[116/207] fix 2683d4d987 2017-04-05 ensure: Fix overflow detection
+    <- e58f7ec027 2017-03-23 ensure: Fix potential overflow of size_t  (1 line(s))
+         cJSON.c:279  if (newsize > (INT_MAX / 2))
+
+[117/207] fix 2f65e80a34 2017-03-21 Fix internal compiler error in GCC on x86
+    no buggy lines (only added code, docs, or comments changed)
+
+[118/207] fix ef34500693 2017-03-28 cJSON_SetNumberHelper: Fix valueint, closes #138
+    <- 87f77274de 2017-02-07 cJSON_SetNumberValue: Fix undefined double to int conversio  (1 line(s))
+         cJSON.c:231  object->valueint = cJSON_Number;
+
+[119/207] fix cc84a446be 2017-03-23 ensure: Fix potential off by one error.
+    <- d9fc81e6c8 2015-02-09 Added buffered printing methods for faster printing.  (1 line(s))
+         cJSON.c:262  needed += p->offset;
+
+[120/207] fix e58f7ec027 2017-03-23 ensure: Fix potential overflow of size_t
+    <- 9f6fa94c91 2017-02-16 ensure: replace pow2gt with multiplication by two  (1 line(s))
+         cJSON.c:274  if (newsize > INT_MAX)
+
+[121/207] fix 227d3398d6 2017-03-18 Fix the pragmas for Wcast-qual with old gcc versions
+    no buggy lines (only added code, docs, or comments changed)
+
+[122/207] fix 466eb8e3f8 2017-03-18 Fix wconversion with old gcc (e.g. 4.3)
+    <- f16dd7e028 2017-02-20 print_array: rename variables  (1 line(s))
+         cJSON.c:1229  length = format ? 2 : 1;
+    <- b71db93e03 2017-02-20 print_object: rename variables  (3 line(s))
+         cJSON.c:1365  length = format ? 2 : 1; /* fmt: {\n */
+         cJSON.c:1403  length = format ? 2 : 1;
+         cJSON.c:1424  length = (size_t) (format ? 1 : 0) + (current_item->next ? 1
+    <- a21a124d40 2016-10-15 reformatting: cJSONUtils_InplaceDecodePointerString  (1 line(s))
+         cJSON_Utils.c:233  *s2 = (*string != '~')
+
+[123/207] fix 4ec6e76ea2 2017-03-18 tests: print_number: Fix build on 32bit ppc (and potentially others)
+    <- 924122904e 2017-02-20 tests: print_number  (1 line(s))
+         tests/print_number.c:53  assert_print_number("-2147483648", -2147483648);
+
+[124/207] fix 76e5296d0d 2017-03-16 CMake: Fix per target disabling of compiler flags
+    no buggy lines (only added code, docs, or comments changed)
+
+[125/207] fix cf1842dc6f 2017-03-15 fix: print_number didn't abort when out of memory
+    <- 6815d96617 2017-02-20 print_number: rename variables  (1 line(s))
+         cJSON.c:375  if (output_pointer != NULL)
+
+[126/207] fix 3fe72cf2b8 2017-03-02 fuzzing: afl.c: Fix printing usage
+    <- da551c753f 2017-02-18 fuzzing: Speed up afl using persistent mode (in proccess fu  (1 line(s))
+         fuzzing/afl.c:90  int status;
+
+[127/207] fix d8d0ae66d3 2017-03-02 print_number: Fix incorrect output pointer
+    <- e78bc42362 2017-03-01 print_number: Return buffer + offset instead of beginning o  (1 line(s))
+         cJSON.c:412  return output_buffer->buffer + output_buffer->offset;
+
+[128/207] fix 9d07917feb 2017-03-02 utf16_literal_to_utf8: Eliminate Duff's Device
+    <- dded751757 2017-02-06 parse_string: remove useless first byte marks for utf8  (2 line(s))
+         cJSON.c:456  static const unsigned char firstByteMark[5] =
+         cJSON.c:462  0xF0 /* 11110xxx */
+    <- 2e2dc873b2 2016-09-28 reformatting: firstByteMark  (4 line(s))
+         cJSON.c:458  0x00, /* should never happen */
+         cJSON.c:459  0x00, /* 0xxxxxxx */
+         cJSON.c:460  0xC0, /* 110xxxxx */
+         cJSON.c:461  0xE0, /* 1110xxxx */
+    <- ace5047782 2017-02-16 parse_string: reduce mental burden when reading the code  (9 line(s))
+         cJSON.c:559  switch (utf8_length)
+         cJSON.c:563  (*output_pointer)[3] = (unsigned char)((codepoint | 0x80) & 
+         cJSON.c:567  (*output_pointer)[2] = (unsigned char)((codepoint | 0x80) & 
+         cJSON.c:568  codepoint >>= 6;
+         cJSON.c:570  (*output_pointer)[1] = (unsigned char)((codepoint | 0x80) & 
+         ... 4 more
+    <- c88d045888 2016-09-28 reformatting: parse_string  (4 line(s))
+         cJSON.c:561  case 4:
+         cJSON.c:565  case 3:
+         cJSON.c:569  case 2:
+         cJSON.c:572  case 1:
+    <- ee0c920dff 2017-02-04 fix: add break in UTF-16 handling  (1 line(s))
+         cJSON.c:576  break;
+    <- b182ced1d6 2017-02-03 Compiler flag -Wswitch-default + add defaults  (1 line(s))
+         cJSON.c:577  default:
+    <- 8656386c4f 2017-02-06 parse_string: goto fail error handling  (1 line(s))
+         cJSON.c:579  goto fail;
+
+[129/207] fix 2c45ad7816 2017-03-01 Squashed 'tests/unity/' changes from 2988e98..1f52255
+    <- 6b9b57be22 2017-02-07 Squashed 'tests/unity/' content from commit 1782bab  (4 line(s))
+         src/unity.c:197  nibble = (number >> (nibbles * 4)) & 0x0F;
+         src/unity.c:672  UNITY_PRINT_EXPECTED_AND_ACTUAL_FLOAT(*ptr_expected, *ptr_ac
+         src/unity.c:694  UNITY_PRINT_EXPECTED_AND_ACTUAL_FLOAT(expected, actual);
+         src/unity.c:749  UnityPrintFloat(actual);
+
+[130/207] fix 1f422b586a 2017-03-01 Squashed 'tests/unity/' changes from 1782bab..2988e98
+    <- 6b9b57be22 2017-02-07 Squashed 'tests/unity/' content from commit 1782bab  (1 line(s))
+         auto/parseOutput.rb:141  if lineSize >= 4
+
+[131/207] fix c66d95d116 2017-02-28 Release bugfix release 1.3.2
+    <- c0ff1fef9b 2017-02-26 Release 1.3.1  (3 line(s))
+         Makefile:13  LIBVERSION = 1.3.1
+         cJSON.c:48  #if (CJSON_VERSION_MAJOR != 1) || (CJSON_VERSION_MINOR != 3)
+         cJSON.h:34  #define CJSON_VERSION_PATCH 1
+
+[132/207] fix 501046247d 2017-02-21 fix clang-sanitizer warnings
+    <- f16dd7e028 2017-02-20 print_array: rename variables  (1 line(s))
+         cJSON.c:1185  current_element = item->child;
+    <- b71db93e03 2017-02-20 print_object: rename variables  (1 line(s))
+         cJSON.c:1349  current_item = item->child;
+
+[133/207] fix b47d0e34ca 2017-02-21 cJSON_ArrayForEach: Fix handling of NULL pointers
+    <- 0da343068e 2015-09-16 add new macro for iterating over an array  (1 line(s))
+         cJSON.h:179  #define cJSON_ArrayForEach(pos, head) for(pos = (head)->chil
+
+[134/207] fix 983a4cd286 2017-02-20 tests: parse_objects: Fix name of test
+    <- 9041570eba 2017-02-07 unity-tests: parse_object  (2 line(s))
+         tests/parse_object.c:79  static void parse_array_should_parse_arrays_with_one_element
+         tests/parse_object.c:166  RUN_TEST(parse_array_should_parse_arrays_with_one_element);
+
+[135/207] fix 87691a86e5 2017-02-19 cJSON_SetNumberValue: Fix compiler warning with -Waddress
+    <- 87f77274de 2017-02-07 cJSON_SetNumberValue: Fix undefined double to int conversio  (1 line(s))
+         cJSON.h:176  #define cJSON_SetNumberValue(object, number) ((object) ? cJS
+
+[136/207] fix 702fd95af3 2017-02-15 fix #106: potentially invalid free in cJSON_AddItemToObject
+    <- 196885ad93 2016-09-30 reformatting: cJSON_AddItemToObject  (1 line(s))
+         cJSON.c:1774  if (item->string)
+
+[137/207] fix 94117a5d23 2017-02-15 Fix #105, double free when parse_string fails
+    <- 28b9ba4334 2017-02-03 Change all internal strings to unsigned char*  (1 line(s))
+         cJSON.c:471  item->valuestring = (char*)out; /* assign here so out will b
+
+[138/207] fix 9d7e8f1175 2017-02-09 cJSON_Utils: Add casts to unsigned long, fix #103
+    <- ecd5678527 2017-02-03 Change all internal sizes to size_t  (3 line(s))
+         cJSON_Utils.c:140  sprintf((char*)ret, "/%lu%s", c, found); /* /<array_index><p
+         cJSON_Utils.c:587  sprintf((char*)newpath, "%s/%lu", path, c); /* path of the c
+         cJSON_Utils.c:593  sprintf((char*)newpath, "%lu", c);
+
+[139/207] fix 4047de4f6e 2017-02-08 fix potential NULL dereferences found by coverity
+    <- d47339e274 2016-11-18 cJSON_Utils: Fix comparing of cJSON_ types  (1 line(s))
+         cJSON_Utils.c:280  if ((a->type & 0xFF) != (b->type & 0xFF))
+
+[140/207] fix 87f77274de 2017-02-07 cJSON_SetNumberValue: Fix undefined double to int conversion
+    <- 15adf71272 2013-02-09 Tidy comments. Add cJSON_SetIntValue.  (1 line(s))
+         cJSON.h:172  #define cJSON_SetIntValue(object,val) ((object) ? (object)->
+    <- 060e6563c0 2015-02-11 Add more patch functionality and some more utils. Also add   (1 line(s))
+         cJSON.h:173  #define cJSON_SetNumberValue(object,val) ((object) ? (object
+
+[141/207] fix f09bdef15e 2017-02-07 Revert "test.c: Fix buffer overrun found by coverity"
+    <- c866abd842 2017-02-07 test.c: Fix buffer overrun found by coverity  (1 line(s))
+         test.c:117  len_fail = strlen(out) + sizeof('\0');
+
+[142/207] fix 021b174ee1 2017-02-06 parse_object: goto fail error handling
+    <- a5ff796c20 2016-11-13 Replace 0 with more expressive NULL or '\0'  (9 line(s))
+         cJSON.c:1373  return NULL;
+         cJSON.c:1388  return NULL;
+         cJSON.c:1394  return NULL;
+         cJSON.c:1404  return NULL;
+         cJSON.c:1410  return NULL;
+         ... 4 more
+
+[143/207] fix 99cd9af7d5 2017-02-06 parse_array: goto fail error handling
+    <- a5ff796c20 2016-11-13 Replace 0 with more expressive NULL or '\0'  (5 line(s))
+         cJSON.c:1130  return NULL;
+         cJSON.c:1145  return NULL;
+         cJSON.c:1151  return NULL;
+         cJSON.c:1161  return NULL;
+         cJSON.c:1173  return NULL;
+
+[144/207] fix 8656386c4f 2017-02-06 parse_string: goto fail error handling
+    <- a5ff796c20 2016-11-13 Replace 0 with more expressive NULL or '\0'  (8 line(s))
+         cJSON.c:524  return NULL;
+         cJSON.c:546  return NULL;
+         cJSON.c:594  return NULL;
+         cJSON.c:600  return NULL;
+         cJSON.c:610  return NULL;
+         ... 3 more
+    <- b182ced1d6 2017-02-03 Compiler flag -Wswitch-default + add defaults  (1 line(s))
+         cJSON.c:671  return NULL;
+
+[145/207] fix c866abd842 2017-02-07 test.c: Fix buffer overrun found by coverity
+    <- 99896d879c 2016-11-28 function to print and compare to preallocated buffer  (1 line(s))
+         test.c:117  len_fail = strlen(out);
+
+[146/207] fix 1f5538f79d 2017-02-07 CMake: Fix several problems with automatic flag detection
+    no buggy lines (only added code, docs, or comments changed)
+
+[147/207] fix 9ed906758e 2017-02-07 fix null pointer dereferences found by coverity
+    <- c26f9b918d 2016-09-30 reformatting: cJSON_AddItemToArray  (5 line(s))
+         cJSON.c:1794  cJSON *c = array->child;
+         cJSON.c:1795  if (!item)
+         cJSON.c:1799  if (!c)
+         cJSON.c:1809  c = c->next;
+         cJSON.c:1811  suffix_object(c, item);
+    <- 9f00ff9a91 2016-10-27 Remove redundant test from cJSON_AddItemToArray  (1 line(s))
+         cJSON.c:1807  while (c->next)
+
+[148/207] fix 2f712c7456 2017-02-07 CMake: Fix compile flag detection on old CMake
+    no buggy lines (only added code, docs, or comments changed)
+
+[149/207] fix ee0c920dff 2017-02-04 fix: add break in UTF-16 handling
+    no buggy lines (only added code, docs, or comments changed)
+
+[150/207] fix cf9d57d56c 2017-02-03 Fix incorrect return
+    <- 3d3bfc6a4d 2017-02-03 Compiler flag -Wconversion  (1 line(s))
+         cJSON.c:924  return false;
+
+[151/207] fix 41e2837df1 2017-02-03 Fix potentially undefined behavior when filling valueint
+    no buggy lines (only added code, docs, or comments changed)
+
+[152/207] fix fe18403935 2017-02-03 Compiler flag -Wundef + fix incorrect macro
+    <- 3d6ae11340 2016-12-15 Make cJSON C++ compatible  (1 line(s))
+         Makefile:26  R_CFLAGS = -fPIC -std=c89 -pedantic -Wall -Werror -Wstrict-p
+    <- b4d728d018 2016-11-07 pow2gt: Detect integer size fix #27  (1 line(s))
+         cJSON.c:248  #if INT_SIZE & 0x1000 /* 64 bit */
+
+[153/207] fix e3e0b5150b 2017-01-05 cJSON_CreateRaw: Format fixes
+    <- 034003ce2b 2016-09-30 reformatting: cJSON_CreateString  (1 line(s))
+         cJSON.c:2030  return 0;   [git blame: 06008b0444]
+
+[154/207] fix cc486a0354 2016-12-27 Fix bad CMake argument in README
+    no buggy lines (only added code, docs, or comments changed)
+
+[155/207] fix fcc89c4bb2 2016-12-15 Move increment out of loop condition fixes #85
+    <- c88d045888 2016-09-28 reformatting: parse_string  (1 line(s))
+         cJSON.c:494  while ((*end_ptr != '\"') && *end_ptr && ++len)
+
+[156/207] fix 5b4420298f 2016-12-05 fix memory leak in cJSON_Duplicate
+    <- 9adc6e7fe1 2016-09-30 reformatting: cJSON_Duplicate  (1 line(s))
+         cJSON.c:2156  newitem->string = cJSON_strdup(item->string);
+
+[157/207] fix 602c241a0b 2016-11-25 fixed "make test" on Mac (clang)
+    <- 778bcd1a62 2016-11-14 Makefile: Redo with library versioning  (4 line(s))
+         Makefile:69  $(CJSON_TEST): cJSON.c cJSON.h test.c
+         Makefile:70  $(CC) $^ -o $@ $(LDLIBS) -I.
+         Makefile:72  $(UTILS_TEST): cJSON.c cJSON.h test.c
+         Makefile:73  $(CC) $^ -o $@ $(LDLIBS) -I.
+
+[158/207] fix 4703f01cf4 2016-11-26 Make/CMake: Fix use of compiler flags
+    <- a3eafd540d 2015-01-30 Fixed issue withh ansi (single-line comments) and updated M  (1 line(s))
+         Makefile:65  $(CC) -ansi -pedantic -c $(R_CFLAGS) $<
+    <- 778bcd1a62 2016-11-14 Makefile: Redo with library versioning  (2 line(s))
+         Makefile:70  $(CC) $^ -o $@ $(LDLIBS) -I.
+         Makefile:73  $(CC) $^ -o $@ $(LDLIBS) -I.
+
+[159/207] fix 23b269d5f9 2016-11-25 Rename bool -> cjbool, fix #71
+    <- 679004914f 2016-11-14 Define a boolean type  (17 line(s))
+         cJSON.c:50  typedef int bool;
+         cJSON.c:51  #define true ((bool)1)
+         cJSON.c:52  #define false ((bool)0)
+         cJSON.c:655  bool flag = false;
+         cJSON.c:801  static char *print_value(const cJSON *item, int depth, bool 
+         ... 12 more
+
+[160/207] fix 65ac0a1a2b 2016-11-19 cJSON_Utils tests: fix formatting
+    <- b88da9b0de 2016-11-13 Initialize all variables  (2 line(s))
+         test_utils.c:71  char buf[2]={0,0}, *before = NULL,*after = NULL;
+         test_utils.c:72  cJSON *object = NULL, *nums = NULL, *num6 = NULL, *sortme = 
+    <- c4ddd7aaa3 2015-02-13 Correct comment and variable declaration style to be more c  (1 line(s))
+         test_utils.c:102  cJSON *from,*to,*patch;char *out;
+    <- 060e6563c0 2015-02-11 Add more patch functionality and some more utils. Also add   (1 line(s))
+         test_utils.c:103  if (!strlen(patches[i][2])) continue;
+
+[161/207] fix d47339e274 2016-11-18 cJSON_Utils: Fix comparing of cJSON_ types
+    <- 060e6563c0 2015-02-11 Add more patch functionality and some more utils. Also add   (5 line(s))
+         cJSON_Utils.c:134  if (type == cJSON_Array)
+         cJSON_Utils.c:143  else if (type == cJSON_Object)
+         cJSON_Utils.c:267  switch (a->type)
+         cJSON_Utils.c:529  if (from->type != to->type)   [git blame: 8879ed5dbc]
+         cJSON_Utils.c:535  switch (from->type)
+    <- c0f5e2056b 2015-02-09 add cJSON_Utils which includes JSON Pointer implementation  (2 line(s))
+         cJSON_Utils.c:169  if (object->type == cJSON_Array)
+         cJSON_Utils.c:184  else if (object->type == cJSON_Object)
+    <- 1235c62235 2016-10-17 reformatting: cJSONUtils_PatchDetach  (2 line(s))
+         cJSON_Utils.c:246  else if (parent->type == cJSON_Array)
+         cJSON_Utils.c:250  else if (parent->type == cJSON_Object)
+    <- 284a8017b7 2016-10-17 reformatting: cJSONUtils_Compare  (1 line(s))
+         cJSON_Utils.c:262  if (a->type != b->type)
+    <- 3c6b3cc617 2015-02-10 start of JSON Patch implementation. cJSON gained a cJSON_In  (2 line(s))
+         cJSON_Utils.c:451  else if (parent->type == cJSON_Array)
+         cJSON_Utils.c:462  else if (parent->type == cJSON_Object)
+    <- e8a67f0e4b 2016-10-17 reformatting: cJSONUtils_ApplyPatches  (1 line(s))
+         cJSON_Utils.c:479  if (patches->type != cJSON_Array)
+    <- 01a813f642 2016-10-29 reformatting: cJSONUtils_MergePatch  (3 line(s))
+         cJSON_Utils.c:743  if (!patch || (patch->type != cJSON_Object))
+         cJSON_Utils.c:750  if (!target || (target->type != cJSON_Object))
+         cJSON_Utils.c:759  if (patch->type == cJSON_NULL)
+    <- c0b17dc651 2016-10-29 reformatting: cJSONUtils_GenerateMergePatch  (1 line(s))
+         cJSON_Utils.c:782  if ((to->type != cJSON_Object) || !from || (from->type != cJ
+
+[162/207] fix 46a3a102d5 2016-11-15 CMake: Fix indentation
+    no buggy lines (only added code, docs, or comments changed)
+
+[163/207] fix dc4b62915a 2016-11-14 fix #10, now failing on incorrect escape sequences
+    no buggy lines (only added code, docs, or comments changed)
+
+[164/207] fix afd690d1c9 2016-11-12 format fix
+    <- b4151361de 2016-03-19 Allow for global/local error pointers. If you supply a retu  (1 line(s))
+         cJSON.c:923  *ep=value;return 0;	/* failure. */
+
+[165/207] fix cfd0fb83d3 2016-11-11 CMake: Fix warning on Cygwin
+    no buggy lines (only added code, docs, or comments changed)
+
+[166/207] fix 58b76b518a 2016-11-06 CMake: Fix export of targets
+    <- 251e5a5e34 2016-11-04 Added rudimentary package configuration files.  (3 line(s))
+         cJSONConfig.cmake.in:5  set(CJSON_LIBRARIES @CJSON_UTILS_LIB@ @CJSON_LIB@)
+         cJSONConfig.cmake.in:9  set(CJSON_LIBRARY @CJSON_LIB@)
+         cJSONConfig.cmake.in:14  include("${_dir}/cJSONConfigTargets.cmake")
+    <- f9ce93029a 2016-11-06 Buildsystem: Fix paths  (1 line(s))
+         cJSONConfig.cmake.in:11  set(CJSON_INCLUDE_DIRS "@CMAKE_INSTALL_PREFIX@/@CMAKE_INSTAL
+
+[167/207] fix f9ce93029a 2016-11-06 Buildsystem: Fix paths
+    <- 251e5a5e34 2016-11-04 Added rudimentary package configuration files.  (2 line(s))
+         cJSONConfig.cmake.in:11  set(CJSON_INCLUDE_DIRS @CMAKE_INSTALL_PREFIX@/include)
+         cJSONConfigVersion.cmake.in:1  set(PACKAGE_VERSION "@PROJECT_VERSION@")
+    <- d5baeff85f 2016-10-17 Add pkg-config file support for libcjson  (2 line(s))
+         libcjson.pc.in:2  libdir=@libdir@
+         libcjson.pc.in:3  includedir=${prefix}/include/cJSON
+    <- 3d546c7036 2016-11-05 pkg-config: Update libcjson.pc.in  (2 line(s))
+         libcjson.pc.in:4  version=@version@
+         libcjson.pc.in:7  Version: ${version}
+    <- aee8cb9231 2016-11-05 pkg-config: Add libcjson_utils.pc  (4 line(s))
+         libcjson_utils.pc.in:2  libdir=@libdir@
+         libcjson_utils.pc.in:3  includedir=${prefix}/include/cJSON
+         libcjson_utils.pc.in:4  version=@version@
+         libcjson_utils.pc.in:7  Version: ${version}
+
+[168/207] fix 97b255c736 2016-11-05 CMake: Fix installation of libcjson_utils.pc
+    no buggy lines (only added code, docs, or comments changed)
+
+[169/207] fix 0d10e279c8 2016-11-11 fix #55 memory leak in cJSON_ReplaceItemInObject
+    no buggy lines (only added code, docs, or comments changed)
+
+[170/207] fix 8ac1ba416e 2016-11-05 test: Fix unescaped quote
+    <- 52d7d14f6c 2016-03-06 fixed segfault when the lib tries to parse HTML with embedd  (1 line(s))
+         test.c:303  "  <iframe src="//s3.amazonaws.com/heroku_pages/error.html">
+
+[171/207] fix a148520ffb 2016-11-08 Revert "Fix #26: Use long double literal for 1e60"
+    <- 3ea491c0a6 2016-11-05 Fix #26: Use long double literal for 1e60  (1 line(s))
+         cJSON.c:351  else if ((fabs(floor(d) - d) <= DBL_EPSILON) && (fabs(d) < 1
+
+[172/207] fix b4d728d018 2016-11-07 pow2gt: Detect integer size fix #27
+    no buggy lines (only added code, docs, or comments changed)
+
+[173/207] fix 3ea491c0a6 2016-11-05 Fix #26: Use long double literal for 1e60
+    <- 67845e3dc6 2016-09-27 reformatting: print_number  (1 line(s))
+         cJSON.c:330  else if ((fabs(floor(d) - d) <= DBL_EPSILON) && (fabs(d) < 1
+
+[174/207] fix ddeca82718 2016-10-29 reformatting: cJSON.c: fix indentation
+    no buggy lines (only added code, docs, or comments changed)
+
+[175/207] fix d4836effc9 2016-10-17 Fix compiler warning "array subscript has type char" when using arm-no
+    <- 542ed727d7 2016-09-27 reformatting: cJSON_strcasecmp  (1 line(s))
+         cJSON.c:53  for(; tolower(*s1) == tolower(*s2); ++s1, ++s2)
+
+[176/207] fix 94df772485 2016-10-02 fix buffer overflow (#30)
+    <- ee579ecbd6 2016-03-19 Integrate patch for handling broken unicode surrogate pairs  (1 line(s))
+         cJSON.c:198  while (*end_ptr!='\"' && *end_ptr && ++len) if (*end_ptr++ =
+
+[177/207] fix 12d7ccf63b 2016-05-29 fix typo.
+    no buggy lines (only added code, docs, or comments changed)
+
+[178/207] fix 224c2a8485 2016-04-22 Fix compiler error when it encountered 1.0/0.0. It does not want to de
+    <- e4b96fa820 2015-10-01 Handle invalid numbers  (1 line(s))
+         test.c:135  cJSON_AddNumberToObject(root,"number", 1.0/0.0);
+
+[179/207] fix 52d7d14f6c 2016-03-06 fixed segfault when the lib tries to parse HTML with embedded CSS; pro
+    <- fc0df31a18 2011-08-22 init commit  (2 line(s))
+         cJSON.c:663  cJSON *cJSON_GetArrayItem(cJSON *array,int item)				{cJSON *
+         cJSON.c:664  cJSON *cJSON_GetObjectItem(cJSON *object,const char *string)
+
+[180/207] fix 8222e9b8c4 2015-10-26 Fix printing of empty string pointers
+    no buggy lines (only added code, docs, or comments changed)
+
+[181/207] fix 9cc37a2844 2015-10-26 Fix format problem with empty objects
+    <- 8aa084918f 2013-02-05 Revert last patch. Simpler fix for empty arrays/objects is   (1 line(s))
+         cJSON.c:566  if (fmt) {*ptr++='\n';for (i=0;i<depth-1;i++) *ptr++='\t';}
+
+[182/207] fix 58bc383b28 2015-10-14 fix memory leaks
+    <- c4ddd7aaa3 2015-02-13 Correct comment and variable declaration style to be more c  (1 line(s))
+         cJSON_Utils.c:189  if (!parent) {free(parentptr); return 9;}	/* Couldn't find o
+    <- 060e6563c0 2015-02-11 Add more patch functionality and some more utils. Also add   (3 line(s))
+         test_utils.c:94  printf("Pointer: [%s]\n",cJSONUtils_FindPointerFromObjectTo(
+         test_utils.c:95  printf("Pointer: [%s]\n",cJSONUtils_FindPointerFromObjectTo(
+         test_utils.c:96  printf("Pointer: [%s]\n",cJSONUtils_FindPointerFromObjectTo(
+
+[183/207] fix ec71726ef8 2015-10-13 fix boolean expression
+    <- c4ddd7aaa3 2015-02-13 Correct comment and variable declaration style to be more c  (1 line(s))
+         cJSON_Utils.c:208  if (!patches->type==cJSON_Array) return 1;	/* malformed patc
+
+[184/207] fix 1a20eb8494 2015-10-05 Fixed linux compile to support fpclassify (issue #18)
+    <- a3eafd540d 2015-01-30 Fixed issue withh ansi (single-line comments) and updated M  (1 line(s))
+         Makefile:14  R_CFLAGS = -fpic $(CFLAGS) -Wall -Werror -Wstrict-prototypes
+
+[185/207] fix 0b807e21a4 2015-09-25 README.md: fixed formatting
+    no buggy lines (only added code, docs, or comments changed)
+
+[186/207] fix 8004ed3115 2015-02-13 Fix bug with the sort.
+    no buggy lines (only added code, docs, or comments changed)
+
+[187/207] fix 1d9b70e706 2015-02-13 Fix comment style for proper ansi c compliance.
+    <- 73cc8dd1c4 2013-08-14 cJSON_Minify (which strips comments), fixed buffer overflow  (6 line(s))
+         cJSON.c:741  else if (*json=='\t') json++;	// Whitespace characters.
+         cJSON.c:744  else if (*json=='/' && json[1]=='/')  while (*json && *json!
+         cJSON.c:745  else if (*json=='/' && json[1]=='*') {while (*json && !(*jso
+         cJSON.c:746  else if (*json=='\"'){*into++=*json++;while (*json && *json!
+         cJSON.c:747  else *into++=*json++;			// All other characters.
+         ... 1 more
+    <- 3c6b3cc617 2015-02-10 start of JSON Patch implementation. cJSON gained a cJSON_In  (1 line(s))
+         cJSON.h:118  extern void cJSON_InsertItemInArray(cJSON *array,int which,c
+    <- 805b652e51 2009-08-26 here it is, cJSON 1.0  (1 line(s))
+         test.c:46  FILE *f=fopen(filename,"rb");fseek(f,0,SEEK_END);long len=ft
+    <- 46e3724aa8 2013-02-09 clean up test.c  (1 line(s))
+         test.c:47  char *data=(char*)malloc(len+1);fread(data,1,len,f);fclose(f
+
+[188/207] fix 2abfb716d1 2015-02-09 fix formatting.
+    no buggy lines (only added code, docs, or comments changed)
+
+[189/207] fix a3eafd540d 2015-01-30 Fixed issue withh ansi (single-line comments) and updated Makefile for
+    <- b051ed05d7 2011-08-22 updated Makefile, README and gitignore  (2 line(s))
+         Makefile:1  all: cJSON.c test.c
+         Makefile:2  gcc cJSON.c test.c -o test -lm
+    <- 73cc8dd1c4 2013-08-14 cJSON_Minify (which strips comments), fixed buffer overflow  (6 line(s))
+         cJSON.c:587  else if (*json=='\t') json++;	// Whitespace characters.
+         cJSON.c:590  else if (*json=='/' && json[1]=='/')  while (*json && *json!
+         cJSON.c:591  else if (*json=='/' && json[1]=='*') {while (*json && !(*jso
+         cJSON.c:592  else if (*json=='\"'){*into++=*json++;while (*json && *json!
+         cJSON.c:593  else *into++=*json++;			// All other characters.
+         ... 1 more
+
+[190/207] fix 28691956a6 2013-08-19 fix \u parser
+    <- c537515c17 2013-08-14 inbuilt hex parser for unicode, which ought to be a lot fas  (3 line(s))
+         cJSON.c:144  h=(h&15)<<4;str++;
+         cJSON.c:146  h=(h&15)<<4;str++;
+         cJSON.c:148  h=(h&15)<<4;str++;
+
+[191/207] fix 73cc8dd1c4 2013-08-14 cJSON_Minify (which strips comments), fixed buffer overflow const * fo
+    <- 2c9474e9e3 2013-02-09 fix non-explicit cast  (1 line(s))
+         cJSON.c:441  out=(char*)cJSON_malloc(fmt?depth+3:3);
+    <- 3fb3989bb1 2010-01-27 All memory allocations are now checked, and should fail gra  (3 line(s))
+         cJSON.c:536  cJSON *cJSON_CreateIntArray(int *numbers,int count)				{int 
+         cJSON.c:537  cJSON *cJSON_CreateFloatArray(float *numbers,int count)			{i
+         cJSON.c:538  cJSON *cJSON_CreateDoubleArray(double *numbers,int count)		{
+    <- 805b652e51 2009-08-26 here it is, cJSON 1.0  (3 line(s))
+         cJSON.h:95  extern cJSON *cJSON_CreateIntArray(int *numbers,int count);
+         cJSON.h:96  extern cJSON *cJSON_CreateFloatArray(float *numbers,int coun
+         cJSON.h:97  extern cJSON *cJSON_CreateDoubleArray(double *numbers,int co
+
+[192/207] fix 2c9474e9e3 2013-02-09 fix non-explicit cast
+    <- 8aa084918f 2013-02-05 Revert last patch. Simpler fix for empty arrays/objects is   (1 line(s))
+         cJSON.c:441  out=cJSON_malloc(fmt?depth+3:3);
+
+[193/207] fix a7fe08778f 2013-02-05 bracket logic (to quiet a warning). Fix for potential buffer overflow 
+    <- 501ff3b3d0 2009-11-25 if it's a big number, but still an integer, print it exactl  (1 line(s))
+         cJSON.c:133  if (fabs(floor(d)-d)<=DBL_EPSILON)			sprintf(str,"%.0f",d);
+    <- 8c60f99c72 2013-02-05 fix handling of utf16 surrogate pairs!  (1 line(s))
+         cJSON.c:177  uc=0x10000 + ((uc&0x3FF)<<10) | (uc2&0x3FF);
+
+[194/207] fix 8c60f99c72 2013-02-05 fix handling of utf16 surrogate pairs!
+    <- 0d268cfef7 2011-10-10 Update to cJSON! We now support UTF-16 surrogate pairs :)  (1 line(s))
+         cJSON.c:177  uc=0x10000 | ((uc&0x3FF)<<10) | (uc2&0x3FF);
+
+[195/207] fix 8aa084918f 2013-02-05 Revert last patch. Simpler fix for empty arrays/objects is to handle t
+    <- 3ddf3a5911 2013-02-05 stable solution for printing arrays - based on patch donate  (4 line(s))
+         cJSON.c:330  char **entries=0;
+         cJSON.c:337  if (numentries)
+         cJSON.c:363  if (entries) cJSON_free(entries);
+         cJSON.c:376  if (entries) cJSON_free(entries);
+
+[196/207] fix 4678f33b5c 2013-02-05 Fix up ANSI issues.
+    <- 6a58ba5285 2011-03-02 Include some analysis so that you can debug a failed parse.  (2 line(s))
+         cJSON.c:37  const char *cJSON_GetErrorPtr() {return ep;}
+         cJSON.h:82  extern const char *cJSON_GetErrorPtr();
+    <- 7ca2c994a7 2009-10-29 incorporate hooks feature from bug 2883206 also new errorha  (1 line(s))
+         cJSON.c:73  static cJSON *cJSON_New_Item()
+    <- 0d268cfef7 2011-10-10 Update to cJSON! We now support UTF-16 surrogate pairs :)  (4 line(s))
+         cJSON.c:170  if ((uc>=0xDC00 && uc<=0xDFFF) || uc==0)	break;	// check for
+         cJSON.c:172  if (uc>=0xD800 && uc<=0xDBFF)	// UTF16 surrogate pairs.
+         cJSON.c:174  if (ptr[1]!='\\' || ptr[2]!='u')	break;	// missing second-ha
+         cJSON.c:176  if (uc2<0xDC00 || uc2>0xDFFF)		break;	// invalid second-half
+    <- 3fb3989bb1 2010-01-27 All memory allocations are now checked, and should fail gra  (5 line(s))
+         cJSON.c:501  cJSON *cJSON_CreateNull()						{cJSON *item=cJSON_New_Item()
+         cJSON.c:502  cJSON *cJSON_CreateTrue()						{cJSON *item=cJSON_New_Item()
+         cJSON.c:503  cJSON *cJSON_CreateFalse()						{cJSON *item=cJSON_New_Item(
+         cJSON.c:507  cJSON *cJSON_CreateArray()						{cJSON *item=cJSON_New_Item(
+         cJSON.c:508  cJSON *cJSON_CreateObject()						{cJSON *item=cJSON_New_Item
+    <- 805b652e51 2009-08-26 here it is, cJSON 1.0  (5 line(s))
+         cJSON.h:85  extern cJSON *cJSON_CreateNull();
+         cJSON.h:86  extern cJSON *cJSON_CreateTrue();
+         cJSON.h:87  extern cJSON *cJSON_CreateFalse();
+         cJSON.h:91  extern cJSON *cJSON_CreateArray();
+         cJSON.h:92  extern cJSON *cJSON_CreateObject();
+
+[197/207] fix ebba183f1e 2011-08-22 updated README markdown, gitignore, added the Makefile and fixed weird
+    <- fc0df31a18 2011-08-22 init commit  (1 line(s))
+         test.c:72  out=cJSON_Print(root);	cJSON_Delete(root);	printf("%s\n",out
+
+[198/207] fix 9061b7a7e7 2011-03-14 Fix c99 violation!
+    no buggy lines (only added code, docs, or comments changed)
+
+[199/207] fix 15dada46b5 2011-03-07 Fix missing cast for compilation as c++!!
+    <- 5cca4e2c57 2009-11-10 simplify the rendering code so there's no 'realloc' going o  (1 line(s))
+         cJSON.c:340  if (!fail) out=cJSON_malloc(len);
+
+[200/207] fix 7dd9280267 2010-01-23 Fix handling of non-ascii characters! Many thanks to an anonymous subm
+    <- 805b652e51 2009-08-26 here it is, cJSON 1.0  (5 line(s))
+         cJSON.c:141  while (*ptr!='\"' && *ptr>31 && ++len) if (*ptr++ == '\\') p
+         cJSON.c:147  while (*ptr!='\"' && *ptr>31)
+         cJSON.c:189  ptr=str;while (*ptr && ++len) {if (*ptr<32 || *ptr=='\"' || 
+         cJSON.c:196  if (*ptr>31 && *ptr!='\"' && *ptr!='\\') *ptr2++=*ptr++;
+         cJSON.c:228  static const char *skip(const char *in) {while (in && *in<=3   [git blame: 6d50358e26]
+
+[201/207] fix 37963a72b9 2009-11-26 Don't crash if someone calls cJSON_Print(0);
+    no buggy lines (only added code, docs, or comments changed)
+
+[202/207] fix 0dbe29ffe8 2009-11-11 fix bug 2895595 from jshvrsn whereby values outside of INT_MIN/INT_MAX
+    <- 805b652e51 2009-08-26 here it is, cJSON 1.0  (1 line(s))
+         cJSON.c:115  if (fabs(((double)item->valueint)-d)<=DBL_EPSILON)
+
+[203/207] fix 991b577247 2009-11-10 fix the ReplaceObject functions; tighten them up, add some more checks
+    <- 805b652e51 2009-08-26 here it is, cJSON 1.0  (1 line(s))
+         cJSON.c:443  cJSON *cJSON_GetArrayItem(cJSON *array,int item)				{cJSON *
+    <- b3bd706f8f 2009-11-10 prototype versions of ReplaceObject. Based on an idea from   (2 line(s))
+         cJSON.c:456  if (c==array->child) array->child=newitem; else newitem->pre
+         cJSON.c:457  void   cJSON_ReplaceItemInObject(cJSON *object,const char *s
+
+[204/207] fix 37da1d2493 2009-11-06 Fix for printing values that contain % literals. Thanks to Jimmy Tam!
+    <- 805b652e51 2009-08-26 here it is, cJSON 1.0  (3 line(s))
+         cJSON.c:315  ptr+=sprintf(ptr,ret);
+         cJSON.c:377  ptr+=sprintf(ptr,str);
+         cJSON.c:379  ptr+=sprintf(ptr,ret);
+
+[205/207] fix 7ca2c994a7 2009-10-29 incorporate hooks feature from bug 2883206 also new errorhandling for 
+    <- e5fe65f58a 2009-09-09 ...try that again... better WINDOWS/WIN32/__WIN32__ (for Bo  (3 line(s))
+         cJSON.c:33  #if defined(WINDOWS) || defined(__WIN32__) || defined(WIN32)
+         cJSON.c:266  out=(char*)realloc(out,len);
+         cJSON.c:323  out=(char*)realloc(out,len);
+    <- 805b652e51 2009-08-26 here it is, cJSON 1.0  (15 line(s))
+         cJSON.c:38  static cJSON *cJSON_New_Item() { return (cJSON*)calloc(sizeo
+         cJSON.c:48  if (c->valuestring) free(c->valuestring);
+         cJSON.c:49  if (c->string) free(c->string);
+         cJSON.c:50  free(c);
+         cJSON.c:106  out=(char*)malloc(len+1);	// This is how long we need for th
+         ... 10 more
+    <- 6d50358e26 2009-09-09 Windows/c++ support (with thanks to Ron Hall): added strcas  (4 line(s))
+         cJSON.c:85  str=(char*)malloc(21);	// 2^64+1 can be represented in 21 ch
+         cJSON.c:90  str=(char*)malloc(64);	// This is a nice tradeoff.
+         cJSON.c:192  cJSON *cJSON_Parse(const char *value)	{cJSON *c=cJSON_New_It
+         cJSON.c:259  out=(char*)malloc(len);*out='[';
+    <- 75e1702659 2009-10-28 fix bug: 2859459 (crash when printing JSON) handling of str  (1 line(s))
+         cJSON.c:314  depth++;len+=depth;out=(char*)malloc(len);*out='{';
+    <- c052999a71 2009-10-29 fix bug: 2885206, whereby memory would leak in print_object  (1 line(s))
+         cJSON.c:321  if (!ret) {free(str);free(out);return 0;}	// Check for failu
+
+[206/207] fix c052999a71 2009-10-29 fix bug: 2885206, whereby memory would leak in print_object if print_v
+    <- 805b652e51 2009-08-26 here it is, cJSON 1.0  (1 line(s))
+         cJSON.c:321  if (!ret) {free(out);return 0;}	// Check for failure!
+
+[207/207] fix 75e1702659 2009-10-28 fix bug: 2859459 (crash when printing JSON) handling of string length 
+    <- 6d50358e26 2009-09-09 Windows/c++ support (with thanks to Ron Hall): added strcas  (1 line(s))
+         cJSON.c:314  depth++;out=(char*)malloc(len+depth);*out='{';
+
+======================================================================
+bug-fix commits analysed: 207
+buggy lines traced:       1370
+bug-introducing commits:  154
+same answer as git blame: 1363 of 1370 lines (99.5%)
+commits that introduced the most fixed bugs:
+      9 fix(es)  805b652e51 2009-08-26 here it is, cJSON 1.0
+      5 fix(es)  778bcd1a62 2016-11-14 Makefile: Redo with library versioning
+      5 fix(es)  6b9b57be22 2017-02-07 Squashed 'tests/unity/' content from commit 1782b
+      4 fix(es)  6ac896d8d2 2017-04-06 cJSON_Compare: New function to compare json
+      4 fix(es)  3d3bfc6a4d 2017-02-03 Compiler flag -Wconversion
+time: 188.7 s
