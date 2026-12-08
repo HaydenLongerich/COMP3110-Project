@@ -1,0 +1,570 @@
+# Ground truth for datasets/new, written by hand from reading each diff.
+# Format:  old_line new_line[,alternative,...]     (-1 = the line was deleted)
+# A line that was split over several new lines lists the first part as the
+# answer and the other parts as alternatives. Lines that were merged into one
+# new line all point at that line.
+
+[Excluder.java]
+# extract method: every "if (...) return true;" check became its own method
+158 158
+159 168
+160 -1
+163 172
+164 173
+168 161
+169 -1
+172 177
+173 180
+174 181
+179 163
+183 185
+184 186
+185 189
+186 190
+187 191
+188 192
+193 195
+
+[Primitives.java]
+# lookup maps replaced by == chains; method bodies rewritten
+20 19
+21 -1
+31 27
+32 28
+33 -1
+37 -1
+48 -1
+62 -1
+71 33
+72 34
+81 43
+82 44
+83 -1
+95 65
+97 64
+98 -1
+100 75
+112 88
+114 87
+117 98
+
+[FieldNamingPolicy.java]
+# upperCaseFirstLetter rewritten: while loop -> for loop, variables renamed,
+# helper method modifyString inlined
+161 161
+162 -1
+163 162
+164 166
+165 163
+167 164
+168 164
+169 -1
+172 -1
+176 167
+177 171
+178 176,173
+180 168
+184 -1
+186 -1
+
+[JsonParser.java]
+# methods renamed to static parseString/parseReader and moved; deprecated
+# wrappers with the old signatures were added. An old signature line can map
+# to the renamed method (same body) or the new wrapper (same text), so both
+# are accepted.
+34 34
+42 -1
+44 46,97
+45 47
+51 53
+56 57,103
+57 58
+58 59
+59 60
+60 61
+80 109,80
+81 82
+82 83
+84 85
+86 87
+88 89
+90 91
+
+[UtcDateTypeAdapter.java]
+# switch on in.peek() rewritten as if/else
+21 21
+47 48
+48 49
+49 49
+50 50
+51 51
+52 52
+53 53
+54 54
+56 56
+
+[BagOfPrimitivesBenchmark.java]
+# if/else-if chain on name rewritten as a switch
+66 66
+67 68,67
+68 69
+69 71
+70 72
+71 74
+72 75
+73 77
+74 78
+75 80
+76 81
+
+[ExceptionUtils.java]
+# two copies of the throwable search loop merged into one shared indexOf();
+# both old loops map to the one new loop
+585 585
+586 586
+593 -1
+594 -1
+597 602
+598 603
+599 604
+603 602
+604 603
+605 604
+698 696
+699 697
+965 963
+969 -1
+972 967
+973 -1
+974 -1
+979 969
+
+[AbstractReflection.java]
+# three if-statements in setAccessible merged into one boolean return;
+# null check removed from setAccessibleTrue; Javadoc reworded
+128 128
+129 129
+131 131
+133 133
+134 134
+139 139
+140 140
+143 140
+146 140
+150 144
+151 -1
+153 149
+154 150
+159 155
+160 -1
+161 156
+162 157
+163 158
+165 160
+167 -1
+
+[CharRange.java]
+# empty-range check pulled out into a new isEmpty() method and moved to the
+# front of the if/else chain; lowEmpty/highEmpty locals inlined
+60 60
+61 64
+62 65
+63 61
+64 62
+65 63
+66 -1
+67 66
+69 67
+272 273
+273 277
+274 270
+275 271
+277 273
+278 275
+280 277
+281 279
+332 330
+
+[ParentRunner.java]
+# inner class ChildrenAwareStatement and statementHasTestsToRun removed;
+# isAnyChildNotIgnored renamed/inverted to areAllChildrenIgnored; runChildren
+# signature merged onto one line; Javadoc reflowed
+78 -1
+82 -1
+186 169
+187 170
+188 171
+189 172
+191 174
+196 -1
+198 -1
+202 -1
+207 179
+208 180
+209 181
+210 182
+214 185
+273 244
+274 245
+278 248
+285 255,257
+286 257,258
+287 258
+293 264
+294 264
+295 265
+297 267
+
+[AnnotationValidator.java]
+# List<Throwable> -> List<Exception>, Collections.emptyList() -> a constant;
+# the same edit repeated in three near-identical methods
+1 1
+5 3
+6 7
+17 18
+22 26
+26 30
+27 31
+34 38
+38 42
+39 43
+47 51
+51 55
+52 56
+
+[Assert.java]
+# expectThrows renamed to assertThrows, the old void assertThrows deleted,
+# message overload added (it now holds the old body); long lines split
+980 -1
+981 -1
+985 970
+986 971
+996 981,982,1000,1001
+997 1002
+1013 1018,1019
+1021 1027,1028
+1022 1029
+1023 1030
+
+[utils.py]
+# nested function parse_header moved up to module level (about 30 lines
+# earlier) and renamed to _parse_content_type_header
+449 479
+455 449
+457 458
+458 459
+459 459
+461 461
+462 462
+463 463
+465 465
+466 466
+467 467
+468 477
+475 491
+
+[sessions.py]
+# 14 parameter lines of request() packed onto 3 lines (merges);
+# spacing around = and # cleaned up
+117 117
+435 435
+436 436
+438 436
+440 436
+441 437
+443 437
+445 438
+447 438
+449 438
+487 476
+488 477
+492 481
+497 486
+582 571
+
+[auth.py]
+# thread-local attribute renamed self.tl -> self._thread_local everywhere;
+# local num_401_calls inlined (line 177 deleted)
+68 68
+72 72
+74 74
+76 76
+82 82
+84 84
+124 124
+127 127
+128 128
+149 149
+168 168
+173 173
+176 176
+177 -1
+180 179
+182 181
+202 201
+212 211
+218 217
+221 220
+
+[adapters.py]
+# nested if flattened into if/elif/else (one indent level less), result kept
+# in a local `manager`; the two branches have identical keyword lines
+22 22
+158 158
+159 160
+160 161
+161 162
+163 164
+165 166
+167 168
+170 171
+171 172
+172 173
+175 176
+178 179
+180 181
+304 305
+305 307
+
+[scaffold.py]
+# error checks moved out of register_error_handler into
+# _get_exc_class_and_code (the try/except block moved down into it);
+# the 3-line assert became an if/raise
+700 728
+701 729
+707 717
+708 700
+709 719
+710 720
+711 721
+712 722
+713 723
+714 724
+716 701
+730 716
+731 718
+732 725
+735 735
+736 735
+
+[app.py]
+# one-line "a or b or c" defaults and a conditional expression rewritten
+# as if/else blocks (splits); default host/port constants moved into them
+963 973
+964 980
+965 963
+966 964
+971 969,971
+972 -1
+973 975,976
+2149 2157
+2150 2157
+2151 2156
+2152 2158,2159
+2154 2161
+
+[helpers.py]
+# stream_with_context: docstring reworded, ctx lookup merged into a walrus,
+# "yield None" moved out of the with block; the docstring has two copies of
+# the same example code
+75 77
+76 78
+79 81
+80 82
+81 83
+84 87
+88 93
+91 96
+92 97
+93 98
+108 114
+109 115
+110 115
+111 116
+115 130
+118 126
+124 131
+127 135
+130 138
+134 141
+136 143
+
+[route.js]
+# try/catch around layer.handle moved into new Layer methods
+# (handle_error / handle_request); next_layer renamed next; idx moved up
+66 67
+79 68
+80 83
+81 84
+90 93
+91 94
+94 -1
+95 97
+96 -1
+97 -1
+101 98
+103 -1
+108 -1
+113 100
+158 146
+159 147
+179 -1
+180 170
+183 171
+
+[request.js]
+# comma-first var list turned into separate var statements and reordered
+# (utils moved down); hand-written Basic auth parsing replaced by basic-auth
+7 7
+8 9
+9 12
+10 10
+11 11
+12 13
+320 321
+321 -1
+322 322
+326 -1
+327 -1
+332 -1
+334 328
+
+[layer.js]
+# module.exports moved from the bottom to the top; comma-first var list
+# split into separate statements
+3 6
+5 14
+10 19
+12 21
+25 34
+26 35
+27 36
+28 37
+29 38
+30 39
+45 54
+57 66
+60 12
+
+[cJSON.c]
+# print_object: the special case for empty objects (30 lines) deleted,
+# offset variable i renamed output_offset, depth++ replaced by depth + 1.
+# Lines 1346/1357/1374 are deleted, but identical copies of them survive at
+# 1369/1460/1457. Old i was both the offset (now output_offset) and a loop
+# counter (now a local i at 1418), so both are accepted; old j (line 1321)
+# could be read as moved or deleted, so it is not tracked.
+789 789
+1315 1315
+1319 1319
+1320 1320,1418
+1323 -1
+1330 -1
+1333 -1
+1338 -1
+1340 -1
+1346 -1
+1357 -1
+1361 1329
+1362 1330
+1369 1337
+1374 -1
+1378 -1
+1383 1350
+1388 1355
+1392 1359
+1396 1363
+1416 1383
+1444 1411
+1451 1419
+1457 1425
+1458 1426
+1460 1428
+
+[cJSON_Utils.c]
+# cJSONUtils_SortList: ptr renamed (current_item / result_tail), NULL checks
+# made explicit, and the two mirror-image merge branches folded into one
+# "smaller" branch, so lines from both old branches map to the same new line
+1036 1036
+1037 1037
+1039 1041
+1042 1044
+1045 1047
+1048 1050
+1050 1052
+1053 1055
+1057 1059
+1058 1060
+1062 1064
+1066 1068
+1069 1071
+1078 1080
+1080 1083,1082
+1084 1095
+1087 1098,1099
+1092 1104
+1093 1105
+1094 1106
+1100 1095
+1103 1098,1099
+1108 1104
+1109 1105
+1110 1106
+1115 1119
+1122 1126
+1123 1127
+1132 1136
+1133 1137
+1136 1140
+
+[cJSON_add_item.c]
+# cJSON_AddItemToObject moved down below the #if block; the body of
+# cJSON_AddItemToObjectCS extracted into a new add_item_to_object() that both
+# functions now call
+1882 1930
+1889 -1
+1890 1932,1917
+1891 -1
+1892 1924
+1895 1882
+1910 1935
+1913 1900
+1915 1902
+1917 1905
+1919 1907
+1921 1912
+1922 1913
+1923 1927
+1943 1958
+
+[cli.py]
+# module-level optional imports (dotenv, ssl, importlib.metadata) moved
+# 470-700 lines down into the functions that use them; the ssl import was
+# copied into two functions, so both copies are accepted. The old
+# "if dotenv is None:" / "if ssl is None:" checks became "except
+# ImportError:" lines, which is a judgment call, so they are not tracked.
+11 11
+12 -1
+13 -1
+21 19
+23 599
+24 600
+25 601
+26 -1
+28 677,718
+29 678,719
+30 679,720
+31 -1
+33 496
+34 497
+35 498
+36 499
+38 499,500
+40 501
+41 -1
+42 -1
+46 502
+523 504
+619 602
+695 680
+731 716
+732 723,721
