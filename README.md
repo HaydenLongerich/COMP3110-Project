@@ -3,7 +3,7 @@
 A language-independent line-tracking tool, based on **LHDiff**. Given two versions of a file, it reports which lines in the old file map to which lines in the new file.
 
 ## Project Goals
-1. **Line mapping:** given an old and a new version of a file, print the line mappings (e.g. `1-1`, `4-8`, `5-4`). Every old line gets a row; an old line with no match prints `-1` (e.g. `2--1`).
+1. **Line mapping:** given an old and a new version of a file, print the line mappings as two columns, old line then new line (e.g. `1 1`, `4 8`, `5 4`). Every old line gets a row; an old line with no match prints `-1` (e.g. `2 -1`), and a line split across several new lines lists them all (e.g. `3 3,4`).
 2. **Evaluation:** evaluate the tool on the provided dataset and on a new dataset we contribute (at least 25 files with line-tracking ground truth).
 3. **Bug tracking (extension):** use the tool to find bug-introducing changes from bug-fix commits.
 

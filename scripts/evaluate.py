@@ -1,3 +1,36 @@
+"""Score the line-mapping tool against a dataset with known answers.
+
+Two dataset layouts are supported. The script picks the split layout
+when the folder has a ground_truth/ subfolder, otherwise the flat one.
+
+Flat layout (data/old_dataset/eclipseTest), for each test file NAME:
+    NAME_1.java, NAME_2.java, ...   versions of the file
+    NAME.xml                        expected mappings, one <VERSION> per
+                                    version, each listing
+                                    <LOCATION ORIG="old line" NEW="new line"/>
+                                    (NEW="-1" means the line was deleted)
+    Version N's answers map lines of NAME_1 to lines of NAME_N.
+
+Split layout (data/new_dataset), for each test file NAME:
+    old_versions/NAME.ext   old version (same file name in both folders,
+    new_versions/NAME.ext   any language)
+    ground_truth/NAME.xml   <LOCATION ORIG="old line" NEW="new line"/>
+                            entries for that one pair, no <VERSION> needed
+
+Each expected line is scored like the LHDiff paper (Reiss's scheme):
+    correct   - mapped to the right line, or correctly left unmapped
+    change    - mapped to the wrong line
+    spurious  - mapped, but the line was really deleted
+    eliminate - left unmapped, but the line still exists
+
+Results go to OUTPUT/results.csv (one row per file) and
+OUTPUT/summary.txt (totals).
+
+Usage (from the repo root):
+    python scripts/evaluate.py
+    python scripts/evaluate.py data/new_dataset results/new_dataset
+"""
+
 import argparse
 import csv
 import re
@@ -59,6 +92,7 @@ def find_cases(dataset):
 
 
 def _split_cases(dataset):
+    """Yield (name, '-', old path, new path, expected pairs)."""
     for answers in sorted((dataset / 'ground_truth').glob('*.xml')):
         name = answers.stem
         old = _single_match(dataset / 'old_versions', name)
@@ -87,6 +121,7 @@ def _single_match(folder, name):
 
 
 def _flat_cases(dataset):
+    """Yield (name, version, old path, new path, expected pairs)."""
     for answers in sorted(dataset.glob('*.xml')):
         name = answers.stem
         original = dataset / f'{name}_1{_extension(dataset, name)}'
@@ -98,7 +133,7 @@ def _flat_cases(dataset):
 
         for version, body in VERSION_PATTERN.findall(text):
             if version == '1':
-                continue
+                continue  # version 1 is the original file itself
 
             changed = original.with_name(
                 f'{name}_{version}{original.suffix}'

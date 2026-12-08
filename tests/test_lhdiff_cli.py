@@ -16,10 +16,10 @@ def run_cli(old, new):
 
 
 class TestLineTrackingCLI(unittest.TestCase):
-    def test_cli_prints_compact_line_mappings(self):
+    def test_cli_prints_old_and_new_line_columns(self):
         self.assertEqual(
             run_cli('tests/examples/old.txt', 'tests/examples/new.txt'),
-            ['1-2', '2-1', '3-3,4']
+            ['1 2', '2 1', '3 3,4']
         )
 
     def test_cli_prints_minus_one_for_unmatched_lines(self):
@@ -29,4 +29,4 @@ class TestLineTrackingCLI(unittest.TestCase):
             old.write_text('int a = 5;\nint removed = 99;\nint b = 10;\n')
             new.write_text('int a = 5;\nint b = 10;\n')
 
-            self.assertEqual(run_cli(old, new), ['1-1', '2--1', '3-2'])
+            self.assertEqual(run_cli(old, new), ['1 1', '2 -1', '3 2'])

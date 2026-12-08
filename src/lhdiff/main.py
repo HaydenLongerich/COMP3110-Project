@@ -435,7 +435,8 @@ def main():
         else:
             numbers = "-1"
 
-        print(f"{i + 1}-{numbers}")
+        # Two columns: old line, then new line(s) or -1
+        print(f"{i + 1} {numbers}")
 
 
 if __name__ == '__main__':
