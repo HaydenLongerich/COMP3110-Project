@@ -12,7 +12,9 @@ def run_cli(old, new):
         [sys.executable, '-B', 'src/lhdiff/main.py', str(old), str(new)],
         cwd=ROOT, check=True, capture_output=True, text=True,
     )
-    return result.stdout.splitlines()
+    lines = result.stdout.splitlines()
+    assert lines[0] == 'Old file line    New file line'  # header row, as in the spec
+    return lines[1:]
 
 
 class TestLineTrackingCLI(unittest.TestCase):
