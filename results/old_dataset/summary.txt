@@ -1,10 +1,11 @@
-Dataset: data\old_dataset\eclipseTest
+Dataset: data/old_dataset/eclipseTest
 Test cases: 28
-Lines checked: 299
+Lines checked: 298
 
-Correct:     265  (88.6%)
-Change:       10  (3.3%)
-Spurious:     11  (3.7%)
-Eliminate:    13  (4.3%)
+Correct:     272  (91.3%)
+Change:        9  (3.0%)
+Spurious:     12  (4.0%)
+Eliminate:     5  (1.7%)
 
-Total time: 10.8s
+Total: 298   Correct: 272   Incorrect: 26   Accuracy: 91.28%
+Total time: 0.63s
