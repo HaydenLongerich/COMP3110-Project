@@ -1,0 +1,4 @@
+Dataset               Total   Correct   Incorrect   Accuracy
+Provided dataset        298       272          26     91.28%
+New dataset             461       407          54     88.29%
+Combined dataset        759       679          80     89.46%

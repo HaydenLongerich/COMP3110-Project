@@ -1,0 +1,11 @@
+Dataset: dataset
+Test cases: 27
+Lines checked: 461
+
+Correct:     407  (88.3%)
+Change:       16  (3.5%)
+Spurious:      9  (2.0%)
+Eliminate:    29  (6.3%)
+
+Total: 461   Correct: 407   Incorrect: 54   Accuracy: 88.29%
+Total time: 0.21s
