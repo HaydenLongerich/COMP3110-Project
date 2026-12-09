@@ -20,8 +20,8 @@ HTML). Two groups of pairs:
    changed in each file, and scripts/build_xml.py turns it into the XML.
 
 2. 5 pairs added by Drew VanKesteren (NcursesSnake.cpp, Portfolio.html,
-   SnakeGame.py, TicTacToe.java, TodoApp.tsx). TodoApp.xml (10 answers) was
-   written by hand; the other four still need their answer files.
+   SnakeGame.py, TicTacToe.java, TodoApp.tsx). Each has 10 answers. TodoApp.xml
+   was written by hand as its own file; the other four are in truth_notes.txt.
 
 Answers follow the same rules everywhere: an edited line maps to where it is
 now, a line that is really gone gets -1, a split line gets its first piece

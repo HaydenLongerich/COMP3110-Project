@@ -12,7 +12,7 @@ Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184)
    -1 if it has no match). See [Task 1](#task-1---line-tracking).
 2. **Task 2, new dataset:** at least 5 file pairs and 50 ground-truth
    mappings, stored as XML in a folder named `dataset`. Ours has 31 pairs and
-   461 mappings so far. See [Task 2](#task-2---new-dataset).
+   501 mappings. See [Task 2](#task-2---new-dataset).
 3. **Task 3, evaluation:** total, correct, incorrect and accuracy on the
    provided dataset and on ours. See [Task 3](#task-3---evaluation).
 4. **Bonus:** use the tool to find bug-introducing changes from bug-fixing
@@ -170,8 +170,8 @@ python -m unittest discover -s tests
 
 ## Task 2 - new dataset
 
-The dataset is in [`dataset/`](dataset): **31 file pairs** with **461
-ground-truth mappings so far** (the project asks for at least 5 pairs and 50
+The dataset is in [`dataset/`](dataset): **31 file pairs** with **501
+ground-truth mappings** (the project asks for at least 5 pairs and 50
 mappings). Each pair is `old_versions/NAME.ext` and `new_versions/NAME.ext`,
 and its answers are in `ground_truth/NAME.xml`:
 
@@ -199,8 +199,7 @@ It has two parts:
    code that has to be told apart.
 2. **5 pairs added by Drew** (NcursesSnake.cpp, Portfolio.html,
    SnakeGame.py, TicTacToe.java, TodoApp.tsx), which add C++, HTML and
-   TypeScript. TodoApp has 10 answers so far; the other four are still
-   being labelled.
+   TypeScript, with 10 answers each (50 in all).
 
 13% of the mappings are lines that were really deleted (15% in the
 provided dataset), so a tool that says "everything was deleted" would get
@@ -278,23 +277,25 @@ it with a `*`.
 | Dataset | Total | Correct | Incorrect | Accuracy |
 |---|---|---|---|---|
 | Provided dataset (eclipseTest) | 298 | 272 | 26 | 91.28% |
-| New dataset (ours) | 461 | 407 | 54 | 88.29% |
-| Combined dataset | 759 | 679 | 80 | 89.46% |
+| New dataset (ours) | 501 | 445 | 56 | 88.82% |
+| Combined dataset | 799 | 717 | 82 | 89.74% |
 
 The incorrect ones on the provided dataset are 9 mapped to the wrong line,
 12 that mapped a deleted line, and 5 missing. On our dataset they are 16,
-9 and 29. Per file: 451 mappings from the open-source pairs (399 correct) and
-10 from TodoApp (8 correct).
+10 and 30. Per file: 451 mappings from the open-source pairs (399 correct) and
+50 from Drew's five pairs (46 correct).
 
-Compared with simpler approaches on the same data (time is the mapping
-time inside Python, summed over all file pairs, on a normal laptop):
+Compared with simpler approaches (time is the mapping time inside Python,
+summed over all file pairs, on a normal laptop). The first three rows were
+measured before Drew's last four pairs had answers, so their "new" column
+is out of 461 mappings; the final row is the current 501:
 
 | tool | provided | time | new | time | combined |
 |---|---|---|---|---|---|
 | plain diff only (step 2) | 30.20% | 0.1 s | 39.26% | 0.03 s | 35.70% |
 | first version (Adam's) | 81.21% | 713 s | 76.14% | 179 s | 78.13% |
 | team version on `main` before the merge | 88.93% | 18.5 s | 81.56% | 6.5 s | 84.45% |
-| **final** | **91.28%** | **0.6 s** | **88.29%** | **0.2 s** | **89.46%** |
+| **final** | **91.28%** | **0.6 s** | **88.82%** | **0.2 s** | **89.74%** |
 
 For comparison, the LHDiff paper reports 82.8% on the eclipse benchmark
 (diff 41.0%, ldiff 72.4%, W_BESTI_LINE 52.6%).
