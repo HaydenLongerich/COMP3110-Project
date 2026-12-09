@@ -568,3 +568,55 @@
 695 680
 731 716
 732 723,721
+
+[SnakeGame.py]
+# grid limits added as class fields; GRID_* constants now read from Screen
+1 1
+7 13
+12 18
+14 20
+21 38
+27 44
+36 53
+42 59
+102 119
+130 148
+
+[TicTacToe.java]
+# both player turns wrapped in a while loop that rejects taken squares
+1 1
+92 -1
+94 95
+96 99
+98 101
+103 116
+115 128
+119 134
+126 150
+300 324
+
+[NcursesSnake.cpp]
+# saved best score switched from FILE*/stat to fstream
+7 -1
+8 9
+219 219
+261 261
+264 264
+270 -1
+278 272
+284 278
+309 304
+316 311
+
+[Portfolio.html]
+# desktop nav bar and mobile header merged into one header with a nav inside
+14 16
+17 23
+18 25
+19 26
+20 27
+25 -1
+27 29
+28 31
+31 36
+200 205

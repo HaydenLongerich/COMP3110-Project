@@ -1,0 +1,13 @@
+<TEST NAME="NcursesSnake" FILE="NcursesSnake.cpp">
+  <!-- saved best score switched from FILE*/stat to fstream -->
+  <LOCATION ORIG="7" NEW="-1" />
+  <LOCATION ORIG="8" NEW="9" />
+  <LOCATION ORIG="219" NEW="219" />
+  <LOCATION ORIG="261" NEW="261" />
+  <LOCATION ORIG="264" NEW="264" />
+  <LOCATION ORIG="270" NEW="-1" />
+  <LOCATION ORIG="278" NEW="272" />
+  <LOCATION ORIG="284" NEW="278" />
+  <LOCATION ORIG="309" NEW="304" />
+  <LOCATION ORIG="316" NEW="311" />
+</TEST>

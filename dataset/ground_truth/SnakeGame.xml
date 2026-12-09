@@ -1,0 +1,13 @@
+<TEST NAME="SnakeGame" FILE="SnakeGame.py">
+  <!-- grid limits added as class fields; GRID_* constants now read from Screen -->
+  <LOCATION ORIG="1" NEW="1" />
+  <LOCATION ORIG="7" NEW="13" />
+  <LOCATION ORIG="12" NEW="18" />
+  <LOCATION ORIG="14" NEW="20" />
+  <LOCATION ORIG="21" NEW="38" />
+  <LOCATION ORIG="27" NEW="44" />
+  <LOCATION ORIG="36" NEW="53" />
+  <LOCATION ORIG="42" NEW="59" />
+  <LOCATION ORIG="102" NEW="119" />
+  <LOCATION ORIG="130" NEW="148" />
+</TEST>

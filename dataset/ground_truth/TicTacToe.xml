@@ -1,0 +1,13 @@
+<TEST NAME="TicTacToe" FILE="TicTacToe.java">
+  <!-- both player turns wrapped in a while loop that rejects taken squares -->
+  <LOCATION ORIG="1" NEW="1" />
+  <LOCATION ORIG="92" NEW="-1" />
+  <LOCATION ORIG="94" NEW="95" />
+  <LOCATION ORIG="96" NEW="99" />
+  <LOCATION ORIG="98" NEW="101" />
+  <LOCATION ORIG="103" NEW="116" />
+  <LOCATION ORIG="115" NEW="128" />
+  <LOCATION ORIG="119" NEW="134" />
+  <LOCATION ORIG="126" NEW="150" />
+  <LOCATION ORIG="300" NEW="324" />
+</TEST>

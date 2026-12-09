@@ -1,0 +1,13 @@
+<TEST NAME="Portfolio" FILE="Portfolio.html">
+  <!-- desktop nav bar and mobile header merged into one header with a nav inside -->
+  <LOCATION ORIG="14" NEW="16" />
+  <LOCATION ORIG="17" NEW="23" />
+  <LOCATION ORIG="18" NEW="25" />
+  <LOCATION ORIG="19" NEW="26" />
+  <LOCATION ORIG="20" NEW="27" />
+  <LOCATION ORIG="25" NEW="-1" />
+  <LOCATION ORIG="27" NEW="29" />
+  <LOCATION ORIG="28" NEW="31" />
+  <LOCATION ORIG="31" NEW="36" />
+  <LOCATION ORIG="200" NEW="205" />
+</TEST>
