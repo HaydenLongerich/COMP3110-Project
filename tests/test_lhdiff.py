@@ -1,10 +1,10 @@
+# Behaviour tests for the line tracker (splits, merges, moves, edits, deletions).
 
 import unittest
 from src.lhdiff.main import line_mappings
 
 
 class TestLineTracking(unittest.TestCase):
-
     def check_mapping(self, old, new, expected):
         result = line_mappings(
             old.splitlines(),
@@ -54,8 +54,6 @@ class TestLineTracking(unittest.TestCase):
         )
 
     def test_brace_is_not_matched_far_from_its_neighbours(self):
-        # The old "}" was deleted; the only other "}" left is in
-        # an unrelated spot further down the file
         old = "\n".join([
             "void first() {",
             "    run();",
@@ -80,8 +78,8 @@ class TestLineTracking(unittest.TestCase):
         ])
         result = dict(line_mappings(old.splitlines(), new.splitlines()))
 
-        self.assertNotIn(4, result)  # "    }" (0-based 4) stays unmapped
-        self.assertEqual(result[5], (3,))  # closing brace of first()
+        self.assertNotIn(4, result)
+        self.assertEqual(result[5], (3,))
 
     def test_line_merging(self):
         self.check_mapping(
@@ -91,8 +89,6 @@ class TestLineTracking(unittest.TestCase):
         )
 
     def test_split_with_edits(self):
-        # one import of three names became three imports with new paths,
-        # so the joined pieces are too different for edit distance
         self.check_mapping(
             "import { AddTodo, Todo, Layout } from './components'\n\n"
             "function App() {\n  return null\n}",
@@ -104,8 +100,6 @@ class TestLineTracking(unittest.TestCase):
         )
 
     def test_added_line_is_not_taken_as_a_split_piece(self):
-        # the edited line keeps all its words, so the added line above it
-        # is not joined to it even though its words come from that line
         self.check_mapping(
             "total = add(a, b)\nprint(total)",
             "b = a\ntotal = add(a, b, c)\nprint(total)",
@@ -167,7 +161,6 @@ class TestLineTracking(unittest.TestCase):
             for i, js in result
         }
 
-        # Both repeated lines must match different copies
         self.assertEqual(set(actual), {1, 2, 3})
         self.assertEqual(
             {actual[1], actual[2]},

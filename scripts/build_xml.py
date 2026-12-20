@@ -1,24 +1,9 @@
-"""
-COMP-3110 Project - Question 2: builds the ground truth for our new dataset.
-Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184), Ayeen Ahmed
+# COMP-3110 Project - Task 2: build the ground-truth XML for our dataset.
+# Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184), Ayeen Ahmed
+#
+# Turns dataset/truth_notes.txt into one XML file per pair in dataset/ground_truth.
+# Usage: python scripts/build_xml.py [--show]
 
-Turns dataset/truth_notes.txt into one XML answer file per pair in
-dataset/ground_truth, in the same style as the rest of the dataset:
-
-    <TEST NAME="Excluder" FILE="Excluder.java">
-      <LOCATION ORIG="159" NEW="168" />          old line 159 is new line 168
-      <LOCATION ORIG="160" NEW="-1" />           old line 160 was deleted
-      <LOCATION ORIG="285" NEW="255" >           a split line: the first part,
-        <ALT NEW="257"/>                         and other accepted parts
-      </LOCATION>
-    </TEST>
-
-Only the pairs listed in truth_notes.txt are written; answer files made by
-hand (like TodoApp.xml) are left alone.
-
-    python scripts/build_xml.py            check the notes and write the XML files
-    python scripts/build_xml.py --show     also print every old line next to its answer
-"""
 import os
 import sys
 
@@ -39,6 +24,7 @@ def read_lines(path):
     return lines
 
 
+# Reads the hand-written answers from truth_notes.txt.
 def parse_notes():
     tests = []
     current = None
@@ -58,6 +44,7 @@ def parse_notes():
     return tests
 
 
+# Checks the answers and writes the XML files.
 def main():
     show = "--show" in sys.argv
     tests = parse_notes()

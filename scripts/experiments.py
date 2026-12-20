@@ -1,19 +1,8 @@
-"""Extra experiments for the report (Task 3).
-
-    python scripts/experiments.py            # all of them
-    python scripts/experiments.py ablation   # one of: ablation, tokenize,
-                                             #   heldout, kinds
-
-ablation  turn off one step of the tool at a time and score both datasets
-tokenize  split lines into tokens before comparing them (LHDiff slides 46-47)
-heldout   pick the settings using one dataset only, then score the other one
-kinds     accuracy for each kind of ground-truth line (unchanged text,
-          edited, deleted, split)
-
-Nothing in src/ is changed. Each experiment swaps a setting or a step of the
-tool for the run and puts it back afterwards. Results go to
-results/experiments/.
-"""
+# COMP-3110 Project - extra experiments for the report (Task 3).
+# Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184), Ayeen Ahmed
+#
+# ablation, tokenize, heldout and kinds. Results go to results/experiments/.
+# Usage: python scripts/experiments.py [ablation|tokenize|heldout|kinds]
 
 import contextlib
 import io
@@ -26,16 +15,16 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'scripts'))
 
-import evaluate as ev                     # noqa: E402
-import src.lhdiff.main as tool            # noqa: E402
+import evaluate as ev
+import src.lhdiff.main as tool
 
 DATASETS = [('Provided', ev.PROVIDED), ('New', ev.OURS)]
 OUT = ROOT / 'results' / 'experiments'
 
 
 @contextlib.contextmanager
+# Helpers: temporarily change a setting of the tool and score it.
 def swapped(**changes):
-    """Replace names in the tool's module for the length of a `with`."""
     saved = {name: getattr(tool, name) for name in changes}
     for name, value in changes.items():
         setattr(tool, name, value)
@@ -47,7 +36,6 @@ def swapped(**changes):
 
 
 def accuracy(dataset):
-    """(correct, total) for the tool as it is set up right now."""
     with contextlib.redirect_stdout(io.StringIO()):
         totals = ev.run(dataset, None, tool.line_mappings)
     lines = sum(totals.values())
@@ -70,12 +58,9 @@ def header():
     return f'{"":<34} ' + '  '.join(f'{x:<18}' for x in ('Provided', 'New', 'Combined'))
 
 
-# ---------------------------------------------------------------------------
-# Ablation: one step off at a time
-# ---------------------------------------------------------------------------
-
+# Ablation: turn off one step at a time.
 def ablation():
-    nothing = lambda *args, **kwargs: None    # noqa: E731
+    nothing = lambda *args, **kwargs: None
     runs = [
         ('Full tool', {}),
         ('No step 2 (diff of unchanged lines)', {'unchanged_lines': lambda a, b: []}),
@@ -93,20 +78,15 @@ def ablation():
     return lines
 
 
-# ---------------------------------------------------------------------------
-# Tokenization (LHDiff slides 46-47)
-# ---------------------------------------------------------------------------
-
 TOKEN = re.compile(r'[A-Za-z_][A-Za-z0-9_]*|\d+|\S')
 
 
+# Tokenize: compare lines as tokens instead of characters.
 def tokenized(line):
-    # "int sum=0;" and "int sum = 0 ;" both become "int sum = 0 ;"
     return ' '.join(TOKEN.findall(line.lower()))
 
 
 def split_words(line):
-    # also split camelCase and snake_case names: "lineReader" -> "line reader"
     line = re.sub(r'([a-z0-9])([A-Z])', r'\1 \2', line).replace('_', ' ')
     return tokenized(line)
 
@@ -122,10 +102,6 @@ def tokenize():
     return lines
 
 
-# ---------------------------------------------------------------------------
-# Held-out: choose the settings on one dataset, score the other
-# ---------------------------------------------------------------------------
-
 GRID = {
     'MATCH_THRESHOLD': [0.35, 0.40, 0.45, 0.50, 0.55],
     'SPLIT_THRESHOLD': [0.65, 0.75, 0.85],
@@ -134,9 +110,10 @@ GRID = {
 }
 
 
+# Held-out check: tune on one dataset, score on the other.
 def heldout():
     names = list(GRID)
-    scores = []                      # (settings, provided, new)
+    scores = []
     for values in itertools.product(*GRID.values()):
         settings = dict(zip(names, values))
         with swapped(**settings):
@@ -144,7 +121,6 @@ def heldout():
         scores.append((settings, provided, new))
 
     def best(index):
-        # highest accuracy on one dataset; ties go to the setting nearest ours
         ours = {n: getattr(tool, n) for n in names}
         def distance(s):
             return sum(GRID[n].index(s[n]) != GRID[n].index(ours[n]) for n in names)
@@ -174,10 +150,7 @@ def heldout():
     return lines
 
 
-# ---------------------------------------------------------------------------
-# Accuracy by kind of line
-# ---------------------------------------------------------------------------
-
+# Accuracy for each kind of ground-truth line.
 def kind_of(old_text, new_lines, accepted):
     if -1 in accepted:
         return 'Deleted'

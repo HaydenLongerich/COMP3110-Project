@@ -1,38 +1,9 @@
-"""
-COMP-3110 Project - Question 3 (bonus): find bug-introducing changes.
-Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184), Ayeen Ahmed
-
-This is the SZZ method (Sliwerski, Zimmermann and Zeller, 2005), but with our
-own line tracker (src/lhdiff/main.py) used to follow lines back through history:
-
-  1. Find the bug-fix commits by looking at the commit messages (fix, bug,
-     defect, "closes #12", ...). Commits that only change documentation are
-     skipped, because they can't fix a bug in the code.
-  2. For each bug-fix commit, map the file before the fix to the file after
-     it with our tool. Old lines that the fix deleted or changed are the
-     "buggy" lines. Blank lines, lines that are only brackets like "}" and
-     comment lines are ignored.
-  3. Trace every buggy line back through the history of its file. At each
-     older commit we map the file before that commit to the file after it.
-     If the line was only moved, re-indented or split/merged (same text once
-     the spaces are taken out) we keep going back. The first commit where
-     the line was really added or changed is the bug-introducing commit.
-
-Normal SZZ uses `git blame` for step 3. Blame can't follow a line that was
-moved inside the file or split over two lines, so it blames the commit that
-moved it. Our tool follows those, which is the point of this extension.
-Run with --blame to see where the two answers differ.
-
-Usage (from the repo folder):
-    python src/bug_tracking/szz.py REPO                  every bug-fix commit on HEAD
-    python src/bug_tracking/szz.py REPO --limit 20       only the 20 newest bug fixes
-    python src/bug_tracking/szz.py REPO --commit abc123  just this commit
-    python src/bug_tracking/szz.py REPO --blame          also show what git blame says
-    python src/bug_tracking/szz.py REPO --csv out.csv    also save every buggy line
-    python src/bug_tracking/szz.py --classify "Fix login error (#123)"
-
-Merges are followed into the branch a line came from, like git blame does.
-"""
+# COMP-3110 Project - Bonus: find bug-introducing changes.
+# Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184), Ayeen Ahmed
+#
+# SZZ with our line tracker in place of git blame: find bug-fix commits,
+# find the lines each fix changed, then trace those lines back in history.
+# Usage: python src/bug_tracking/szz.py REPO [--limit N] [--blame] [--csv out.csv]
 
 import argparse
 import csv
@@ -42,23 +13,15 @@ import subprocess
 import sys
 import time
 
-# the line tracker from Question 1 lives in src/lhdiff
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lhdiff"))
-from main import line_mappings  # noqa: E402
+from main import line_mappings
 
-# ---------------------------------------------------------------------------
-# Step 1: which commits are bug fixes
-# ---------------------------------------------------------------------------
 
-# words that say a commit fixes a bug. \b stops "prefix", "fixture", "debug"
 FIX_WORDS = re.compile(
     r"\b(fix(e[sd]|ing)?|bug(s|fix(es)?)?|hotfix(es)?|defects?|faults?|"
     r"regressions?|crash(es|ed|ing)?)\b", re.IGNORECASE)
-# a reference to an issue: GitHub "#123" or JIRA "LANG-1234"
 ISSUE = re.compile(r"(?<![\w&])#\d+\b|\b[A-Z][A-Z0-9]+-\d+\b")
 
-# "docs: fix typo" / "style: fix indentation" (conventional commit types that
-# by definition don't change what the code does)
 NOT_CODE = re.compile(r"\s*(docs|doc|style)(\([^)]*\))?!?:", re.IGNORECASE)
 
 DOC_EXTENSIONS = {".md", ".markdown", ".rst", ".txt", ".adoc", ".asciidoc"}
@@ -66,12 +29,8 @@ DOC_NAMES = {"readme", "license", "licence", "changelog", "changes", "authors",
              "contributors", "news", "history", "copying", "notice"}
 
 
+# Step 1: decide from the commit message whether a commit is a bug fix.
 def classify(message):
-    """Is this commit message a bug fix? Returns (yes/no, reason).
-
-    Like the original SZZ paper we look for keywords. An issue number on
-    its own is not enough (on GitHub every merged pull request has one), but
-    it makes us more sure when it comes with a keyword."""
     words = sorted({m.group(0).lower() for m in FIX_WORDS.finditer(message)})
     issues = ISSUE.findall(message)
     kind = NOT_CODE.match(message)
@@ -91,15 +50,10 @@ def is_documentation(path):
     return ext in DOC_EXTENSIONS or stem in DOC_NAMES or name in DOC_NAMES
 
 
-# ---------------------------------------------------------------------------
-# Talking to git
-# ---------------------------------------------------------------------------
-
+# Small wrapper around the git commands we need.
 class Git:
     def __init__(self, repo):
         self.repo = repo
-        # one long running "git cat-file" reads every file version we need,
-        # starting a new git process each time would be far slower
         self.cat = subprocess.Popen(["git", "-C", repo, "cat-file", "--batch"],
                                     stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         self.cache = {}
@@ -124,7 +78,6 @@ class Git:
         return done.stdout.decode("utf-8", "replace")
 
     def lines(self, commit, path):
-        """The lines of `path` at `commit`, or None if it isn't there or is binary."""
         key = (commit, path)
         if key in self.cache:
             return self.cache[key]
@@ -135,12 +88,10 @@ class Git:
             result = None
         else:
             data = self.cat.stdout.read(int(header[2]))
-            self.cat.stdout.read(1)                     # newline after the data
+            self.cat.stdout.read(1)
             if b"\0" in data[:8000]:
-                result = None                           # binary file
+                result = None
             else:
-                # split on \n only, like git does, so our line numbers are
-                # the same as git's (a lone \r stays part of its line)
                 result = data.decode("utf-8", "replace").split("\n")
                 if result and result[-1] == "":
                     result.pop()
@@ -151,7 +102,6 @@ class Git:
         return result
 
     def commits(self, rev):
-        """(hash, date, subject, full message) of every non-merge commit, newest first."""
         out = self.run("log", "--no-merges", "--date=short",
                        "--format=%x1e%H%x1f%ad%x1f%s%x1f%B", rev)
         result = []
@@ -161,7 +111,6 @@ class Git:
         return result
 
     def changed_files(self, commit):
-        """(path before, path after) of files the commit modified or renamed."""
         out = self.run("diff-tree", "--no-commit-id", "-r", "-M", "--name-status",
                        f"{commit}^", commit)
         files = []
@@ -174,9 +123,6 @@ class Git:
         return files
 
     def last_change(self, commit, path):
-        """The newest commit at or before `commit` that changed `path`, and
-        its parents. On a merge, git follows the side the file came from,
-        so this finds the real commit and not the merge."""
         key = ("last", commit, path)
         if key not in self.cache:
             out = self.run("log", "-1", "--format=%H %P", commit, "--", path).split()
@@ -184,8 +130,6 @@ class Git:
         return self.cache[key]
 
     def path_in_parent(self, commit, parent, path):
-        """What `path` was called in `parent` (it may have been renamed in
-        `commit`), or None if the file didn't exist there."""
         if self.lines(parent, path) is not None:
             return path
         out = self.run("diff-tree", "-r", "-M", "--name-status", parent, commit)
@@ -199,9 +143,6 @@ class Git:
         return self.run("log", "-1", "--format=%ad %s", "--date=short", commit).strip()
 
     def blame(self, commit, path):
-        """What `git blame -w` (normal SZZ) says for each line (0-based).
-        The porcelain format always gives the full 40-letter hash (the
-        normal format cuts one letter off root/boundary commits)."""
         out = self.run("blame", "-w", "--porcelain", commit, "--", path)
         owners = {}
         for row in out.split("\n"):
@@ -211,33 +152,23 @@ class Git:
         return [owners.get(k, "") for k in range(max(owners) + 1)] if owners else []
 
 
-# ---------------------------------------------------------------------------
-# Step 2: the lines a fix deleted or changed
-# ---------------------------------------------------------------------------
-
 def squash(text):
-    """The line with all whitespace taken out (case is kept)."""
     return "".join(text.split())
 
 
+# Step 2: the buggy lines are the old lines a fix deleted or changed.
 def worth_tracking(line):
-    """Skip blank lines, lines that are only brackets/punctuation and lines
-    that are only a comment, like the improved SZZ versions do."""
     text = line.strip()
     if not text or not any(c.isalnum() for c in text):
         return False
-    # comment starts: // and /* (C, Java, JS), "* " inside a /* */ block,
-    # "-- " (SQL, Lua), <!-- (HTML). Not plain "*" or "--", because
-    # "*ptr = 0;" and "--count;" are real C code.
     if text.startswith(("//", "/*", "*/", "* ", "-- ", "<!--")) or text == "*":
         return False
     if text.startswith("#") and (len(text) == 1 or not text[1].isalpha()):
-        return False                     # "# comment", but keep "#include"
+        return False
     return True
 
 
 def buggy_lines(before, after):
-    """Lines of `before` (0-based) that are deleted or changed in `after`."""
     mapping = dict(line_mappings(before, after))
     found = []
     for i, line in enumerate(before):
@@ -245,9 +176,8 @@ def buggy_lines(before, after):
             continue
         targets = mapping.get(i)
         if targets is None:
-            found.append(i)                                  # deleted
+            found.append(i)
         elif squash(line) != squash("".join(after[j] for j in targets)):
-            # changed (a line that was only split up is not counted)
             merged = [k for k, js in mapping.items() if js == targets]
             if len(merged) < 2 or squash("".join(before[k] for k in sorted(merged))) \
                     != squash("".join(after[j] for j in targets)):
@@ -255,28 +185,15 @@ def buggy_lines(before, after):
     return found
 
 
-# ---------------------------------------------------------------------------
-# Step 3: follow the buggy lines back to the commit that last changed them
-# ---------------------------------------------------------------------------
-
+# Step 3: follow each buggy line back until the commit that really wrote it.
 def trace_back(git, start, path, wanted, max_steps=500):
-    """For each line number in `wanted` (0-based, in `path` at commit
-    `start`), find the commit that last really added or changed it.
-    Returns {line: (commit, path, line number in that commit, 0-based)}.
-
-    We jump from version to version of the file: from a version, git gives
-    the last commit that changed the file. We map that commit's parent's
-    version onto it with our tool. A line that is still there with the same
-    text (maybe moved or split) is followed into the parent; any other line
-    was added or changed by this commit. A merge has two parents, so a line
-    is followed into whichever parent already had it."""
     found = {}
     work = [(start, path, git.lines(start, path), {line: line for line in wanted})]
     steps = 0
     while work:
         at, path, current, tracked = work.pop()
         commit, parents = git.last_change(at, path)
-        if commit is None:                       # can't happen for a real file
+        if commit is None:
             for line, now in tracked.items():
                 found[line] = (at, path, now)
             continue
@@ -288,23 +205,20 @@ def trace_back(git, start, path, wanted, max_steps=500):
             old_path = git.path_in_parent(commit, parent, path)
             before = git.lines(parent, old_path) if old_path else None
             if before is None:
-                continue                          # file added (or binary)
+                continue
             kept = unchanged(before, current, left)
             if kept:
                 work.append((parent, old_path, before, kept))
                 for line in kept:
                     del left[line]
-        for line, now in left.items():            # added or changed here
+        for line, now in left.items():
             found[line] = (commit, path, now)
     return found
 
 
 def unchanged(before, current, tracked):
-    """Which tracked lines of `current` are still in `before` with the same
-    text (spaces don't count, and a line that was split or merged counts as
-    the same if the joined text is the same). Returns {line: line in before}."""
     mapping = line_mappings(before, current)
-    came_from = {}                                # new line -> old lines
+    came_from = {}
     for old_line, targets in mapping:
         for j in targets:
             came_from.setdefault(j, []).append(old_line)
@@ -328,12 +242,8 @@ def mapping_targets(mapping, olds):
     return sorted(targets)
 
 
-# ---------------------------------------------------------------------------
-# Putting it together
-# ---------------------------------------------------------------------------
-
+# Runs steps 2 and 3 for one bug-fix commit.
 def analyse_fix(git, fix, use_blame=False):
-    """All buggy lines of one bug-fix commit and where each one came from."""
     rows = []
     for before_path, after_path in git.changed_files(fix):
         if is_documentation(after_path):
@@ -361,6 +271,7 @@ def analyse_fix(git, fix, use_blame=False):
     return rows
 
 
+# Command line and report output.
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description="Find bug-introducing commits from bug-fix commits (SZZ with our line tracker).")
@@ -408,7 +319,7 @@ def report(git, args):
             date, subject = git.subject(sha).split(" ", 1)
         try:
             rows = analyse_fix(git, sha, args.blame)
-        except RuntimeError as error:                 # e.g. the very first commit
+        except RuntimeError as error:
             print(f"\n[{n}/{len(fixes)}] {sha[:10]} skipped: {error}")
             continue
         print(f"\n[{n}/{len(fixes)}] fix {sha[:10]} {date} {subject[:70]}")

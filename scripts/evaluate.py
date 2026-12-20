@@ -1,44 +1,9 @@
-"""Score the line-mapping tool against a dataset with known answers.
-
-Two dataset layouts are supported. The script picks the split layout
-when the folder has a ground_truth/ subfolder, otherwise the flat one.
-
-Flat layout (data/old_dataset/eclipseTest), for each test file NAME:
-    NAME_1.java, NAME_2.java, ...   versions of the file
-    NAME.xml                        expected mappings, one <VERSION> per
-                                    version, each listing
-                                    <LOCATION ORIG="old line" NEW="new line"/>
-                                    (NEW="-1" means the line was deleted)
-    Version N's answers map lines of NAME_1 to lines of NAME_N.
-
-Split layout (dataset/), for each test file NAME:
-    old_versions/NAME.ext   old version (same file name in both folders,
-    new_versions/NAME.ext   any language)
-    ground_truth/NAME.xml   <LOCATION ORIG="old line" NEW="new line"/>
-                            entries for that one pair (a <VERSION NUMBER="2">
-                            block around them is fine too)
-
-A LOCATION can hold <ALT NEW="..."/> lines that are also accepted, e.g. for
-a line that was split over several new lines.
-
-Each expected line is scored like the LHDiff paper (Reiss's scheme):
-    correct   - mapped to the right line, or correctly left unmapped (-1)
-    change    - mapped to the wrong line
-    spurious  - mapped, but the line was really deleted
-    eliminate - left unmapped, but the line still exists (missing)
-When the tool maps one old line to several new lines (a split), its first
-new line is the one that is checked, the same rule the answers follow.
-Accuracy (%) = correct / total ground-truth mappings x 100.
-
-Results go to OUTPUT/results.csv (one row per file) and
-OUTPUT/summary.txt (totals).
-
-Usage (from the repo root):
-    python scripts/evaluate.py                      # both datasets + results/summary.txt
-    python scripts/evaluate.py dataset results/new_dataset
-    python scripts/evaluate.py -v dataset results/new_dataset   # also list wrong lines
-    python scripts/evaluate.py --tool other.py      # score another tool
-"""
+# COMP-3110 Project - Task 3: score the line tracker against a dataset.
+# Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184), Ayeen Ahmed
+#
+# Reads both dataset layouts (eclipseTest and our dataset/ folder) and writes
+# results.csv and summary.txt. Accuracy = correct / total ground-truth mappings.
+# Usage: python scripts/evaluate.py [-v] [DATASET OUTPUT]
 
 import argparse
 import csv
@@ -51,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.lhdiff.main import line_mappings, read_lines  # noqa: E402
+from src.lhdiff.main import line_mappings, read_lines
 
 PROVIDED = ROOT / 'data' / 'old_dataset' / 'eclipseTest'
 OURS = ROOT / 'dataset'
@@ -74,8 +39,8 @@ COMMENT_PATTERN = re.compile(r'<!--.*?-->', re.S)
 OUTCOMES = ('correct', 'change', 'spurious', 'eliminate')
 
 
+# Reading the expected mappings and scoring each one.
 def parse_locations(text):
-    """[(old line, accepted new lines)] from LOCATION entries, 1-based."""
     expected = []
     for orig, new, inner in LOCATION_PATTERN.findall(text):
         accepted = {int(new)} | {int(alt) for alt in ALT_PATTERN.findall(inner or '')}
@@ -84,11 +49,6 @@ def parse_locations(text):
 
 
 def score(mapping, expected):
-    """Count outcomes for expected (orig, new) pairs, 1-based lines.
-
-    `mapping` is {old line: set of new lines}, also 1-based. `new` is one
-    line number or a set of accepted ones.
-    """
     counts = dict.fromkeys(OUTCOMES, 0)
     for orig, new in expected:
         accepted = set(new) if isinstance(new, (set, frozenset, list, tuple)) else {new}
@@ -105,11 +65,8 @@ def outcome(got, accepted):
     return 'correct' if min(got) in accepted else 'change'
 
 
+# Finding the file pairs and their answers in either layout.
 def find_cases(dataset):
-    # Two layouts are supported:
-    #   flat (eclipseTest): NAME_1.java, NAME_2.java, NAME.xml in one folder
-    #   split (dataset/): old_versions/NAME.java, new_versions/NAME.java,
-    #                     ground_truth/NAME.xml
     if (dataset / 'ground_truth').is_dir():
         yield from _split_cases(dataset)
     else:
@@ -117,7 +74,6 @@ def find_cases(dataset):
 
 
 def _split_cases(dataset):
-    """Yield (name, '-', old path, new path, expected pairs)."""
     for answers in sorted((dataset / 'ground_truth').glob('*.xml')):
         name = answers.stem
         old = _single_match(dataset / 'old_versions', name)
@@ -130,7 +86,7 @@ def _split_cases(dataset):
 
         text = COMMENT_PATTERN.sub('', answers.read_text(encoding='utf-8', errors='replace'))
         versions = VERSION_PATTERN.findall(text)
-        if versions:   # only the answers (version 2), not the list of tracked lines
+        if versions:
             text = ''.join(body for number, body in versions if number != '1')
 
         yield name, '-', old, new, parse_locations(text)
@@ -145,7 +101,6 @@ def _single_match(folder, name):
 
 
 def _flat_cases(dataset):
-    """Yield (name, version, old path, new path, expected pairs)."""
     for answers in sorted(dataset.glob('*.xml')):
         name = answers.stem
         original = dataset / f'{name}_1{_extension(dataset, name)}'
@@ -157,7 +112,7 @@ def _flat_cases(dataset):
 
         for version, body in VERSION_PATTERN.findall(text):
             if version == '1':
-                continue  # version 1 is the original file itself
+                continue
 
             changed = original.with_name(
                 f'{name}_{version}{original.suffix}'
@@ -175,15 +130,13 @@ def _extension(dataset, name):
     return matches[0].suffix if matches else ''
 
 
+# Runs the tool on every pair of a dataset and saves the results.
 def evaluate(dataset, output, mapper=None, verbose=False):
-    """Score one dataset, write OUTPUT/results.csv and OUTPUT/summary.txt.
-    Returns 0, or 1 when the folder had no test cases."""
     totals = run(dataset, output, mapper, verbose)
     return 0 if totals else 1
 
 
 def run(dataset, output, mapper=None, verbose=False):
-    """Like evaluate(), but returns the totals (None if nothing was found)."""
     mapper = mapper or line_mappings
     rows = []
     totals = dict.fromkeys(OUTCOMES, 0)
@@ -251,7 +204,7 @@ def run(dataset, output, mapper=None, verbose=False):
         f'Total time: {total_time:.2f}s',
     ]
 
-    if output is None:          # scoring another tool: don't touch results/
+    if output is None:
         print()
         print('\n'.join(summary))
         return totals
@@ -274,9 +227,8 @@ def run(dataset, output, mapper=None, verbose=False):
     return totals
 
 
+# The results table the project description asks for.
 def summary_table(results):
-    """The table the project description asks for: one row per dataset and
-    a combined row. `results` is [(name, totals)]."""
     rows = [(name, sum(t.values()), t['correct']) for name, t in results]
     if len(rows) > 1:
         rows.append(('Combined dataset', sum(r[1] for r in rows), sum(r[2] for r in rows)))
@@ -302,6 +254,7 @@ def _short(path):
     return path.relative_to(ROOT) if path.is_relative_to(ROOT) else path
 
 
+# Command line: scores both datasets by default.
 def main():
     parser = argparse.ArgumentParser(
         description='Score the line-mapping tool against a dataset.'
@@ -328,7 +281,6 @@ def main():
             output = (ROOT / 'results' / args.dataset.resolve().name).resolve()
         return evaluate(args.dataset.resolve(), output, mapper, args.verbose)
 
-    # no dataset given: both datasets, then the combined table
     results = []
     for name, dataset, output in DEFAULT_RUNS:
         print(f'\n===== {name} =====')

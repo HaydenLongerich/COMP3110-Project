@@ -1,3 +1,5 @@
+# Tests for the command-line output of src/lhdiff/main.py.
+
 import subprocess
 import sys
 import tempfile
@@ -13,7 +15,7 @@ def run_cli(old, new):
         cwd=ROOT, check=True, capture_output=True, text=True,
     )
     lines = result.stdout.splitlines()
-    assert lines[0] == 'Old file line    New file line'  # header row, as in the spec
+    assert lines[0] == 'Old file line    New file line'
     return lines[1:]
 
 

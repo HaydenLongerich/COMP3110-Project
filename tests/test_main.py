@@ -1,12 +1,4 @@
-"""
-COMP-3110 Project - tests for src/lhdiff/main.py (Question 1).
-Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184)
-The first six tests are Adam's original ones. The rest were added with the
-rewrite (the examples from the project slides, merges, moved code, file
-reading and the fast edit distance).
-
-Run with:  python -m unittest discover -v -s tests
-"""
+# More tests for the line tracker: slide examples, edge cases and the fast edit distance.
 
 import io
 import os
@@ -20,19 +12,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src", "lhdiff"))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
-import main  # noqa: E402
-from main import line_mappings  # noqa: E402
+import main
+from main import line_mappings
 
 
 def as_pairs(old, new):
-    """1-based [(old line, (new lines...)), ...] like the program prints."""
     return [(i + 1, tuple(j + 1 for j in js)) for i, js in line_mappings(old, new)]
 
 
 class TestLineTracking(unittest.TestCase):
-
-    # ---- Adam's original tests -------------------------------------------
-
     def check_mapping(self, old, new, expected):
         self.assertEqual(as_pairs(old.splitlines(), new.splitlines()), expected)
 
@@ -68,7 +56,6 @@ class TestLineTracking(unittest.TestCase):
         old = ["int a = 5;", "int a = 5;", "int b = 10;"]
         new = ["int a = 5;", "int b = 10;", "int a = 5;"]
         actual = dict(as_pairs(old, new))
-        # Both repeated lines must match different copies
         self.assertEqual(set(actual), {1, 2, 3})
         self.assertEqual({actual[1], actual[2]}, {(1,), (3,)})
         self.assertEqual(actual[3], (2,))
@@ -80,11 +67,7 @@ class TestLineTracking(unittest.TestCase):
             [(1, (1,)), (3, (2,))]
         )
 
-    # ---- examples from the project slides ----------------------------------
-
     def test_slide_example(self):
-        # the old/new foo() example: comment and declaration swap places,
-        # variables renamed, + changed to *
         old = ["public int foo(int first, int sec){",
                " //calculate total of two numbers",
                "                int tot = 0;",
@@ -101,7 +84,6 @@ class TestLineTracking(unittest.TestCase):
                          [(1, (1,)), (2, (3,)), (3, (2,)), (4, (4,)), (5, (5,)), (6, (6,))])
 
     def test_slide_line_split(self):
-        # step 5 example: L40 -> {R20, R21, R22}
         old = ["protected Size2D arrangeRR(Range withRange, Range highRange, Graphics2D g2){",
                "  Double w[]=new double[5];",
                "  double h[]= new double[5];"]
@@ -116,15 +98,10 @@ class TestLineTracking(unittest.TestCase):
         joined = ["if (x > 0)", "  a();", "else if (x == 0)", "  b();"]
         split = ["if (x > 0)", "  a();", "else", "  if (x == 0)", "  b();"]
         self.assertEqual(as_pairs(joined, split), [(1, (1,)), (2, (2,)), (3, (3, 4)), (4, (5,))])
-        # the other way around is a merge: two old lines -> one new line
         self.assertEqual(as_pairs(split, joined),
                          [(1, (1,)), (2, (2,)), (3, (3,)), (4, (3,)), (5, (4,))])
 
-    # ---- other cases --------------------------------------------------------
-
     def test_merge_of_many_lines(self):
-        # like DoubleCache in the eclipse dataset: one call over 6 lines
-        # becomes one line
         old = ["if (size == keys.length) {",
                "    System.arraycopy(",
                "        keys,",
@@ -186,8 +163,6 @@ class TestLineTracking(unittest.TestCase):
             ])
 
     def test_every_old_line_is_listed_with_minus_one_for_deleted(self):
-        # built like the example in the project description:
-        # 1 -> 1, 2 -> 3, 3 -> -1 (deleted), 4 -> 5, 5 -> 6
         old = ["total = 0", "for x in items:", "    log(x)", "    total += x", "return total"]
         new = ["total = 0", "items.sort()", "for x in items:", "print('sorted')",
                "    total += x", "return total"]
@@ -220,7 +195,6 @@ class TestLineTracking(unittest.TestCase):
             self.assertEqual(main.levenshtein(a, b), table(a, b))
 
     def test_professor_dataset_still_scores_well(self):
-        # guard against changes that quietly make the tool worse
         folder = os.path.join(ROOT, "data", "old_dataset", "eclipseTest")
         if not os.path.isdir(folder):
             self.skipTest("data/old_dataset/eclipseTest not found")

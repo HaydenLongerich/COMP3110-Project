@@ -1,3 +1,5 @@
+# Tests for the scoring rules and both dataset layouts in scripts/evaluate.py.
+
 import tempfile
 import unittest
 from pathlib import Path
@@ -6,15 +8,14 @@ from scripts.evaluate import evaluate, score
 
 
 class TestScoring(unittest.TestCase):
-
     def test_each_outcome(self):
         mapping = {1: {1}, 2: {5}, 3: {3}}
         expected = [
-            (1, 1),   # right line
-            (2, 2),   # wrong line
-            (3, -1),  # mapped, but was deleted
-            (4, 4),   # missed
-            (5, -1),  # correctly left unmapped
+            (1, 1),
+            (2, 2),
+            (3, -1),
+            (4, 4),
+            (5, -1),
         ]
 
         self.assertEqual(
@@ -24,7 +25,6 @@ class TestScoring(unittest.TestCase):
 
 
 class TestEvaluate(unittest.TestCase):
-
     def test_writes_results_for_a_small_dataset(self):
         with tempfile.TemporaryDirectory() as folder:
             dataset = Path(folder) / 'data'
@@ -50,7 +50,7 @@ class TestEvaluate(unittest.TestCase):
             self.assertEqual(evaluate(dataset, output), 0)
 
             rows = (output / 'results.csv').read_text().splitlines()
-            self.assertEqual(len(rows), 2)  # header + version 2
+            self.assertEqual(len(rows), 2)
             self.assertIn('Sum,2,3,3,0,0,0,100.0', rows[1])
             self.assertIn('Correct:       3  (100.0%)',
                           (output / 'summary.txt').read_text())

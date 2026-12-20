@@ -1,13 +1,5 @@
-"""
-COMP-3110 Project - tests for src/bug_tracking/szz.py (Question 3).
-Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184)
-
-The repo tests build small git repositories where we know which commit
-really added the bug, including the two cases where plain `git blame` gets it
-wrong: the buggy code was moved later, or the buggy line was split in two.
-
-Run with:  python -m unittest discover -v -s tests
-"""
+# Tests for the bonus task (src/bug_tracking/szz.py).
+# Builds small git repos where we know which commit really added the bug.
 
 import os
 import shutil
@@ -19,15 +11,13 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src", "bug_tracking"))
 
-import szz  # noqa: E402
+import szz
 
 HAVE_GIT = shutil.which("git") is not None
 
 
 class TestClassify(unittest.TestCase):
-
     def test_slide_examples(self):
-        # the four commit messages from the project slides
         self.assertFalse(szz.classify("Refactor authentication logic")[0])
         self.assertTrue(szz.classify("Fix login error (#123)")[0])
         self.assertTrue(szz.classify("Fix typo in user documentation closes #234")[0])
@@ -51,11 +41,9 @@ class TestClassify(unittest.TestCase):
 
 
 class TestBuggyLines(unittest.TestCase):
-
     def test_deleted_and_changed_lines_count(self):
         before = ["int f(int x) {", "    int y = x * 2;", "    log(y);", "    return y;", "}"]
         after = ["int f(int x) {", "    int y = x * 3;", "    return y;", "}"]
-        # line 2 changed, line 3 deleted; "}" and unchanged lines don't count
         self.assertEqual(szz.buggy_lines(before, after), [1, 2])
 
     def test_reformatting_is_not_a_fix(self):
@@ -70,8 +58,8 @@ class TestBuggyLines(unittest.TestCase):
 
 
 @unittest.skipUnless(HAVE_GIT, "git is not installed")
+# Includes the cases git blame gets wrong: moved and split buggy lines.
 class TestRepositories(unittest.TestCase):
-
     def setUp(self):
         self.folder = tempfile.mkdtemp()
         self.git("init", "-q")
@@ -131,7 +119,6 @@ class TestRepositories(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["text"], "for v in values[1:-1]:")
         self.assertEqual(rows[0]["introduced_by"], self.commits["bug"])
-        # plain git blame stops at the commit that moved the code
         self.assertEqual(rows[0]["blame"], self.commits["move"])
 
     def test_bug_in_a_line_that_was_split_later(self):
