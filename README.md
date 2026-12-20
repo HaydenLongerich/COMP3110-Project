@@ -293,16 +293,17 @@ The incorrect ones on the provided dataset are 9 mapped to the wrong line,
 50 from Drew's five pairs (47 correct).
 
 Compared with simpler approaches (time is the mapping time inside Python,
-summed over all file pairs, on a normal laptop). The first three rows were
-measured before Drew's last four pairs had answers, so their "new" column
-is out of 461 mappings; the final row is the current 501:
+summed over all file pairs, on a normal laptop). Every row is scored on the
+same 298 and 501 mappings; the older versions are the `src/lhdiff/main.py`
+of commits 17326a1 (first version) and a0c0ca4 (team version), run with
+`python scripts/evaluate.py --tool FILE`:
 
 | tool | provided | time | new | time | combined |
 |---|---|---|---|---|---|
-| plain diff only (step 2) | 30.20% | 0.1 s | 39.26% | 0.03 s | 35.70% |
-| first version (Adam's) | 81.21% | 713 s | 76.14% | 179 s | 78.13% |
-| team version on `main` before the merge | 88.93% | 18.5 s | 81.56% | 6.5 s | 84.45% |
-| **final** | **91.28%** | **0.6 s** | **88.82%** | **0.2 s** | **89.74%** |
+| plain diff only (step 2) | 30.20% | 0.1 s | 40.12% | 0.03 s | 36.42% |
+| first version (Adam's) | 81.21% | 713 s | 76.65% | 219 s | 78.35% |
+| team version on `main` before the merge | 88.93% | 18.5 s | 81.84% | 4.8 s | 84.48% |
+| **final** | **91.28%** | **0.6 s** | **89.02%** | **0.2 s** | **89.86%** |
 
 For comparison, the LHDiff paper reports 82.8% on the eclipse benchmark
 (diff 41.0%, ldiff 72.4%, W_BESTI_LINE 52.6%).
