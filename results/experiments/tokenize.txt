@@ -1,6 +1,6 @@
 Tokenization: how each line is normalized before comparing
 
                                    Provided            New                 Combined          
-Whitespace + lower case (ours)     272/298 (91.28%)    445/501 (88.82%)    89.74%            
-Tokenized (operators split off)    260/298 (87.25%)    433/501 (86.43%)    86.73%            
-Tokenized + split identifiers      261/298 (87.58%)    426/501 (85.03%)    85.98%            
+Whitespace + lower case (ours)     272/298 (91.28%)    446/501 (89.02%)    89.86%            
+Tokenized (operators split off)    260/298 (87.25%)    434/501 (86.63%)    86.86%            
+Tokenized + split identifiers      261/298 (87.58%)    427/501 (85.23%)    86.11%            

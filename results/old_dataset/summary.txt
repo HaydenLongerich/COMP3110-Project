@@ -8,4 +8,4 @@ Spurious:     12  (4.0%)
 Eliminate:     5  (1.7%)
 
 Total: 298   Correct: 272   Incorrect: 26   Accuracy: 91.28%
-Total time: 0.63s
+Total time: 0.60s

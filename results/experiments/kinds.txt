@@ -2,6 +2,6 @@ Accuracy by kind of ground-truth line
 
 Kind                        Provided              New                   
 Same text (kept or moved)   62/63 (98.4%)         159/162 (98.1%)       
-Edited                      175/188 (93.1%)       213/252 (84.5%)       
+Edited                      175/188 (93.1%)       214/252 (84.9%)       
 Deleted                     33/45 (73.3%)         54/64 (84.4%)         
 Split (has ALT)             2/2 (100.0%)          19/23 (82.6%)         

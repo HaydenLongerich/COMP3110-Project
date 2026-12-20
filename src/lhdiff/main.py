@@ -27,6 +27,11 @@ following the five steps from the project slides:
 
 Things we added on top of the slides:
   - Merges (many old lines -> one new line), as described in step 5 above.
+  - Splits with edits: when a line was split and its pieces were also
+    changed (e.g. one import of three names becomes three imports), the
+    joined pieces no longer look like the old line. Step 5 then also
+    accepts neighbouring pieces that are made of the old line's words, if
+    together they cover at least 90% of those words.
   - Step 6, gap filling: an old line still unmapped after step 5 that sits
     in a small gap between mapped lines can match a line in that same gap
     with a lower score (it was probably just edited a lot).
@@ -81,6 +86,9 @@ MIN_CONTENT = 0.2         # step 4 also needs at least this much text similarity
                           # (in a tiny file every line has the same context,
                           #  so context alone must not be enough)
 GAP_MIN_CONTENT = 0.2     # step 6 also needs at least this much text similarity
+WORD_COVER = 0.9         # a split with edits must keep this share of the old line's words
+PART_SHARE = 0.75         # ... and most words of each piece must come from the old line
+MIN_WORDS = 4             # ... and the old line needs at least this many different words
 PAIR_LIMIT = 2_000_000    # above this many pairs, use simhash bands (LSH)
 
 
@@ -658,6 +666,46 @@ def grow(target, pieces, start, free, lo, hi):
     return first, last, best
 
 
+_words_cache = {}
+
+
+def words(text):
+    """The set of names and numbers in a line ("a.b(c)" -> {"a", "b", "c"})."""
+    found = _words_cache.get(text)
+    if found is None:
+        found = _words_cache[text] = frozenset(
+            "".join(c if c.isalnum() or c == "_" else " " for c in text).split())
+    return found
+
+
+def grow_by_words(target, pieces, start, free, lo, hi):
+    """Like grow(), but for a split where the pieces were also edited, e.g.
+    "import { A, B } from './x'" -> "import A from './x/A'" and
+    "import B from './x/B'". The joined text is too different for edit
+    distance, so instead we add neighbouring free pieces that are made of the
+    old line's words and bring in words that no chosen piece has yet.
+    Returns (first, last, share of the old line's words covered)."""
+    goal = words(target)
+    covered = words(pieces[start]) & goal
+    first = last = start
+    while last - first + 1 < MAX_GROUP:
+        options = []
+        for k in (last + 1, first - 1):
+            if lo <= k < hi and free(k) and pieces[k]:
+                piece = words(pieces[k])
+                shared = piece & goal
+                if piece and len(shared) >= PART_SHARE * len(piece):
+                    gain = len(shared - covered)
+                    if gain:
+                        options.append((gain, -k, k, shared))
+        if not options:
+            break
+        _, _, k, shared = max(options)
+        covered |= shared
+        first, last = min(first, k), max(last, k)
+    return first, last, len(covered) / len(goal)
+
+
 def detect_splits_and_merges(a, b, result, new_used, changed_old):
     n, m = len(a), len(b)
     sa = [squash(x) for x in a]
@@ -688,6 +736,16 @@ def detect_splits_and_merges(a, b, result, new_used, changed_old):
             for k in range(first, last + 1):
                 new_used[k] = True
             continue
+
+        # split with edits: the pieces still hold the old line's words
+        goal = words(a[i])
+        if len(goal) >= MIN_WORDS and len(words(b[j]) & goal) < WORD_COVER * len(goal):
+            first, last, cover = grow_by_words(a[i], b, j, new_free, 0, m)
+            if last > first and cover >= WORD_COVER:
+                result[i] = tuple(range(first, last + 1))
+                for k in range(first, last + 1):
+                    new_used[k] = True
+                continue
 
         first, last, score = grow(sb[j], sa, i, old_free, 0, n)
         if last > first and score > alone and score >= SPLIT_THRESHOLD:

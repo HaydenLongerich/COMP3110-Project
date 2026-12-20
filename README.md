@@ -111,6 +111,10 @@ The first five steps are the ones from the slides:
    (and has to end at 0.75 or more). We do the same the other way round for
    **merges** (several old lines -> one new line), because they happen a lot
    in real code (e.g. DoubleCache in the eclipse data packs 6 lines into 1).
+   A line that was split *and* edited (one import of three names becoming
+   three imports with new paths) no longer looks like the joined pieces, so
+   we also accept neighbouring pieces that are made of the old line's words
+   (names and numbers) when together they hold at least 90% of them.
 
 Then one step of our own:
 
@@ -157,10 +161,11 @@ context are the same are matched before step 3. For very big files (more than
 python -m unittest discover -s tests
 ```
 
-48 tests in all:
-- `test_lhdiff.py` (12) and `test_lhdiff_cli.py` (2): reordering, spacing,
+50 tests in all:
+- `test_lhdiff.py` (14) and `test_lhdiff_cli.py` (2): reordering, spacing,
   splits, merges, blank lines, braces far from their neighbours, edited lines,
-  repeated lines, deletions, and the command line output with -1.
+  repeated lines, deletions, a split with edits, and the command line
+  output with -1.
 - `test_main.py` (18): the examples from the slides (the `foo()` example, the
   `arrangeRR` split from step 5, the else-if split/merge and reordering from
   the editing taxonomy slide), moved blocks, empty files, CRLF files, the
@@ -279,13 +284,13 @@ it with a `*`.
 | Dataset | Total | Correct | Incorrect | Accuracy |
 |---|---|---|---|---|
 | Provided dataset (eclipseTest) | 298 | 272 | 26 | 91.28% |
-| New dataset (ours) | 501 | 445 | 56 | 88.82% |
-| Combined dataset | 799 | 717 | 82 | 89.74% |
+| New dataset (ours) | 501 | 446 | 55 | 89.02% |
+| Combined dataset | 799 | 718 | 81 | 89.86% |
 
 The incorrect ones on the provided dataset are 9 mapped to the wrong line,
-12 that mapped a deleted line, and 5 missing. On our dataset they are 16,
+12 that mapped a deleted line, and 5 missing. On our dataset they are 15,
 10 and 30. Per file: 451 mappings from the open-source pairs (399 correct) and
-50 from Drew's five pairs (46 correct).
+50 from Drew's five pairs (47 correct).
 
 Compared with simpler approaches (time is the mapping time inside Python,
 summed over all file pairs, on a normal laptop). The first three rows were
@@ -319,12 +324,13 @@ code whose surroundings differ. It still gets these wrong:
   `case ASTNode.METHOD_INVOCATION:`)
 - copied code where both copies have almost the same context, so it picks
   the wrong copy (TabFolder, FontData)
-- a line that was split *and* edited at the same time. In TodoApp,
-  `import { AddTodo, Todo, Layout } from './components'` became three
-  imports with new paths, and the `<h2>` "no tasks" message was split over
-  three lines and given a new class. The joined text is no longer the old
-  text, so step 5 doesn't see a split, and the line is matched to its most
-  similar single piece (line 3 instead of 1, and 102 instead of 101)
+- a line that was split *and* given new words at the same time. In
+  TodoApp the `<h2>` "no tasks" message was split over three lines and its
+  class was changed, so the first piece is mostly new words and the line is
+  matched to its most similar single piece (102 instead of 101). The import
+  in the same file, `import { AddTodo, Todo, Layout } from './components'`
+  -> three imports with new paths, is now found, because every piece is
+  made of the old line's words
 - a few lines that the dataset calls deleted but that look like edits
   (DeltaProcessor has `rootProject = (IJavaProject)...` marked as deleted
   but the same kind of change on `HashSet set = ...` marked as kept), and
@@ -351,10 +357,10 @@ check) writes four files to `results/experiments/`:
 
 | File | What it checks | Result |
 |---|---|---|
-| `ablation.txt` | one step turned off at a time | context matters most (89.74% -> 82.73% combined without it); split/merge -2.6, gap filling -1.3, step 2 -1.5; the simhash shortlist costs almost nothing (+0.12 without it) |
-| `tokenize.txt` | tokenizing lines first, as asked on the LHDiff slides | worse: 86.73% tokenized, 85.98% with identifiers split too, vs 89.74% |
-| `heldout.txt` | settings picked on one dataset, scored on the other (135 settings) | tuned on provided only: 87.03% on ours (vs 88.82%); tuned on ours only: 90.27% on provided (vs 91.28%) |
-| `kinds.txt` | accuracy for each kind of ground-truth line | same text 98%, edited 93% / 84%, deleted 73% / 84%, split 100% (2 lines) / 83% (provided / ours) |
+| `ablation.txt` | one step turned off at a time | context matters most (89.86% -> 82.73% combined without it); split/merge -2.8, gap filling -1.3, step 2 -1.5; the simhash shortlist costs almost nothing (+0.13 without it) |
+| `tokenize.txt` | tokenizing lines first, as asked on the LHDiff slides | worse: 86.86% tokenized, 86.11% with identifiers split too, vs 89.86% |
+| `heldout.txt` | settings picked on one dataset, scored on the other (135 settings) | tuned on provided only: 87.23% on ours (vs 89.02%); tuned on ours only: 90.27% on provided (vs 91.28%) |
+| `kinds.txt` | accuracy for each kind of ground-truth line | same text 98%, edited 93% / 85%, deleted 73% / 84%, split 100% (2 lines) / 83% (provided / ours) |
 
 So our settings are about 1-2 points better than they would be on data we
 had never seen, and deleted lines (on the provided data) and edited lines

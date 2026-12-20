@@ -2,10 +2,10 @@ Dataset: dataset
 Test cases: 31
 Lines checked: 501
 
-Correct:     445  (88.8%)
-Change:       16  (3.2%)
+Correct:     446  (89.0%)
+Change:       15  (3.0%)
 Spurious:     10  (2.0%)
 Eliminate:    30  (6.0%)
 
-Total: 501   Correct: 445   Incorrect: 56   Accuracy: 88.82%
-Total time: 0.25s
+Total: 501   Correct: 446   Incorrect: 55   Accuracy: 89.02%
+Total time: 0.21s

@@ -90,6 +90,28 @@ class TestLineTracking(unittest.TestCase):
             [(1, (1,)), (2, (2,)), (3, (2,)), (4, (3,))]
         )
 
+    def test_split_with_edits(self):
+        # one import of three names became three imports with new paths,
+        # so the joined pieces are too different for edit distance
+        self.check_mapping(
+            "import { AddTodo, Todo, Layout } from './components'\n\n"
+            "function App() {\n  return null\n}",
+            "import AddTodo from './components/AddTodo'\n"
+            "import Todo from './components/Todo'\n"
+            "import Layout from './components/Layout'\n\n"
+            "function App() {\n  return null\n}",
+            [(1, (1, 2, 3)), (2, (4,)), (3, (5,)), (4, (6,)), (5, (7,))]
+        )
+
+    def test_added_line_is_not_taken_as_a_split_piece(self):
+        # the edited line keeps all its words, so the added line above it
+        # is not joined to it even though its words come from that line
+        self.check_mapping(
+            "total = add(a, b)\nprint(total)",
+            "b = a\ntotal = add(a, b, c)\nprint(total)",
+            [(1, (2,)), (2, (3,))]
+        )
+
     def test_long_call_merged_onto_one_line(self):
         old = "\n".join([
             "if (full) {",
