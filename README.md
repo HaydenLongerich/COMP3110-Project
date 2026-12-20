@@ -4,7 +4,7 @@ A language-independent line-tracking tool, based on **LHDiff**. Given two
 versions of a file, it reports which lines in the old file map to which lines
 in the new file. Plain Python 3, nothing to install.
 
-Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184)
+Group: Andrew (Drew) Van Kesteren, Hayden Longerich, Adam Harb, Ayushmaan Roy (110168184), Ayeen Ahmed
 
 ## What the project asks for
 1. **Task 1, line tracking:** given an old and a new version of a file, show
@@ -42,10 +42,12 @@ COMP3110-Project/
 │   ├── summary.txt              # Task 3: Total / Correct / Incorrect / Accuracy
 │   ├── old_dataset/             # results.csv + summary.txt, provided dataset
 │   ├── new_dataset/             # results.csv + summary.txt, our dataset
-│   └── bug_tracking/            # Bonus: runs on cJSON and requests
+│   ├── bug_tracking/            # Bonus: runs on cJSON and requests
+│   └── experiments/             # ablation, tokenizing, held-out, kinds of lines
 ├── scripts/
 │   ├── evaluate.py              # Task 3: scores the tool on a dataset
-│   └── build_xml.py             # turns truth_notes.txt into the XML files
+│   ├── build_xml.py             # turns truth_notes.txt into the XML files
+│   └── experiments.py           # extra experiments for Task 3
 └── docs/
 ```
 
@@ -140,7 +142,7 @@ merged line:
 | split detection tried every old line with every new line and 4 lengths | done after step 4 as in the slides, only near where the line should be |
 | split detection ran before step 4 and grabbed extra lines (`170 -> 168,169`) | runs after step 4, grows both ways only while the similarity goes up |
 | no merges (many old -> one new) | added (step 5) |
-| `difflib`, `argparse` and `hashlib` took ~40 ms just to import | own copy of difflib's matching (same answers, checked on all 56 file pairs), plain `sys.argv`, C blake2b directly |
+| `difflib`, `argparse` and `hashlib` took ~40 ms just to import | own copy of difflib's matching, plus a quick check for a common start and end (same mappings as difflib on 51 of the 59 file pairs, one line apart in score), plain `sys.argv`, C blake2b directly |
 | only matched lines were printed (`1 - 2`) | every old line is printed, one-based, -1 when it has no match |
 
 Other speed tricks: the pair scores go into a heap with an upper bound first,
@@ -342,6 +344,22 @@ team's test for braces far from their neighbours; it gains one line on the
 provided dataset and loses none (allowing 3 or more letters started to
 cost lines on ours).
 
+### Extra experiments
+
+`python scripts/experiments.py` (about 4 minutes, mostly the held-out
+check) writes four files to `results/experiments/`:
+
+| File | What it checks | Result |
+|---|---|---|
+| `ablation.txt` | one step turned off at a time | context matters most (89.74% -> 82.73% combined without it); split/merge -2.6, gap filling -1.3, step 2 -1.5; the simhash shortlist costs almost nothing (+0.12 without it) |
+| `tokenize.txt` | tokenizing lines first, as asked on the LHDiff slides | worse: 86.73% tokenized, 85.98% with identifiers split too, vs 89.74% |
+| `heldout.txt` | settings picked on one dataset, scored on the other (135 settings) | tuned on provided only: 87.03% on ours (vs 88.82%); tuned on ours only: 90.27% on provided (vs 91.28%) |
+| `kinds.txt` | accuracy for each kind of ground-truth line | same text 98%, edited 93% / 84%, deleted 73% / 84%, split 100% (2 lines) / 83% (provided / ours) |
+
+So our settings are about 1-2 points better than they would be on data we
+had never seen, and deleted lines (on the provided data) and edited lines
+(on ours) are where most errors are.
+
 ## Bonus - bug-introducing changes
 
 ```
@@ -450,6 +468,12 @@ our tool was built for: moved lines and split/merged lines. Every one of the
 - copied code with identical short lines (above)
 - it calls git once or twice per step back in history, so it is much slower
   than the line tracker (about 0.1 s per buggy line on cJSON)
+- a random check of 50 lines where we agree with blame
+  (`results/bug_tracking/spot_check_50.md`) found the line tracking right
+  every time, but only about 10 of the 50 commits look like real
+  bug-introducing changes: the rest are a copied test library, `Pipfile.lock`,
+  docs, or formatting-only commits. Skipping those files and commits is the
+  next thing to add
 
 ## Acknowledgements
 
@@ -484,7 +508,7 @@ Existing techniques, data and tools this project builds on:
   `git`.
 - Team work this builds on (see `git log`): Adam Harb's first version of the
   tool and the sample files in `tests/examples/`; Adam's and Drew
-  VanKesteren's improvements on `main` (split and merge detection, spacing
+  Van Kesteren's improvements on `main` (split and merge detection, spacing
   around symbols, short lines kept near their neighbours, blank lines) and
   their tests in `tests/test_lhdiff.py`, `tests/test_lhdiff_cli.py` and
   `tests/test_evaluate.py`; Drew's evaluation script, which the final

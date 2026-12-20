@@ -1,0 +1,11 @@
+Held-out check: 135 settings tried (MATCH_THRESHOLD in [0.35, 0.4, 0.45, 0.5, 0.55], SPLIT_THRESHOLD in [0.65, 0.75, 0.85], GAP_THRESHOLD in [0.25, 0.35, 0.45], CONTEXT_SIZE in [2, 4, 6])
+
+Tuned on Provided only -> MATCH_THRESHOLD=0.45, SPLIT_THRESHOLD=0.75, GAP_THRESHOLD=0.45, CONTEXT_SIZE=4
+  Provided (tuning set): 273/298 (91.61%)
+  New (never seen): 436/501 (87.03%)   vs 88.82% with our settings
+
+Tuned on New only -> MATCH_THRESHOLD=0.4, SPLIT_THRESHOLD=0.65, GAP_THRESHOLD=0.35, CONTEXT_SIZE=4
+  New (tuning set): 448/501 (89.42%)
+  Provided (never seen): 269/298 (90.27%)   vs 91.28% with our settings
+
+Spread over all settings: Provided 86.91-91.61%, New 84.03-89.42%

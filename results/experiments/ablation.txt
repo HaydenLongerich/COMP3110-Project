@@ -1,0 +1,11 @@
+Ablation: accuracy with one part of the tool turned off
+
+                                   Provided            New                 Combined          
+Full tool                          272/298 (91.28%)    445/501 (88.82%)    89.74%            
+No step 2 (diff of unchanged lines) 263/298 (88.26%)    442/501 (88.22%)    88.24%            
+No simhash shortlist (all pairs)   273/298 (91.61%)    445/501 (88.82%)    89.86%            
+No context (context score fixed)   248/298 (83.22%)    413/501 (82.44%)    82.73%            
+No weak-line rule                  271/298 (90.94%)    445/501 (88.82%)    89.61%            
+No step 5 (split/merge)            261/298 (87.58%)    435/501 (86.83%)    87.11%            
+No step 6 (gap filling)            273/298 (91.61%)    434/501 (86.63%)    88.49%            
+Only steps 1-4                     261/298 (87.58%)    424/501 (84.63%)    85.73%            
