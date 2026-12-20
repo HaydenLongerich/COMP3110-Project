@@ -1,6 +1,6 @@
 """
 COMP-3110 Project - Question 3 (bonus): find bug-introducing changes.
-Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184)
+Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184), Ayeen Ahmed
 
 This is the SZZ method (Sliwerski, Zimmermann and Zeller, 2005), but with our
 own line tracker (src/lhdiff/main.py) used to follow lines back through history:

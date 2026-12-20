@@ -1,6 +1,6 @@
 """
 COMP-3110 Project - Question 1: track lines between two versions of a file.
-Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184)
+Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184), Ayeen Ahmed
 
 This is our version of LHDiff (language-independent hybrid line mapping),
 following the five steps from the project slides:

@@ -1,6 +1,6 @@
 """
 COMP-3110 Project - Question 2: builds the ground truth for our new dataset.
-Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184)
+Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184), Ayeen Ahmed
 
 Turns dataset/truth_notes.txt into one XML answer file per pair in
 dataset/ground_truth, in the same style as the rest of the dataset:
