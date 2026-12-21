@@ -1,5 +1,5 @@
 # COMP-3110 Project - Bonus: find bug-introducing changes.
-# Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184), Ayeen Ahmed
+# Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184), Ameen Saeed
 #
 # SZZ with our line tracker in place of git blame: find bug-fix commits,
 # find the lines each fix changed, then trace those lines back in history.

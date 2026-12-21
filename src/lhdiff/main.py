@@ -1,5 +1,5 @@
 # COMP-3110 Project - Task 1: track lines between two versions of a file.
-# Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184), Ayeen Ahmed
+# Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184), Ameen Saeed
 #
 # Our version of LHDiff: preprocess, diff, simhash candidates, resolve
 # conflicts, detect splits/merges, plus our own gap-filling step.

@@ -1,5 +1,5 @@
 # COMP-3110 Project - Task 3: score the line tracker against a dataset.
-# Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184), Ayeen Ahmed
+# Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184), Ameen Saeed
 #
 # Reads both dataset layouts (eclipseTest and our dataset/ folder) and writes
 # results.csv and summary.txt. Accuracy = correct / total ground-truth mappings.

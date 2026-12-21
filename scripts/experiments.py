@@ -1,5 +1,5 @@
 # COMP-3110 Project - extra experiments for the report (Task 3).
-# Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184), Ayeen Ahmed
+# Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184), Ameen Saeed
 #
 # ablation, tokenize, heldout and kinds. Results go to results/experiments/.
 # Usage: python scripts/experiments.py [ablation|tokenize|heldout|kinds]

@@ -1,5 +1,5 @@
 COMP-3110 Project - our new dataset (Task 2)
-Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184), Ayeen Ahmed
+Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184), Ameen Saeed
 
   old_versions/NAME.ext   a file before a change
   new_versions/NAME.ext   the same file after it (same name in both folders)

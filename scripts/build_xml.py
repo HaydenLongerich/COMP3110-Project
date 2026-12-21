@@ -1,5 +1,5 @@
 # COMP-3110 Project - Task 2: build the ground-truth XML for our dataset.
-# Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184), Ayeen Ahmed
+# Group: Hayden Longerich, Adam Harb, Drew VanKesteren, Ayushmaan Roy (110168184), Ameen Saeed
 #
 # Turns dataset/truth_notes.txt into one XML file per pair in dataset/ground_truth.
 # Usage: python scripts/build_xml.py [--show]
